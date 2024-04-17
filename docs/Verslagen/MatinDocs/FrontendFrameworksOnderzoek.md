@@ -7,7 +7,7 @@
 - **Hoofdvraag**: Welke frontend frameworks zijn momenteel het meest populair onder ontwikkelaars, en wat zijn hun voornaamste technische voordelen en beperkingen in de context van moderne webontwikkeling?
 - **Methode**: Het onderzoek omvat een systematisch literatuuronderzoek naar recente bronnen, trends, en meningen van experts in het veld.
 
-## Hoofd- en Deelvragen
+## Hoofd en Deelvragen
 
 ### Hoofdvraag
 Welke frontend frameworks zijn momenteel het meest populair in 2024?
