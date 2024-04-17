@@ -21,37 +21,37 @@ Welke frontend frameworks zijn momenteel het meest populair in 2024?
 ## Kerntekst met Hoofdstukken en Paragrafen
 
 ### Huidige stand van zaken
-## 1. **React**
+#### 1. **React**
 - **Beschrijving**: Een declaratieve, efficiënte en flexibele JavaScript bibliotheek voor het bouwen van gebruikersinterfaces, vooral bekend om zijn virtuele DOM en component-gebaseerde architectuur.
 - **Voordelen**: Grote gemeenschap, uitgebreid ecosysteem, uitstekende prestaties.
 - **Nadelen**: Vereist begrip van JavaScript, kan complex zijn voor beginners.
 - **Ideaal voor**: Grote, dynamische applicaties zoals e-commerce en sociale media platforms.
 
-## 2. **Angular**
+#### 2. **Angular**
 - **Beschrijving**: Een TypeScript-gebaseerd open-source framework ontwikkeld door Google, ideaal voor het bouwen van complexe enterprise-level webapplicaties.
 - **Voordelen**: Robuuste beveiligingsfuncties, uitstekende prestaties, high scalability.
 - **Nadelen**: Steile leercurve, zwaardere codebasis.
 - **Ideaal voor**: Enterprise-level applicaties die een volledig framework nodig hebben met sterke opinies over architectuur.
 
-## 3. **Vue.js**
+#### 3. **Vue.js**
 - **Beschrijving**: Een progressief JavaScript-framework voor het bouwen van gebruikersinterfaces. Vue is ontworpen om gemakkelijk te integreren en te gebruiken voor zowel kleine als grote schaalprojecten.
 - **Voordelen**: Eenvoudige integratie, lichtgewicht, en gedocumenteerde flexibiliteit.
 - **Nadelen**: Beperkte schaalbaarheid, kleinere gemeenschap vergeleken met React en Angular.
 - **Ideaal voor**: Kleine tot middelgrote projecten vanwege de eenvoudige leercurve.
 
-## 4. **Svelte**
+#### 4. **Svelte**
 - **Beschrijving**: Een modern framework dat verschilt door de werklast naar een compileerstap te verplaatsen, in plaats van in de browser.
 - **Voordelen**: Geen virtuele DOM, verbeterde prestaties, minder boilerplate code.
 - **Nadelen**: Jonger ecosysteem, minder middelen beschikbaar.
 - **Ideaal voor**: Projecten waar snelheid en eenvoudig coderen belangrijk zijn.
 
-## 5. **Preact**
+#### 5. **Preact**
 - **Beschrijving**: Een snelle en lichte alternatief voor React met een vergelijkbare ES6 API.
 - **Voordelen**: Kleine grootte, snelle prestaties.
 - **Nadelen**: Beperkte compatibiliteit met sommige React-ecosysteemfuncties.
 - **Ideaal voor**: Prestatiegerichte projecten en wanneer grootte en laadsnelheid kritieke factoren zijn.
 
-## 6. **Backbone.js**
+#### 6. **Backbone.js**
 - **Beschrijving**: Een lichtgewicht framework dat ontwikkelaars helpt single-page applicaties snel te bouwen door MVC patronen te gebruiken.
 - **Voordelen**: Eenvoudig te leren, snelle setup.
 - **Nadelen**: Biedt basishulpmiddelen, kan uitgebreid worden met extensies.
