@@ -1,22 +1,32 @@
-<h1>Frontend Frameworks Onderzoek</h1>
+# Literatuuronderzoek naar Frontend Web Frameworks
 
-## 1. Inleiding
-- **Aanleiding van het onderzoek**: Toenemende vraag naar snellere en meer responsieve webtoepassingen.
-- **Context**: Toelichting op de evolutie van frontend frameworks en de impact van recente technologische vooruitgangen.
-- **Onderzoeksvraag**: Welke frontend frameworks zijn momenteel het meest populair en wat maakt ze geschikt voor moderne webontwikkeling?
-- **Methode**: Literatuuronderzoek naar recente bronnen en statistieken.
-- **Volgorde**: Overzicht van de frameworks, analyse van hun populariteit en gebruik, evaluatie van hun voordelen en beperkingen.
+## Inleiding
+- **Aanleiding**: De toenemende complexiteit in webontwikkeling en de noodzaak voor effectieve interactieve gebruikerservaringen benadrukken het belang van geavanceerde frontend technologieën.
+- **Context**: Dit onderdeel bespreekt de snelle evolutie van frontend technologieën en hun cruciale rol in de ontwikkeling van moderne webapplicaties.
+- **Hoofdvraag**: Welke frontend frameworks zijn momenteel het meest populair onder ontwikkelaars, en wat zijn hun voornaamste technische voordelen en beperkingen in de context van moderne webontwikkeling?
+- **Methode**: Het onderzoek omvat een systematisch literatuuronderzoek naar recente bronnen, trends, en meningen van experts in het veld.
 
-## 2. Kerntekst met Hoofdstukken en Paragrafen
-- **Huidige Stand van Zaken**: Een overzicht van de meest gebruikte frontend frameworks zoals React, Vue.js, en Angular.
-- **Technische Vergelijking**: Een diepgaande analyse van de technische eigenschappen, zoals performance, schaalbaarheid, en ecosysteem.
-- **Gebruikersgemeenschap en Ondersteuning**: Bespreking van de grootte en activiteit van de ontwikkelaarsgemeenschappen rond elk framework.
-- **Toekomstige Trends en Ontwikkelingen**: Voorspellingen over de toekomstige evolutie van deze frameworks en opkomende technologieën.
+## Hoofd en Deelvragen
 
-## 3. Conclusie en Aanbevelingen
-- **Samenvatting van Bevindingen**: Welke frameworks komen als beste naar voren op basis van de huidige behoeften en trends.
-- **Aanbevelingen voor Ontwikkelaars**: Advies over welke frameworks te kiezen afhankelijk van verschillende projectvereisten.
+### Hoofdvraag
+Welke frontend frameworks zijn momenteel het meest populair onder ontwikkelaars, en wat zijn hun voornaamste technische voordelen en beperkingen in de context van moderne webontwikkeling?
 
-## 4. Bronnenlijst
-- **Referenties**: Een gedetailleerde lijst van alle geraadpleegde bronnen.
+### Deelvragen
+1. Wat zijn de kenmerken van populaire frontend frameworks zoals React, Angular, en Vue.js?
+2. Hoe beïnvloeden deze frameworks de performance en schaalbaarheid van webapplicaties?
+3. Welke trends zijn er zichtbaar in de evolutie van deze frameworks over de laatste vijf jaar?
+4. Hoe wordt de keuze van een framework beïnvloed door de grootte en activiteit van zijn ontwikkelgemeenschap?
 
+## Kerntekst met Hoofdstukken en Paragrafen
+
+- **Huidige stand van zaken**: Overzicht van de meest populaire frameworks, met specifieke focus op React, Angular, en Vue.js.
+- **Technische vergelijking**: Diepgaande analyse van de technische eigenschappen, prestaties, en beperkingen van elk framework.
+- **Community en ondersteuning**: Discussie over hoe de gemeenschap bijdraagt aan de evolutie en adoptie van deze frameworks.
+- **Toekomstige ontwikkelingen**: Evaluatie van mogelijke toekomstige trends en innovaties binnen deze technologieën.
+
+## Conclusie en Aanbevelingen
+- **Samenvatting van bevindingen**: Conclusies gebaseerd op de analyse van de onderzochte frontend frameworks.
+- **Aanbevelingen voor ontwikkelaars**: Praktisch advies over de keuze van frameworks gebaseerd op projectvereisten en verwachte toekomstige ontwikkelingen.
+
+## Bronnenlijst
+- **Referenties**: Een uitgebreide lijst van alle geraadpleegde literaire werken en bronnen.
