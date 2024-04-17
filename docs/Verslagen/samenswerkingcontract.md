@@ -24,18 +24,18 @@ Het doel van ons project is het behalen van een mooi eindresultaat. Dit gaan wij
 ## Taakverdeling
 
 - **Voorzitter: **
-  - Als voorzitter is ... verantwoordelijk om de groep te begeleiden en te motiveren. Verder is het ... zijn taak om ervoor te zorgen dat iedereen zich aan zijn of haar gemaakte afspraken houdt en dat de communicatie in de groep soepel verloopt. Verder implementeert Koen de nieuwe user stories en zorgt voor een netjes en correct Story Board. De laatste taak van de voorzitter is het verdelen van de verslagen over de deelnemers en deze ook controleren.
+  - Als voorzitter is Suhayb verantwoordelijk om de groep te begeleiden en te motiveren. Verder is het Suhayb zijn taak om ervoor te zorgen dat iedereen zich aan zijn of haar gemaakte afspraken houdt en dat de communicatie in de groep soepel verloopt. Verder implementeert Suhayb de nieuwe user stories en zorgt voor een netjes en correct Story Board. De laatste taak van de voorzitter is het verdelen van de verslagen over de deelnemers en deze ook controleren.
   
-- **Afmaker: **
-  - Als afmaker en groepswerker is ... verantwoordelijk om "de puntjes op de i te zetten" in het project.Aangezien ... momenteel de meeste ervaring heeft met coderen is het aan hem de taak om de groep bij te spijkeren bij eventuele kennis die nodig is. 
+- **Afmaker:Matin **
+  - Als afmaker en groepswerker is Matin verantwoordelijk om "de puntjes op de i te zetten" in het project.Aangezien Matin momenteel de meeste ervaring heeft met coderen is het aan hem de taak om de groep bij te spijkeren bij eventuele kennis die nodig is. 
   
-- **Waarschuwer: ...**
-  - Als waarschuwer moet ... het proces en de tijd bewaken. Aan ... is het de taak om ervoor te zorgen dat iedereen op tijd hun werk inlevert. ... is ook verantwoordelijk voor het wekelijks testen van de commits om zo voor fouten te kunnen waarschuwen. Deze tests worden genoteerd in een verslag.
+- **Waarschuwer:Ta'liyaah **
+  - Als waarschuwer moet Ta'liyaah het proces en de tijd bewaken. Aan Ta'liyaah is het de taak om ervoor te zorgen dat iedereen op tijd hun werk inlevert. Ta'liyaah is ook verantwoordelijk voor het wekelijks testen van de commits om zo voor fouten te kunnen waarschuwen. Deze tests worden genoteerd in een verslag.
   
-- **Bedenker: ...**
-  - ... is de creatieveling van ons project en daarom ook verantwoordelijk voor het leveren van ideeën van ons project. Verder is het aan ... de taak om de verhaallijn te bedenken. Als bedenker moet ... ook de design van de site bedenken en leveren.
+- **Bedenker: Collin **
+  - Colling is de creatieveling van ons project en daarom ook verantwoordelijk voor het leveren van ideeën van ons project. Verder is het aan Collin de taak om met de Opdracht gever te bespreken en ook de design van de site bedenken en leveren.
 
-  - **Groepswerker ...:
-  ... is ook verantwoordelijk voor het bij elkaar houden van de groep en voor een positieve sfeer in de groep.
+- **Groepswerker Amina:
+  - Amina is ook verantwoordelijk voor het bij elkaar houden van de groep en voor een positieve sfeer in de groep.
 
-**De samenwerking binnen ons team staat centraal in het succes van het project. Door goede communicatie, het naleven van afspraken en het verdelen van taken zijn we in staat om het beste resultaat te leveren. Wij zullen elkaar ondersteunen en feedback leveren om zo een zo goed mogelijke game te creëren.**
+**De samenwerking binnen ons team staat centraal in het succes van het project. Door goede communicatie, het naleven van afspraken en het verdelen van taken zijn we in staat om het beste resultaat te leveren. Wij zullen elkaar ondersteunen en feedback leveren om zo een zo goed mogelijke Webshop te creëren.**
