@@ -10,7 +10,7 @@
 ## Hoofd en Deelvragen
 
 ### Hoofdvraag
-Welke frontend frameworks zijn momenteel het meest populair in 2024?
+Welke frontend frameworks zijn momenteel het meest goed om te gebruiken voor maken van een webshop in 2024?
 
 ### Deelvragen
 1. Wat zijn de kenmerken van populaire frontend frameworks zoals Angular, React, en Vue.js?
