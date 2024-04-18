@@ -75,5 +75,3 @@ Evaluatie van mogelijke toekomstige trends en innovaties binnen deze technologie
 - Meest populaire Frameworks van 2024 : https://medium.com/
 - 
 
-
-
