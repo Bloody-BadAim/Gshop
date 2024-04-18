@@ -1,1 +1,1 @@
-## Welke backend frameworks zijn het meest populair in 2024?
+## Wat zijn de meest developer-friendly backend frameworks in 2024?
