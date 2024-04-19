@@ -21,7 +21,7 @@
 
 ### Communicatie en Samenwerking
 - **Doel**: Ons doel is het ontwerpen en implementeren van een functionerende webshop, waarbij we streven naar een uitmuntend eindresultaat.
-- **Werkwijze**: We hanteren flexibele werktijden en vergadertijden, passend bij onze individuele schema's. Na schooltijd plannen we dagelijks een kort overleg van 30 minuten om de dagelijkse taken en vooruitgang te bespreken.
+- **Werkwijze**: We hanteren flexibele werktijden en vergadertijden, passend bij onze individuele schema's. Na schooltijd plannen we om woensdag,donderdag en vrijdag een kort overleg van 30 minuten om de dagelijkse taken en vooruitgang te bespreken.
 - **Aanwezigheid**: Alle teamleden worden verwacht aanwezig te zijn tijdens de lessen en geplande meetings. Afwezigheid moet tijdig gecommuniceerd worden via onze Teams groep.
 
 ### Verantwoordelijkheden
