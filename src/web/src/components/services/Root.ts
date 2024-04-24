@@ -21,16 +21,32 @@ enum RouterPage {
 @customElement("webshop-root")
 export class Root extends LitElement {
     public static styles = css`
+    .service{
+        background-color: rgb(54,62,152); 
+        color: white;
+
+
+    }
+   
         header {
             background-color: #fbfbfa;
             padding: 10px;
+        } 
+        .order-item {
+        display: inline-block;
+        background-color: white; /* Achtergrondkleur van de order-item */
+        border: 2px solid black; /* Zwarte rand rondom de order-item */
+        border-radius: 10px; /* Afgeronde hoeken voor de order-item */
+        padding: 70px; /* Ruimte binnen de order-item */
+        margin: 70px; /* Ruimte tussen de order-items */
         }
 
         main {
             padding: 10px;
+            
         }
 
-        footer {
+        .copyright {
             background-color: #ecae20;
             padding: 10px;
             text-align: center;
@@ -58,6 +74,24 @@ export class Root extends LitElement {
             display: block;
             margin-bottom: 5px;
         }
+        .navbar{     
+        background-color: rgb(54,62,152); /* Blauwe achtergrondkleur */
+        overflow: hidden; /* Om ervoor te zorgen dat de inhoud niet uitsteekt */
+        border-radius: 8px;
+        margin-right: 40px;
+        padding:    4px 10px;
+        }
+        .navbar a {
+        float: left; /* Laat de links naast elkaar uitlijnen */
+        display: flex; /* Maakt de links een blok element */
+        color: white; /* Tekstkleur wit */
+        text-align: center; /* Centreer de tekst */
+        padding: 14px 20px; /* Ruimte binnen de links */
+        text-decoration: none; /* Geen onderstreping onder de links */
+        justify-content: space-between;
+        
+}
+
     `;
 
     @state()
@@ -216,9 +250,33 @@ export class Root extends LitElement {
             default:
                 contentTemplate = this.renderHome();
         }
+        return html`
+            
+
+                    ${this.renderLoginInNav()} ${this.renderRegisterInNav()} ${this.renderCartInNav()}
+                    ${this.renderLogoutInNav()}
+                </nav>
+            </header><main>${contentTemplate}</main>
+           
+            
+        `;
+    }
+
+    /**
+     * Renders the home page, which contains a list of all order items.
+     */
+    private renderHome(): TemplateResult {
+       
+        
+        
+        const orderItems: TemplateResult[] = this._orderItems.map((e) => this.renderOrderItem(e));
+
+        if (orderItems.length === 0) {
+            return html`<div class="order-items">Laden... Even geduld alstublieft.</div> `;
+        }
 
         return html`
-            <header>
+        <header>
                 <nav>
                     <div
                         class="logo"
@@ -228,34 +286,43 @@ export class Root extends LitElement {
                     >
                         <img src="/assets/img/logo.png" alt="Logo" />
                     </div>
-
-                    ${this.renderLoginInNav()} ${this.renderRegisterInNav()} ${this.renderCartInNav()}
-                    ${this.renderLogoutInNav()}
-                </nav>
+              
+                
+                <div class ="navbar" @click=${(): void => {
+                            this._currentPage = RouterPage.Home;
+                        }}
+                        >
+                        <a href="#">Home</a> </div>
+                <div class ="navbar"><a href="#">Producten</a></div>
+                <div class ="navbar"><a href="#">About us </a></div>
+                <div class ="navbar"><a href="#">News</a></div>
+                <div class ="navbar"><a href="#">Shoppingcart</a></div>
+            
+            
+            ${this._isLoggedIn ? html`<li><a href="#">Profiel</a></li>` : nothing}
+            ${this._isLoggedIn ? html`<li><a href="#">Uitloggen</a></li>` : nothing}
+       
+            </nav>
             </header>
-            <main>${contentTemplate}</main>
-            <footer>Copyright &copy; Luca Stars 2024</footer>
-        `;
-    }
-
-    /**
-     * Renders the home page, which contains a list of all order items.
-     */
-    private renderHome(): TemplateResult {
-        const orderItems: TemplateResult[] = this._orderItems.map((e) => this.renderOrderItem(e));
-
-        if (orderItems.length === 0) {
-            return html`<div class="order-items">Laden... Even geduld alstublieft.</div> `;
-        }
-
-        return html`
-            <h1>Welkom op de Luca Stars webshop!</h1>
+  <h1>Welkom op de Luca Stars webshop!</h1>
 
             ${this._isLoggedIn
                 ? nothing
                 : html`<p>Je moet ingelogd zijn om producten aan je winkelmandje toe te kunnen voegen!</p>`}
 
             <div class="order-items">${orderItems}</div>
+            <footer class="service">join our wordlwide community
+                img
+
+
+            </footer>
+                
+            <footer class= "copyright">
+            
+            
+            
+            Copyright &copy; Luca Stars 2024</footer>
+             
         `;
     }
 
