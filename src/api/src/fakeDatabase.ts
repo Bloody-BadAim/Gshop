@@ -13,7 +13,7 @@ export const users: UserData[] = [
         id: 1,
         email: "test@test.nl",
         name: "test",
-        password: "$2b$10$GCObbpQrqu1kuaKex6aW8e4SnmC6w8ykffdvLStHNCFq8QECGMzBW", // test
+        password: "123", // test
     },
 ];
 
