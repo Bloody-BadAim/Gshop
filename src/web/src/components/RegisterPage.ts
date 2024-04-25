@@ -137,7 +137,7 @@ export class ProductPage extends LitElement {
                         this.switchPage(RouterPage.Login);
                     }}" class = "login-button"
                 >
-                    Login
+                    Inloggen
                 </button>
                 
             </div>
