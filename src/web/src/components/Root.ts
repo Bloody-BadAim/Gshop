@@ -5,13 +5,14 @@ import { OrderItem } from "@shared/types/OrderItem";
 import { TokenService } from "../services/TokenService";
 import { OrderItemService } from "../services/OrderItemService";
 import { UserHelloResponse } from "@shared/responses/UserHelloResponse";
+import "./ProductPage";
+import "./LoginPage";
+import "./RegisterPage";
+import "./ProductCataloguePage";
+import "./CartPage";
+import { RouterPage } from "../utils/RouterPage";
 
 /** Enumeration to keep track of all the different pages */
-enum RouterPage {
-    Home = "orderItems",
-    Login = "login",
-    Register = "register",
-}
 
 /**
  * Custom element based on Lit for the header of the webshop.
@@ -76,10 +77,6 @@ export class Root extends LitElement {
     private _orderItemService: OrderItemService = new OrderItemService();
     private _tokenService: TokenService = new TokenService();
 
-    private _email: string = "";
-    private _password: string = "";
-    private _name: string = "";
-
     public async connectedCallback(): Promise<void> {
         super.connectedCallback();
 
@@ -110,49 +107,6 @@ export class Root extends LitElement {
         }
 
         this._orderItems = result;
-    }
-
-    /**
-     * Handler for the login form
-     */
-    private async submitLoginForm(): Promise<void> {
-        // TODO: Validation
-
-        const result: boolean = await this._userService.login({
-            email: this._email,
-            password: this._password,
-        });
-
-        if (result) {
-            alert("Succesfully logged in!");
-
-            await this.getWelcome();
-
-            this._currentPage = RouterPage.Home;
-        } else {
-            alert("Failed to login!");
-        }
-    }
-
-    /**
-     * Handler for the register form
-     */
-    private async submitRegisterForm(): Promise<void> {
-        // TODO: Validation
-
-        const result: boolean = await this._userService.register({
-            email: this._email,
-            password: this._password,
-            name: this._name,
-        });
-
-        if (result) {
-            alert("Succesfully registered!");
-
-            this._currentPage = RouterPage.Login;
-        } else {
-            alert("Failed to register!");
-        }
     }
 
     /**
@@ -205,6 +159,7 @@ export class Root extends LitElement {
      */
     protected render(): TemplateResult {
         let contentTemplate: TemplateResult;
+        console.log(this._currentPage);
 
         switch (this._currentPage) {
             case RouterPage.Login:
@@ -213,6 +168,15 @@ export class Root extends LitElement {
             case RouterPage.Register:
                 contentTemplate = this.renderRegister();
                 break;
+            case RouterPage.ProductPage:
+                contentTemplate = this.renderProductPage();
+                break;
+            case RouterPage.ProductCataloguePage:
+                contentTemplate = this.renderProductCataloguePage();
+                break;
+            case RouterPage.CartPage:
+                contentTemplate = this.renderCartPage();
+                break;
             default:
                 contentTemplate = this.renderHome();
         }
@@ -220,10 +184,31 @@ export class Root extends LitElement {
         return html`
             <header>
                 <nav>
+                    <button
+                        @click=${(): void => {
+                            this.switchPage(RouterPage.ProductPage);
+                        }}
+                    >
+                        GO TO TEST PRODUCT page
+                    </button>
+                    <button
+                        @click=${(): void => {
+                            this.switchPage(RouterPage.ProductCataloguePage);
+                        }}
+                    >
+                        GO TO TEST catalogue page
+                    </button>
+                    <button
+                        @click=${(): void => {
+                            this.switchPage(RouterPage.CartPage);
+                        }}
+                    >
+                        GO TO TEST cart page
+                    </button>
                     <div
                         class="logo"
                         @click=${(): void => {
-                            this._currentPage = RouterPage.Home;
+                            this.switchPage(RouterPage.Home);
                         }}
                     >
                         <img src="/assets/img/logo.png" alt="Logo" />
@@ -236,6 +221,33 @@ export class Root extends LitElement {
             <main>${contentTemplate}</main>
             <footer>Copyright &copy; Luca Stars 2024</footer>
         `;
+    }
+
+    private renderProductPage(): TemplateResult {
+        return html`<product-page .switchPage="${this.switchPage.bind(this)}"></product-page>`;
+    }
+
+    private renderProductCataloguePage(): TemplateResult {
+        return html`<product-catalogue-page
+            .switchPage="${this.switchPage.bind(this)}"
+        ></product-catalogue-page>`;
+    }
+
+    private renderCartPage(): TemplateResult {
+        return html`<cart-page .switchPage="${this.switchPage.bind(this)}"></cart-page>`;
+    }
+
+    private renderLogin(): TemplateResult {
+        return html`<login-page .switchPage="${this.switchPage.bind(this)}"></login-page>`;
+    }
+
+    private renderRegister(): TemplateResult {
+        return html`<register-page .switchPage="${this.switchPage.bind(this)}"></register-page>`;
+    }
+
+    public switchPage(route: RouterPage): void {
+        this._currentPage = route;
+        console.log(route);
     }
 
     /**
@@ -279,65 +291,6 @@ export class Root extends LitElement {
     }
 
     /**
-     * Renders the login page
-     */
-    private renderLogin(): TemplateResult {
-        return html`
-            <div class="form">
-                ${this.renderEmail()} ${this.renderPassword()}
-
-                <div>
-                    <button @click="${this.submitLoginForm}" type="submit">Inloggen</button>
-                </div>
-
-                <div>
-                    Of
-                    <button
-                        @click="${(): void => {
-                            this._currentPage = RouterPage.Register;
-                        }}"
-                    >
-                        Registreer
-                    </button>
-                    je door hier te klikken.
-                </div>
-            </div>
-        `;
-    }
-
-    /**
-     * Renders the register page
-     */
-    private renderRegister(): TemplateResult {
-        return html`
-            <div class="form">
-                <div>
-                    <label for="username">Naam</label>
-                    <input type="text" id="name" value=${this._name} @change=${this.onChangeName} />
-                </div>
-
-                ${this.renderEmail()} ${this.renderPassword()}
-
-                <div>
-                    <button @click="${this.submitRegisterForm}" type="submit">Registreer</button>
-                </div>
-
-                <div>
-                    Of
-                    <button
-                        @click="${(): void => {
-                            this._currentPage = RouterPage.Login;
-                        }}"
-                    >
-                        Login
-                    </button>
-                    door hier te klikken.
-                </div>
-            </div>
-        `;
-    }
-
-    /**
      * Renders the login button in the navigation
      */
     private renderLoginInNav(): TemplateResult {
@@ -347,7 +300,7 @@ export class Root extends LitElement {
 
         return html`<div
             @click=${(): void => {
-                this._currentPage = RouterPage.Login;
+                this.switchPage(RouterPage.Login);
             }}
         >
             <button>Inloggen</button>
@@ -364,7 +317,7 @@ export class Root extends LitElement {
 
         return html` <div
             @click=${(): void => {
-                this._currentPage = RouterPage.Register;
+                this.switchPage(RouterPage.Register);
             }}
         >
             <button>Registreren</button>
