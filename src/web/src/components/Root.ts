@@ -22,16 +22,32 @@ import { RouterPage } from "../utils/RouterPage";
 @customElement("webshop-root")
 export class Root extends LitElement {
     public static styles = css`
+    .service{
+        background-color: rgb(54,62,152); 
+        color: white;
+
+
+    }
+   
         header {
             background-color: #fbfbfa;
             padding: 10px;
+        } 
+        .order-item {
+        display: inline-block;
+        background-color: white; /* Achtergrondkleur van de order-item */
+        border: 2px solid black; /* Zwarte rand rondom de order-item */
+        border-radius: 10px; /* Afgeronde hoeken voor de order-item */
+        padding: 70px; /* Ruimte binnen de order-item */
+        margin: 70px; /* Ruimte tussen de order-items */
         }
 
         main {
             padding: 10px;
+            
         }
 
-        footer {
+        .copyright {
             background-color: #ecae20;
             padding: 10px;
             text-align: center;
@@ -59,6 +75,24 @@ export class Root extends LitElement {
             display: block;
             margin-bottom: 5px;
         }
+        .navbar{     
+        background-color: rgb(54,62,152); /* Blauwe achtergrondkleur */
+        overflow: hidden; /* Om ervoor te zorgen dat de inhoud niet uitsteekt */
+        border-radius: 8px;
+        margin-right: 40px;
+        padding:    4px 10px;
+        }
+        .navbar a {
+        float: left; /* Laat de links naast elkaar uitlijnen */
+        display: flex; /* Maakt de links een blok element */
+        color: white; /* Tekstkleur wit */
+        text-align: center; /* Centreer de tekst */
+        padding: 14px 20px; /* Ruimte binnen de links */
+        text-decoration: none; /* Geen onderstreping onder de links */
+        justify-content: space-between;
+        
+}
+
     `;
 
     @state()
