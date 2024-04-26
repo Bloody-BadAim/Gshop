@@ -6,11 +6,12 @@ G1: Persoonlijke ontwikkeling: Ik wil mijn cv en portfolio zo samenstellen dat i
 
 G1: Persoonlijke ontwikkeling: Tijdens deze sprint heb ik mijn CV en portfolio samengesteld om mijn ervaringen effectief te presenteren en ben ik klaar om direct te solliciteren bij bedrijven. Ik heb ook mijn LinkedIn-profiel opgezet om mijn professionele netwerk uit te breiden en mijn zichtbaarheid in de branche te vergroten.
 
+[linkedin profielfoto](linkedinpic.png)
 
 G2: Doelgericht interacteren: Ik wil constructief samenwerken in een team, anderen helpen met OOP en veel van hen leren. Ik wil ook een leidende rol op me nemen in het groepje, als scrum master.
 
 G2: Doelgericht interacteren: In deze sprint heb ik de leidende rol binnen ons team op mij genomen, met name als Scrum Master. Dit is zichtbaar in ons samenwerkingscontract 
-
+[samenwerkingscontract](../samenswerkingcontract.md)
 
 G3: Organisatie: Ik wil planmatig werken en volgens een gestructureerde aanpak aan projecten werken. Ik wil met mijn team aan het begin van de sprint deadlines stellen, zodat we weten waar we aan toe zijn. Ook wil ik regelmatig teamvergaderingen houden om van elkaar te leren en duidelijkheid te creëren.
 
@@ -32,8 +33,6 @@ Actie: Ik heb zorgvuldig mijn eerdere projecten en werkervaringen herzien om dez
 Resultaat: Als resultaat van mijn inspanningen is mijn CV nu up-to-date met een duidelijke weergave van mijn professionele traject. Mijn portfolio toont een breed scala aan vaardigheden en projecten. Mijn LinkedIn-profiel is compleet en maakt een professionele indruk, wat mijn zichtbaarheid en netwerkmogelijkheden binnen de markt heeft verbeterd.
 
 Reflectie: Dit proces heeft mij geholpen om mijn professionele prestaties en vaardigheden beter te begrijpen en te presenteren. Het heeft me ook doen inzien hoe belangrijk een sterk online profiel is in de tegenwoordige arbeidsmarkt. Ik heb geleerd dat voortdurende updates en netwerken essentieel zijn voor professionele groei. Voor toekomstige sprints zal ik blijven werken mijn professionele materialen en het uitbreiden van mijn netwerk.
-
-
 
 
 nieuwe leerdoelen (sprint 2)
