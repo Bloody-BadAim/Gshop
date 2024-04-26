@@ -328,6 +328,15 @@ export class Root extends LitElement {
             }}>
                 <a href="#">shopping cart</a>
             </div>
+            <div class="navbar" @click=${(): void => {
+                this.switchPage(RouterPage.Login);
+            }}>
+                <a href="#">login</a>
+            </div><div class="navbar" @click=${(): void => {
+                this.switchPage(RouterPage.Register);
+            }}>
+                <a href="#">sign up</a>
+            </div>
             ${this._isLoggedIn ? html`<li><a href="#">Profiel</a></li>` : nothing}
             ${this._isLoggedIn ? html`<li><a href="#">Uitloggen</a></li>` : nothing}
 
