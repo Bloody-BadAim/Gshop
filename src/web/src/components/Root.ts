@@ -24,6 +24,10 @@ import { RouterPage } from "../utils/RouterPage";
 export class Root extends LitElement {
     [x: string]: any;
     public static styles = css`
+        :host {
+            font-family: "Poppins", sans-serif;
+        }
+
         .service {
             background-color: rgb(54, 62, 152);
             color: white;
