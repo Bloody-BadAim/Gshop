@@ -1,12 +1,12 @@
 import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { UserService } from "../services/UserService";
-import { RouterPage } from "../utils/RouterPage";
+import { UserService } from "../../services/UserService";
+import { RouterPage } from "../../utils/RouterPage";
 
 type SwitchPageFunction = (route: RouterPage) => void;
 
 @customElement("login-page")
-export class ProductPage extends LitElement {
+export class LoginPage extends LitElement {
     @property({ type: Function })
     public switchPage!: SwitchPageFunction;
 

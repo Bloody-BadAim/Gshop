@@ -5,11 +5,12 @@ import { OrderItem } from "@shared/types/OrderItem";
 import { TokenService } from "../services/TokenService";
 import { OrderItemService } from "../services/OrderItemService";
 import { UserHelloResponse } from "@shared/responses/UserHelloResponse";
-import "./ProductPage";
-import "./LoginPage";
-import "./RegisterPage";
-import "./ProductCataloguePage";
-import "./CartPage";
+import "./Product/Page";
+import "./Login/Page";
+import "./Register/Page";
+import "./ProductCatalogue/Page";
+import "./Cart/Page";
+import "./Admin/Page";
 import { RouterPage } from "../utils/RouterPage";
 
 /** Enumeration to keep track of all the different pages */
@@ -177,6 +178,9 @@ export class Root extends LitElement {
             case RouterPage.CartPage:
                 contentTemplate = this.renderCartPage();
                 break;
+            case RouterPage.AdminPage:
+                contentTemplate = this.renderAdminPage();
+                break;
             default:
                 contentTemplate = this.renderHome();
         }
@@ -190,6 +194,13 @@ export class Root extends LitElement {
                         }}
                     >
                         GO TO TEST PRODUCT page
+                    </button>
+                    <button
+                        @click=${(): void => {
+                            this.switchPage(RouterPage.AdminPage);
+                        }}
+                    >
+                        GO TO ADMIN page
                     </button>
                     <button
                         @click=${(): void => {
@@ -225,6 +236,10 @@ export class Root extends LitElement {
 
     private renderProductPage(): TemplateResult {
         return html`<product-page .switchPage="${this.switchPage.bind(this)}"></product-page>`;
+    }
+
+    private renderAdminPage(): TemplateResult {
+        return html`<admin-page .switchPage="${this.switchPage.bind(this)}"></admin-page>`;
     }
 
     private renderProductCataloguePage(): TemplateResult {
