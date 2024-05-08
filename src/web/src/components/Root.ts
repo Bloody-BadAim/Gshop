@@ -295,6 +295,14 @@ export class Root extends LitElement {
                     <div
                         class="navbar"
                         @click=${(): void => {
+                            this.switchPage(RouterPage.AdminPage);
+                        }}
+                    >
+                        <a href="#">Admin</a>
+                    </div>
+                    <div
+                        class="navbar"
+                        @click=${(): void => {
                             this.switchPage(RouterPage.ProductPage);
                         }}
                     >
