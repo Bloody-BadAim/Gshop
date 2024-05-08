@@ -14,6 +14,13 @@ export class ProductPage extends LitElement {
         "Step into the mystery of “Behind Closed Doors” as Jack, where the calm facade of Jack’s life is shattered by a strange tension brewing within his own home. As he awakens to find his wife, Emily, acting peculiarly, he senses something amiss. With unanswered questions lingering, Jack delves into a gripping search through their home, uncovering clues hidden within each room. But as the puzzle pieces fall into place, he inches closer to a shocking revelation behind a secretive door. Will you dare to confront the truth, even if it means unraveling everything you thought you knew?";
 
     public static styles = css`
+        /* Styles for your product page */
+        :host {
+            display: block;
+            max-width: 800px;
+            margin: auto;
+            font-family: Arial, sans-serif;
+        }
         :host {
             display: block;
             max-width: 1200px;
@@ -36,9 +43,48 @@ export class ProductPage extends LitElement {
             width: 12px;
         }
         .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
             display: flex;
             gap: 20px;
             padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .image-container img {
+            width: 100%;
+            border-radius: 5px;
+        }
+        .details-container {
+            display: flex;
+            flex-direction: column;
+        }
+        .price {
+            font-size: 24px;
+            color: green;
+        }
+        .old-price {
+            font-size: 20px;
+            text-decoration: line-through;
+            color: #666;
+        }
+        .button {
+            padding: 10px 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .icon {
+            height: 12px;
+            width: 12px;
+        }
+
+        .breadcrumb {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         }
 
@@ -114,7 +160,7 @@ export class ProductPage extends LitElement {
         return html`
             <div>
                 <div class="breadcrumb">
-                    <a href="#">Home</a>
+                    <a>Home</a>
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
@@ -125,7 +171,7 @@ export class ProductPage extends LitElement {
                     >
                         <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                     </svg>
-                    <a href="#">Merchandise</a>
+                    <a>Merchandise</a>
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
@@ -136,31 +182,86 @@ export class ProductPage extends LitElement {
                     >
                         <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                     </svg>
-                    <a href="#">Accessories</a>
+                    <a>Accessories</a>
                 </div>
                 <div class="product-container">
-                    <div class="main-image">
-                        <img
-                            src="https://s3-alpha-sig.figma.com/img/3462/b081/832bc12d713337479c3311cdeb43bbb9?Expires=1716768000&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=XJ0dnydh~oQjoXngrumTB5ouDl9~CQC9P7ZVoNE3FN33cy-NLeL5cP625dzf0sUTKOBmew36wwhbMNC3-CxksV9ZFKM9glfyITEHF4OIabPQhNBA~lG9~kFHhV1zfieArsl0m8I2YgiPDwFH7evwwLlUnbxjJ2jIUwxq-U78Dmju~O8fZGvRTVB722QzUUuSgZbzr7oojJnDDTfi54L6cKLZ4VCmjwLLko9YhKtGoCfZY4A1Mht0FwEmlb5v0a5lwY44VRrdPwxotlzA8pwyu324Q5Q9ytyuVIx0XHMNEe4T~PYPKFTulhsxG4yPSuDc320E7~-H6IK3PPmxqfHrYw__"
-                            alt="Main Image"
-                        />
+                    <div class="image-container">
+                        <img src="/path/to/your/image.jpg" alt="Leather Patch Cap" />
                     </div>
                     <div class="details-container">
-                        <h1>${this.title}</h1>
-                        <div class="price">€${this.price.toFixed(2)}</div>
-                        <p>${this.description}</p>
-                        <div id="order-container">
-                            <div class="quantity-container">
-                                <button @click="${this.decreaseQuantity}">-</button>
-                                <input type="number" value="1" min="1" />
-                                <button @click="${this.increaseQuantity}">+</button>
-                            </div>
-                            <button class="button">Add to Cart</button>
+                        <h1>Leather Patch Cap</h1>
+                        <span class="price">€26.00</span>
+                        <span class="old-price">€30.00</span>
+                        <div>
+                            <label for="size-select">Choose Size</label>
+                            <select id="size-select">
+                                <option value="small">Small</option>
+                                <option value="medium">Medium</option>
+                                <option value="large">Large</option>
+                                <option value="x-large">X-Large</option>
+                            </select>
                         </div>
+                        <button class="button">Add to Cart</button>
                     </div>
                 </div>
-                <h2>Product Details</h2>
-                <p>${this.description}</p>
+                <div>
+                    <div class="breadcrumb">
+                        <a href="#">Home</a>
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke-width="1.5"
+                            stroke="currentColor"
+                            class="icon"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="m8.25 4.5 7.5 7.5-7.5 7.5"
+                            />
+                        </svg>
+                        <a href="#">Merchandise</a>
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke-width="1.5"
+                            stroke="currentColor"
+                            class="icon"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="m8.25 4.5 7.5 7.5-7.5 7.5"
+                            />
+                        </svg>
+                        <a href="#">Accessories</a>
+                    </div>
+                    <div class="product-container">
+                        <div class="main-image">
+                            <img
+                                src="https://s3-alpha-sig.figma.com/img/3462/b081/832bc12d713337479c3311cdeb43bbb9?Expires=1716768000&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=XJ0dnydh~oQjoXngrumTB5ouDl9~CQC9P7ZVoNE3FN33cy-NLeL5cP625dzf0sUTKOBmew36wwhbMNC3-CxksV9ZFKM9glfyITEHF4OIabPQhNBA~lG9~kFHhV1zfieArsl0m8I2YgiPDwFH7evwwLlUnbxjJ2jIUwxq-U78Dmju~O8fZGvRTVB722QzUUuSgZbzr7oojJnDDTfi54L6cKLZ4VCmjwLLko9YhKtGoCfZY4A1Mht0FwEmlb5v0a5lwY44VRrdPwxotlzA8pwyu324Q5Q9ytyuVIx0XHMNEe4T~PYPKFTulhsxG4yPSuDc320E7~-H6IK3PPmxqfHrYw__"
+                                alt="Main Image"
+                            />
+                        </div>
+                        <div class="details-container">
+                            <h1>${this.title}</h1>
+                            <div class="price">€${this.price.toFixed(2)}</div>
+                            <p>${this.description}</p>
+                            <div id="order-container">
+                                <div class="quantity-container">
+                                    <button @click="${this.decreaseQuantity}">-</button>
+                                    <input type="number" value="1" min="1" />
+                                    <button @click="${this.increaseQuantity}">+</button>
+                                </div>
+                                <button class="button">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <h2>Product Details</h2>
+                    <p>${this.description}</p>
+                </div>
             </div>
         `;
     }
