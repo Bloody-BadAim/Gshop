@@ -419,7 +419,7 @@ export class Root extends LitElement {
      */
     private renderHome(): TemplateResult {
        
-        
+       // const orderMerch:TemplateResult[] = this._orderMerch.map((e) => this.renderOrderMerch(e));
         
         const orderItems: TemplateResult[] = this._orderItems.map((e) => this.renderOrderItem(e));
 
@@ -438,13 +438,17 @@ export class Root extends LitElement {
                 
             <!-- <div class="items-container"> -->
                 <div class = "item-container">
-           <div class="order-item">${orderItems}
+           <div class="order-items">${orderItems}
+          
            
             </div><button class="shop-button" @click=${(): void => {
         this.switchPage(RouterPage.ProductCataloguePage);
     }}>Shop Now</button>
-                </div>
-        <!-- </div> -->
+                </div> 
+                <div class = "item-container">
+                <div class="order-items">${orderItems}
+</div></div>
+        
              </header>
              
              
