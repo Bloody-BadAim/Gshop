@@ -1,5 +1,5 @@
 import { LitElement, TemplateResult, css, html, nothing } from "lit";
-import { customElement, state } from "lit/decorators.js";
+import { customElement, property, state } from "lit/decorators.js";
 import { UserService } from "../services/UserService";
 import { OrderItem } from "@shared/types/OrderItem";
 import { TokenService } from "../services/TokenService";
@@ -19,10 +19,59 @@ import { RouterPage } from "../utils/RouterPage";
  *
  * @todo Most of the logic in this component is over-simplified. You will have to replace most of if with actual implementions.
  */
-@customElement("webshop-root")
+
+
+
+@customElement("game-carousel")
+export class GameCarousel extends LitElement {
+  @property({ type: Number })
+  private currentIndex: number = 0;
+
+  @property({ type: Array })
+  private items: Array<{ title: string; price: string; image: string }> = [
+    { title: "Lost Memories", price: "€24,99", image: "path/to/lost-memories.png" },
+    { title: "Lost In Dissonance", price: "€24,99", image: "path/to/lost-in-dissonance.png" },
+    { title: "Lost Girl", price: "€24,99", image: "path/to/lost-girl.png" },
+    { title: "CodeQuest", price: "€24,99", image: "path/to/codequest.png" },
+  ];
+
+  private showNextItem(): void {
+    this.currentIndex = (this.currentIndex + 1) % this.items.length;
+    return;
+  }
+
+  private showPreviousItem(): void {
+    this.currentIndex = (this.currentIndex - 1 + this.items.length) % this.items.length;
+    return;
+  }
+
+  protected render(): TemplateResult {
+    return html`
+      <div class="carousel">
+        <button class="arrow arrow-left" @click="${this.showPreviousItem}">&#9664;</button>
+        ${this.items.map(
+          (item, index) => html`
+            <div class="item ${index === this.currentIndex ? "active" : ""}">
+              <img src="${item.image}" alt="${item.title}" />
+              <h3>${item.title}</h3>
+              <p>${item.price}</p>
+            </div>
+          `
+        )}
+        <button class="arrow arrow-right" @click="${this.showNextItem}">&#9654;</button>
+      </div>
+    `;
+  }
+}
+
+        
+
+    
+    @customElement("webshop-root")
 export class Root extends LitElement {
     [x: string]: any;
     public static styles = css`
+
     .service{
         background-color: rgb(54,62,152); 
         color: white;
@@ -42,17 +91,23 @@ export class Root extends LitElement {
         
         
     }
+    .order-item img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover; /* This keeps the aspect ratio and fills the frame */
+}
+
     
     
     .order-item {
+       
         display: inline-block;
         /* Afgeronde hoeken voor de order-item */
-        padding: 70px; /* Ruimte binnen de order-item */
-        margin: 70px; /* Ruimte tussen de order-items */
-        background-image: url("/public/assets/img/gamePicture.png");
+        /* Ruimte tussen de order-items */
+       
         background-repeat: no-repeat;
-    background-size: cover; /* Gebruik 'contain' als je wilt dat de hele afbeelding zichtbaar is */
-    background-position: center center;
+        background-size: cover; /* Gebruik 'contain' als je wilt dat de hele afbeelding zichtbaar is */
+        background-position: center center;
     }
     .item-container {
     display: block; /* Verander dit in 'block' als '.order-item' de container is voor individuele items */
@@ -456,24 +511,33 @@ export class Root extends LitElement {
     }
 
 
-    /**
+   /**
      * Renders a single order item
      *
      * @param orderItem Order item to render
      */
-    private renderOrderItem(orderItem: OrderItem): TemplateResult {
-        return html`
-            <div class="order-item">
+   private renderOrderItem(orderItem: OrderItem): TemplateResult {
+    const imageUrl: string = orderItem.imageURLs?.[0] ?? "fallback-image-url.jpg"; // Voeg je fallback image URL hier toe
+    return html` 
+        <div class="order-item">
+       <div class="item-image">
+            <img src="${imageUrl}" alt="${orderItem.name}" />
+        </div>
+            <div class="item-details">
                 <h2>${orderItem.name}</h2>
                 <p>${orderItem.description}</p>
+                <p class="price">€${orderItem.price}</p>
                 ${this._isLoggedIn
-                    ? html`<button @click=${async (): Promise<void> => await this.addItemToCart(orderItem)}>
+                    ? html`<button
+                          @click=${async (): Promise<void> => await this.addItemToCart(orderItem)}
+                      >
                           Toevoegen aan winkelmandje
                       </button>`
                     : nothing}
             </div>
-        `;
-    }
+        </div>
+    `;
+}
 
     /**
      * Renders the login button in the navigation
