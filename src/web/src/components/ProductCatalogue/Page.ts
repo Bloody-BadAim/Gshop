@@ -1,6 +1,7 @@
 import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { RouterPage } from "../utils/RouterPage";
+import { RouterPage } from "../../utils/RouterPage";
+
 
 type SwitchPageFunction = (route: RouterPage) => void;
 

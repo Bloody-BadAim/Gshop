@@ -15,7 +15,7 @@ export class AdminPage extends LitElement {
             display: block;
             padding: 24px;
             box-sizing: border-box;
-            font-family: 'Arial', sans-serif;
+            font-family: "Arial", sans-serif;
         }
         .product-grid {
             display: grid;
@@ -23,9 +23,16 @@ export class AdminPage extends LitElement {
             gap: 16px;
         }
         .product-card {
-            border: 1px solid #ccc;
             padding: 16px;
             text-align: center;
+            border-radius: 20px;
+            box-shadow: 1px 2px 3px 0px rgba(0, 0, 0, 0.46);
+        }
+        .product-image {
+            object-fit: contain;
+            width: 100%;
+            height: 300px;
+            margin-bottom: 10px;
         }
     `;
 
@@ -46,13 +53,16 @@ export class AdminPage extends LitElement {
         return html`
             <h1>All Products</h1>
             <div class="product-grid">
-                ${this.orderItems.map(item => html`
-                    <div class="product-card">
-                        <h3>${item.name}</h3>
-                        <p>${item.description}</p>
-                        <p><strong>€${item.price}</strong></p>
-                    </div>
-                `)}
+                ${this.orderItems.map(
+                    (item) => html`
+                        <div class="product-card">
+                            <img class="product-image" src="/assets/img/${item.id}.png" alt="${item.name}" />
+                            <h3>${item.name}</h3>
+                            <p>${item.description}</p>
+                            <p><strong>€${item.price}</strong></p>
+                        </div>
+                    `
+                )}
             </div>
         `;
     }
