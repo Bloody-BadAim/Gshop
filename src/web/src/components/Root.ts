@@ -13,52 +13,60 @@ import "./Cart/Page";
 import "./Admin/Page";
 import { RouterPage } from "../utils/RouterPage";
 
-/** Enumeration to keep track of all the different pages */
 
-/**
- * Custom element based on Lit for the header of the webshop.
- *
- * @todo Most of the logic in this component is over-simplified. You will have to replace most of if with actual implementions.
- */
-@customElement("webshop-root")
+ 
+        
+
+    
+    @customElement("webshop-root")
 export class Root extends LitElement {
     [x: string]: any;
     public static styles = css`
-        .service {
-            background-color: rgb(54, 62, 152);
-            color: white;
-            text-align: center;
-        }
-        .footer-section {
-            display: inline-block;
-            margin: 70px;
-        }
-        .footer {
-        }
+    .service{
+        background-color: rgb(54,62,152); 
+        color: white;
+        text-align:center;
+        
+        
 
-        .order-item {
-            display: inline-block;
-            /* Afgeronde hoeken voor de order-item */
-            padding: 70px; /* Ruimte binnen de order-item */
-            margin: 70px; /* Ruimte tussen de order-items */
-            background-image: url("/public/assets/img/gamePicture.png");
-            background-repeat: no-repeat;
-            background-size: cover; /* Gebruik 'contain' als je wilt dat de hele afbeelding zichtbaar is */
-            background-position: center center;
-        }
-        .item-container {
-            display: block; /* Verander dit in 'block' als '.order-item' de container is voor individuele items */
-            text-align: center; /* Dit zal de 'Shop Now' knop centreren */
-            background-color: white;
-            border: 8px solid black;
-            border-radius: 10px;
-            padding: 70px;
-            margin: 70px auto; /* Dit zorgt ervoor dat '.order-item' gecentreerd wordt als het een block-level element is */
-            background-image: url("/public/assets/img/homepageAchtergrond.png");
-            background-repeat: no-repeat;
-            background-size: cover; /* Gebruik 'contain' als je wilt dat de hele afbeelding zichtbaar is */
-            background-position: center center;
-        }
+
+    }
+    .footer-section{
+
+        display:inline-block;
+        margin: 70px;
+        
+    }
+    .footer{
+        
+        
+    }
+    
+    
+    .order-item {
+        display: inline-block;
+        /* Afgeronde hoeken voor de order-item */
+        padding: 70px; /* Ruimte binnen de order-item */
+        margin: 70px; /* Ruimte tussen de order-items */
+        background-image: url("/public/assets/img/gamePicture.png");
+        background-repeat: no-repeat;
+    background-size: cover; /* Gebruik 'contain' als je wilt dat de hele afbeelding zichtbaar is */
+    background-position: center center;
+    }
+    .item-container {
+    display: block; /* Verander dit in 'block' als '.order-item' de container is voor individuele items */
+    text-align: center; /* Dit zal de 'Shop Now' knop centreren */
+    background-color: white;
+    border: 8px solid black;
+    border-radius: 10px;
+    padding: 70px;
+    margin: 70px auto; /* Dit zorgt ervoor dat '.order-item' gecentreerd wordt als het een block-level element is */
+    background-image: url("/public/assets/img/homepageAchtergrond.png");
+    background-repeat: no-repeat;
+    background-size: cover; /* Gebruik 'contain' als je wilt dat de hele afbeelding zichtbaar is */
+    background-position: center center;
+}
+
 
         .shop-button {
             display: inline-block; /* Dit zorgt ervoor dat de knop zijn width behoudt en gecentreerd kan worden met 'text-align' */
@@ -135,18 +143,21 @@ export class Root extends LitElement {
             padding: 4px 10px;
         }
         .navbar a {
-            float: left; /* Laat de links naast elkaar uitlijnen */
-            display: flex; /* Maakt de links een blok element */
-            color: white; /* Tekstkleur wit */
-            text-align: center; /* Centreer de tekst */
-            padding: 14px 20px; /* Ruimte binnen de links */
-            text-decoration: none; /* Geen onderstreping onder de links */
-            justify-content: space-between;
+        float: left; /* Laat de links naast elkaar uitlijnen */
+        display: flex; /* Maakt de links een blok element */
+        color: white; /* Tekstkleur wit */
+        text-align: center; /* Centreer de tekst */
+        padding: 14px 20px; /* Ruimte binnen de links */
+        text-decoration: none; /* Geen onderstreping onder de links */
+        justify-content: space-between;
 
-            .items-container {
-                background-color: rgb(54, 62, 152);
-            }
+        .items-container{
+            background-color: rgb(54,62,152);
+
         }
+        
+}
+
     `;
 
     @state()
@@ -274,7 +285,8 @@ export class Root extends LitElement {
 
         return html`
             <header>
-                <nav>
+                <nav> 
+                
                     <div
                         class="logo"
                         @click=${(): void => {
@@ -283,78 +295,53 @@ export class Root extends LitElement {
                     >
                         <img src="/assets/img/logo.png" alt="Logo" />
                     </div>
+              
+                
+               
+            
+            <div class="navbar" @click=${(): void => {
+                this._currentPage = RouterPage.Home;
+            }}>
+                <a href="#">Home</a>
+            </div>
+            <div class="navbar" @click=${(): void => {
+                this.switchPage(RouterPage.ProductPage);
+            }}>
+                <a href="#">Products</a>
+            </div>
+            <div class="navbar" @click=${(): void => {
+                this.switchPage(RouterPage.ProductCataloguePage);
+            }}>
+                <a href="#">catalogue page</a>
+            </div>
+            <div class="navbar" @click=${(): void => {
+                this.switchPage(RouterPage.CartPage);
+            }}>
+                <a href="#">News</a>
+            </div>
+            <div class="navbar" @click=${(): void => {
+                this.switchPage(RouterPage.CartPage);
+            }}>
+                <a href="#">shopping cart</a>
+            </div>
+            <div class="navbar" @click=${(): void => {
+                this.switchPage(RouterPage.Login);
+            }}>
+                <a href="#">login</a>
+            </div><div class="navbar" @click=${(): void => {
+                this.switchPage(RouterPage.Register);
+            }}>
+                <a href="#">sign up</a>
+            </div>
+            ${this._isLoggedIn ? html`<li><a href="#">Profiel</a></li>` : nothing}
+            ${this._isLoggedIn ? html`<li><a href="#">Uitloggen</a></li>` : nothing}
 
-                    <div
-                        class="navbar"
-                        @click=${(): void => {
-                            this._currentPage = RouterPage.Home;
-                        }}
-                    >
-                        <a href="#">Home</a>
-                    </div>
-                    <div
-                        class="navbar"
-                        @click=${(): void => {
-                            this.switchPage(RouterPage.AdminPage);
-                        }}
-                    >
-                        <a href="#">Admin</a>
-                    </div>
-                    <div
-                        class="navbar"
-                        @click=${(): void => {
-                            this.switchPage(RouterPage.ProductPage);
-                        }}
-                    >
-                        <a href="#">Products</a>
-                    </div>
-                    <div
-                        class="navbar"
-                        @click=${(): void => {
-                            this.switchPage(RouterPage.ProductCataloguePage);
-                        }}
-                    >
-                        <a href="#">catalogue page</a>
-                    </div>
-                    <div
-                        class="navbar"
-                        @click=${(): void => {
-                            this.switchPage(RouterPage.CartPage);
-                        }}
-                    >
-                        <a href="#">News</a>
-                    </div>
-                    <div
-                        class="navbar"
-                        @click=${(): void => {
-                            this.switchPage(RouterPage.CartPage);
-                        }}
-                    >
-                        <a href="#">shopping cart</a>
-                    </div>
-                    <div
-                        class="navbar"
-                        @click=${(): void => {
-                            this.switchPage(RouterPage.Login);
-                        }}
-                    >
-                        <a href="#">login</a>
-                    </div>
-                    <div
-                        class="navbar"
-                        @click=${(): void => {
-                            this.switchPage(RouterPage.Register);
-                        }}
-                    >
-                        <a href="#">sign up</a>
-                    </div>
-                    ${this._isLoggedIn ? html`<li><a href="#">Profiel</a></li>` : nothing}
-                    ${this._isLoggedIn ? html`<li><a href="#">Uitloggen</a></li>` : nothing}
+       <div class="search">
+        <input type="text" placeholder="Search..." />
+        <button type="submit">Search</button>
+    </div>
+                        
 
-                    <div class="search">
-                        <input type="text" placeholder="Search..." />
-                        <button type="submit">Search</button>
-                    </div>
 
                     <!-- ${this.renderLoginInNav()} ${this.renderRegisterInNav()} ${this.renderCartInNav()} -->
                     ${this.renderLogoutInNav()}
@@ -363,34 +350,34 @@ export class Root extends LitElement {
             <main>${contentTemplate}</main>
 
             <footer class="service">
-                <div class="footer">
-                    <div class="footer-section">
-                        <h3>shop</h3>
-                        <ul>
-                            <li><a href="#"></a>dgsedgfsxfz</li>
-                            <li><a href="#"></a>dsxbgc</li>
-                            <li><a href="#"></a>rehfdhgfc</li>
-                        </ul>
-                    </div>
-                    <div class="footer-section">
-                        <h3>Privacy</h3>
-                        <ul>
-                            <li><a href="#"></a>dfgsgxedc</li>
-                            <li><a href="#"></a>dsgdxcsdxv</li>
-                            <li><a href="#"></a>sgdxvcxv</li>
-                        </ul>
-                    </div>
-                    <div class="footer-section">
-                        <h3>customer service</h3>
-                        <ul>
-                            <li><a href="#"></a>dfsgxdf</li>
-                            <li><a href="#"></a>fsdgvdc</li>
-                            <li><a href="#"></a>sedgvsdxgvx</li>
-                        </ul>
-                    </div>
-                </div>
-                <footer class="copyright">Copyright &copy; Luca Stars 2024</footer>
-            </footer>
+  <div class="footer">
+    <div class="footer-section">
+      <h3>shop</h3>
+      <ul>
+        <li><a href="#"></a>dgsedgfsxfz</li>
+        <li><a href="#"></a>dsxbgc</li>
+        <li><a href="#"></a>rehfdhgfc</li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h3>Privacy </h3>
+      <ul>
+        <li><a href="#"></a>dfgsgxedc</li>
+        <li><a href="#"></a>dsgdxcsdxv</li>
+        <li><a href="#"></a>sgdxvcxv</li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h3>customer service</h3>
+      <ul>
+        <li><a href="#"></a>dfsgxdf</li>
+        <li><a href="#"></a>fsdgvdc</li>
+        <li><a href="#"></a>sedgvsdxgvx</li>
+      </ul>
+    </div>
+  </div>
+<footer class= "copyright"> Copyright &copy; Luca Stars 2024</footer>
+          </footer>
         `;
     }
 
@@ -429,6 +416,9 @@ export class Root extends LitElement {
      * Renders the home page, which contains a list of all order items.
      */
     private renderHome(): TemplateResult {
+       
+        
+        
         const orderItems: TemplateResult[] = this._orderItems.map((e) => this.renderOrderItem(e));
 
         if (orderItems.length === 0) {
@@ -438,47 +428,52 @@ export class Root extends LitElement {
             <header>
                 <h1>Welkom op de Luca Stars webshop!</h1>
 
-                ${this._isLoggedIn
-                    ? nothing
-                    : html`<p>
-                          Je moet ingelogd zijn om producten aan je winkelmandje toe te kunnen voegen!
-                      </p>`}
-
-                <!-- <div class="items-container"> -->
-                <div class="item-container">
-                    <div class="order-item">${orderItems}</div>
-                    <button
-                        class="shop-button"
-                        @click=${(): void => {
-                            this.switchPage(RouterPage.ProductCataloguePage);
-                        }}
-                    >
-                        Shop Now
-                    </button>
+  ${this._isLoggedIn
+                ? nothing
+                : html`<p>Je moet ingelogd zijn om producten aan je winkelmandje toe te kunnen voegen!</p>`}
+                
+            <!-- <div class="items-container"> -->
+                <div class = "item-container">
+           <div class="order-item">${orderItems}
+           
+            </div><button class="shop-button" @click=${(): void => {
+        this.switchPage(RouterPage.ProductCataloguePage);
+    }}>Shop Now</button>
                 </div>
-                <!-- </div> -->
-            </header>
+        <!-- </div> -->
+             </header>
+             
+             
         `;
     }
 
-    /**
+   /**
      * Renders a single order item
      *
      * @param orderItem Order item to render
      */
-    private renderOrderItem(orderItem: OrderItem): TemplateResult {
-        return html`
-            <div class="order-item">
+   private renderOrderItem(orderItem: OrderItem): TemplateResult {
+    const imageUrl: string = orderItem.imageURLs?.[0] ?? "fallback-image-url.jpg"; // Voeg je fallback image URL hier toe
+    return html` 
+        <div class="order-item">
+       <div class="item-image">
+            <img src="${imageUrl}" alt="${orderItem.name}" />
+        </div>
+            <div class="item-details">
                 <h2>${orderItem.name}</h2>
                 <p>${orderItem.description}</p>
+                <p class="price">€${orderItem.price}</p>
                 ${this._isLoggedIn
-                    ? html`<button @click=${async (): Promise<void> => await this.addItemToCart(orderItem)}>
+                    ? html`<button
+                          @click=${async (): Promise<void> => await this.addItemToCart(orderItem)}
+                      >
                           Toevoegen aan winkelmandje
                       </button>`
                     : nothing}
             </div>
-        `;
-    }
+        </div>
+    `;
+}
 
     /**
      * Renders the login button in the navigation
