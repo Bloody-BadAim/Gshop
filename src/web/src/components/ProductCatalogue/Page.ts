@@ -29,7 +29,7 @@ export class ProductCataloguePage extends LitElement {
         }
 
         .category-item {
-            position: relative; /* Position relative for dropdown button positioning */
+            position: relative;
             padding: 10px;
             color: #333;
             cursor: pointer;
@@ -37,7 +37,7 @@ export class ProductCataloguePage extends LitElement {
         }
 
         .category-item.all {
-            color: #3f51b5; /* Style All as active */
+            color: #3f51b5;
         }
 
         .category-item:hover {
@@ -61,8 +61,43 @@ export class ProductCataloguePage extends LitElement {
         .dropdown-button:hover {
             color: #3f51b5;
         }
+
+        .wrapper {
+            display: grid;
+            grid-template-columns: 200px 200px 200px;
+            margin-left: 240px;
+            column-gap: 10px;
+            row-gap: 1em;
+        }
+
+        .wrapper figure {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin: 0;
+        }
+
+        .wrapper figcaption {
+            margin-top: 0.5em;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .wrapper img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .wrapper .price {
+            align-self: flex-start;
+            margin-top: 0.2em;
+            font-size: 14px;
+            color: #333;
+        }
     `;
-    
+
     protected render(): TemplateResult {
         return html`
             <div class="category-filter">
@@ -74,6 +109,51 @@ export class ProductCataloguePage extends LitElement {
                     <li class="category-item">Bottoms <button class="dropdown-button">▼</button></li>
                     <li class="category-item">Accessories <button class="dropdown-button">▼</button></li>
                 </ul>
+            </div>
+
+            <div class="wrapper">
+                <figure>
+                    <img src="/assets/img/sweatshirt.png" alt="Photo 1" />
+                    <figcaption>
+                        <p>Sweatshirt</p>
+                        <span class="price">$40.00</span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="/assets/img/oversized_hoodie.png" alt="Photo 2" />
+                    <figcaption>
+                        <p>Oversized Hoodie</p>
+                        <span class="price">$50.00</span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="/assets/img/oversized_tshirt.png" alt="Photo 3" />
+                    <figcaption>
+                        <p>Oversized T-Shirt</p>
+                        <span class="price">$30.00</span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="/assets/img/pullover.png" alt="Photo 4" />
+                    <figcaption>
+                        <p>Pullover</p>
+                        <span class="price">$45.00</span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="/assets/img/tank.png" alt="Photo 5" />
+                    <figcaption>
+                        <p>Tank</p>
+                        <span class="price">$20.00</span>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="/assets/img/tshirt.png" alt="Photo 6" />
+                    <figcaption>
+                        <p>T-Shirt</p>
+                        <span class="price">$25.00</span>
+                    </figcaption>
+                </figure>
             </div>
         `;
     }
