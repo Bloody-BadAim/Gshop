@@ -1,9 +1,10 @@
 export enum RouterPage {
-    Home = "orderItems",
-    Login = "login",
-    Register = "register",
-    ProductPage = "productPage",
-    CartPage = "cartPage",
-    ProductCataloguePage = "productCataloguePage",
-    AdminPage = "adminPage",
+    Home = "OrderItems",
+    Login = "Login",
+    Register = "Register",
+    ProductPage = "ProductPage",
+    CartPage = "CartPage",
+    ProductCataloguePage = "ProductCataloguePage",
+    AdminPage = "AdminPage",
+    NewsPage = "NewsPage"
 }

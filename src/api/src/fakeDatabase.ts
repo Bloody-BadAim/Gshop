@@ -47,6 +47,6 @@ export const orderItems: OrderItem[] = [
         name: "",
         description: "gbfdf",
         price: 10,
-        imageURLs: ["https://lucastars.hbo-ict.cloud/media/4dea3afc5930410c93eb549cc6c2177e/00000006000000000000000000000000.png"]
+        imageURLs: ["/assets/img/LucaStars cap F1.jpeg"]
     }
 ];
