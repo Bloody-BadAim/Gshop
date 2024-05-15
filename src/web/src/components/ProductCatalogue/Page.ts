@@ -5,7 +5,7 @@ import { RouterPage } from "../utils/RouterPage";
 type SwitchPageFunction = (route: RouterPage) => void;
 
 @customElement("product-catalogue-page")
-export class ProductPage extends LitElement {
+export class ProductCataloguePage extends LitElement {
     @property({ type: Function })
     public switchPage!: SwitchPageFunction;
 
