@@ -17,9 +17,24 @@ export class ProductPage extends LitElement {
         /* Styles for your product page */
         :host {
             display: block;
-            max-width: 800px;
+            max-width: 1200px;
             margin: auto;
             font-family: Arial, sans-serif;
+            color: #333;
+        }
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        .breadcrumb a {
+            color: #007bff;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+        .breadcrumb .icon {
+            height: 12px;
+            width: 12px;
         }
         :host {
             display: block;
@@ -51,35 +66,67 @@ export class ProductPage extends LitElement {
             padding: 20px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         }
-        .image-container img {
+        .image-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .image-gallery img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+        .main-image {
+            flex: 1;
+            max-width: 400px;
+        }
+        .main-image img {
             width: 100%;
             border-radius: 5px;
         }
         .details-container {
+            flex: 2;
             display: flex;
             flex-direction: column;
         }
+        .details-container h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .details-container p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
         .price {
             font-size: 24px;
-            color: green;
+            color: #373e98;
+            margin-bottom: 20px;
         }
-        .old-price {
-            font-size: 20px;
-            text-decoration: line-through;
-            color: #666;
-        }
-        .button {
+
+        .quantity-container {
+            display: flex;
+            align-items: center;
+            background-color: #f5f5f5;
+            border-radius: 25px;
             padding: 10px 20px;
-            background-color: blue;
-            color: white;
+        }
+
+        .quantity-container button {
+            background: none;
             border: none;
-            border-radius: 5px;
+            font-size: 24px;
             cursor: pointer;
         }
 
-        .icon {
-            height: 12px;
-            width: 12px;
+        .quantity-container input {
+            width: 40px;
+            text-align: center;
+            margin: 0 10px;
+            border: none;
+            background: none;
+            font-size: 18px;
         }
 
         .breadcrumb {
@@ -160,7 +207,7 @@ export class ProductPage extends LitElement {
         return html`
             <div>
                 <div class="breadcrumb">
-                    <a>Home</a>
+                    <a href="#">Home</a>
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
@@ -171,7 +218,7 @@ export class ProductPage extends LitElement {
                     >
                         <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                     </svg>
-                    <a>Merchandise</a>
+                    <a href="#">Merchandise</a>
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
@@ -182,26 +229,32 @@ export class ProductPage extends LitElement {
                     >
                         <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                     </svg>
-                    <a>Accessories</a>
+                    <a href="#">Accessories</a>
                 </div>
                 <div class="product-container">
-                    <div class="image-container">
-                        <img src="/path/to/your/image.jpg" alt="Leather Patch Cap" />
+                    <div class="image-gallery">
+                        <img src="screenshot1.png" alt="Screenshot 1" />
+                        <img src="screenshot2.png" alt="Screenshot 2" />
+                        <img src="screenshot3.png" alt="Screenshot 3" />
+                    </div>
+                    <div class="main-image">
+                        <img
+                            src="https://s3-alpha-sig.figma.com/img/3462/b081/832bc12d713337479c3311cdeb43bbb9?Expires=1716768000&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=XJ0dnydh~oQjoXngrumTB5ouDl9~CQC9P7ZVoNE3FN33cy-NLeL5cP625dzf0sUTKOBmew36wwhbMNC3-CxksV9ZFKM9glfyITEHF4OIabPQhNBA~lG9~kFHhV1zfieArsl0m8I2YgiPDwFH7evwwLlUnbxjJ2jIUwxq-U78Dmju~O8fZGvRTVB722QzUUuSgZbzr7oojJnDDTfi54L6cKLZ4VCmjwLLko9YhKtGoCfZY4A1Mht0FwEmlb5v0a5lwY44VRrdPwxotlzA8pwyu324Q5Q9ytyuVIx0XHMNEe4T~PYPKFTulhsxG4yPSuDc320E7~-H6IK3PPmxqfHrYw__"
+                            alt="Main Image"
+                        />
                     </div>
                     <div class="details-container">
-                        <h1>Leather Patch Cap</h1>
-                        <span class="price">€26.00</span>
-                        <span class="old-price">€30.00</span>
-                        <div>
-                            <label for="size-select">Choose Size</label>
-                            <select id="size-select">
-                                <option value="small">Small</option>
-                                <option value="medium">Medium</option>
-                                <option value="large">Large</option>
-                                <option value="x-large">X-Large</option>
-                            </select>
+                        <h1>${this.title}</h1>
+                        <div class="price">€${this.price.toFixed(2)}</div>
+                        <p>${this.description}</p>
+                        <div id="order-container">
+                            <div class="quantity-container">
+                                <button @click="${this.decreaseQuantity}">-</button>
+                                <input type="number" value="1" min="1" />
+                                <button @click="${this.increaseQuantity}">+</button>
+                            </div>
+                            <button class="button">Add to Cart</button>
                         </div>
-                        <button class="button">Add to Cart</button>
                     </div>
                 </div>
                 <div>
