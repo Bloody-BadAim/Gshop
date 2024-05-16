@@ -12,15 +12,6 @@ export class ProductPage extends LitElement {
     @property({ type: String })
     public description: string =
         "Step into the mystery of “Behind Closed Doors” as Jack, where the calm facade of Jack’s life is shattered by a strange tension brewing within his own home. As he awakens to find his wife, Emily, acting peculiarly, he senses something amiss. With unanswered questions lingering, Jack delves into a gripping search through their home, uncovering clues hidden within each room. But as the puzzle pieces fall into place, he inches closer to a shocking revelation behind a secretive door. Will you dare to confront the truth, even if it means unraveling everything you thought you knew?";
-    @property({ type: Number })
-    public price: number = 24.99;
-
-    @property({ type: String })
-    public title: string = "Behind Closed Doors";
-
-    @property({ type: String })
-    public description: string =
-        "Step into the mystery of “Behind Closed Doors” as Jack, where the calm facade of Jack’s life is shattered by a strange tension brewing within his own home. As he awakens to find his wife, Emily, acting peculiarly, he senses something amiss. With unanswered questions lingering, Jack delves into a gripping search through their home, uncovering clues hidden within each room. But as the puzzle pieces fall into place, he inches closer to a shocking revelation behind a secretive door. Will you dare to confront the truth, even if it means unraveling everything you thought you knew?";
 
     public static styles = css`
         :host {
@@ -73,18 +64,7 @@ export class ProductPage extends LitElement {
             padding: 20px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         }
-        .image-gallery {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .image-gallery img {
-            width: 100px;
-            height: 100px;
-            object-fit: cover;
-            cursor: pointer;
-            border: 1px solid #ddd;
-        }
+
         .main-image {
             flex: 1;
             max-width: 400px;
@@ -250,13 +230,6 @@ export class ProductPage extends LitElement {
                     <a href="#">Accessories</a>
                 </div>
                 <div class="product-container">
-                    <<<<<<< HEAD =======
-                    <div class="image-gallery">
-                        <img src="screenshot1.png" alt="Screenshot 1" />
-                        <img src="screenshot2.png" alt="Screenshot 2" />
-                        <img src="screenshot3.png" alt="Screenshot 3" />
-                    </div>
-                    >>>>>>> 1c5ce16e5e3925356d7dfdea39e9993a59cab03c
                     <div class="main-image">
                         <img
                             src="https://s3-alpha-sig.figma.com/img/3462/b081/832bc12d713337479c3311cdeb43bbb9?Expires=1716768000&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=XJ0dnydh~oQjoXngrumTB5ouDl9~CQC9P7ZVoNE3FN33cy-NLeL5cP625dzf0sUTKOBmew36wwhbMNC3-CxksV9ZFKM9glfyITEHF4OIabPQhNBA~lG9~kFHhV1zfieArsl0m8I2YgiPDwFH7evwwLlUnbxjJ2jIUwxq-U78Dmju~O8fZGvRTVB722QzUUuSgZbzr7oojJnDDTfi54L6cKLZ4VCmjwLLko9YhKtGoCfZY4A1Mht0FwEmlb5v0a5lwY44VRrdPwxotlzA8pwyu324Q5Q9ytyuVIx0XHMNEe4T~PYPKFTulhsxG4yPSuDc320E7~-H6IK3PPmxqfHrYw__"
@@ -284,28 +257,16 @@ export class ProductPage extends LitElement {
     }
 
     private decreaseQuantity(): void {
-        const input: HTMLInputElement | null = this.shadowRoot?.querySelector("input[type='number']");
+        const input: HTMLInputElement | null | undefined =
+            this.shadowRoot?.querySelector("input[type='number']");
         if (input && input.valueAsNumber > 1) {
             input.valueAsNumber -= 1;
         }
     }
 
     private increaseQuantity(): void {
-        const input: HTMLInputElement | null = this.shadowRoot?.querySelector("input[type='number']");
-        if (input) {
-            input.valueAsNumber += 1;
-        }
-    }
-
-    private decreaseQuantity(): void {
-        const input: HTMLInputElement | null = this.shadowRoot?.querySelector("input[type='number']");
-        if (input && input.valueAsNumber > 1) {
-            input.valueAsNumber -= 1;
-        }
-    }
-
-    private increaseQuantity(): void {
-        const input: HTMLInputElement | null = this.shadowRoot?.querySelector("input[type='number']");
+        const input: HTMLInputElement | null | undefined =
+            this.shadowRoot?.querySelector("input[type='number']");
         if (input) {
             input.valueAsNumber += 1;
         }
