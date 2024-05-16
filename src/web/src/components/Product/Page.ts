@@ -41,18 +41,7 @@ export class ProductPage extends LitElement {
             padding: 20px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         }
-        .image-gallery {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .image-gallery img {
-            width: 100px;
-            height: 100px;
-            object-fit: cover;
-            cursor: pointer;
-            border: 1px solid #ddd;
-        }
+
         .main-image {
             flex: 1;
             max-width: 400px;
@@ -150,11 +139,6 @@ export class ProductPage extends LitElement {
                     <a href="#">Accessories</a>
                 </div>
                 <div class="product-container">
-                    <div class="image-gallery">
-                        <img src="screenshot1.png" alt="Screenshot 1" />
-                        <img src="screenshot2.png" alt="Screenshot 2" />
-                        <img src="screenshot3.png" alt="Screenshot 3" />
-                    </div>
                     <div class="main-image">
                         <img
                             src="https://s3-alpha-sig.figma.com/img/3462/b081/832bc12d713337479c3311cdeb43bbb9?Expires=1716768000&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=XJ0dnydh~oQjoXngrumTB5ouDl9~CQC9P7ZVoNE3FN33cy-NLeL5cP625dzf0sUTKOBmew36wwhbMNC3-CxksV9ZFKM9glfyITEHF4OIabPQhNBA~lG9~kFHhV1zfieArsl0m8I2YgiPDwFH7evwwLlUnbxjJ2jIUwxq-U78Dmju~O8fZGvRTVB722QzUUuSgZbzr7oojJnDDTfi54L6cKLZ4VCmjwLLko9YhKtGoCfZY4A1Mht0FwEmlb5v0a5lwY44VRrdPwxotlzA8pwyu324Q5Q9ytyuVIx0XHMNEe4T~PYPKFTulhsxG4yPSuDc320E7~-H6IK3PPmxqfHrYw__"
