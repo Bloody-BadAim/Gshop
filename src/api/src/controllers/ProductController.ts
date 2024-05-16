@@ -1,15 +1,126 @@
 import { Request, Response } from "express";
+import { getConnection, queryDatabase } from "../services/databaseService";
 
-/**
- * Handles all endpoints related to the Product resource
- */
+export type ProductFormResult = {
+    name: string;
+    description?: string;
+    price: number;
+    categoryId: number;
+};
+
 export class ProductController {
-    /**
-     *
-     * @param req Request object
-     * @param res Response object
-     */
-    public testProduct(req: Request, res: Response): void {
-        res.json({ data: "test" });
+
+    public async addProduct(req: Request, res: Response): Promise<void> {
+        const { name, description, price, categoryId }: ProductFormResult = req.body;
+
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+            await connection.beginTransaction();
+
+            const productInsertSql: string = "INSERT INTO product (name, description, price, categoryId) VALUES (?, ?, ?, ?)";
+            const [productInsertResult]: any = await connection.execute(productInsertSql, [name, description, price, categoryId]);
+            const productId: number = productInsertResult.insertId;
+
+            await connection.commit();
+            res.status(201).json({ message: "Product added successfully", productId });
+        } catch (error) {
+            console.error("Failed to add product:", error);
+            if (connection) {
+                await connection.rollback();
+            }
+            res.status(500).send("Failed to add product.");
+        } finally {
+            if (connection) {
+                await connection.release();
+            }
+        }
+    }
+
+    public async fetchAllProducts(req: Request, res: Response): Promise<void> {
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+            const fetchAllSql: string = "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id";
+            const products: any = await queryDatabase(connection, fetchAllSql);
+    
+            res.status(200).json(products);
+        } catch (error) {
+            console.error("Failed to fetch products:", error);
+            res.status(500).send("Failed to fetch products.");
+        } finally {
+            if (connection) {
+                await connection.release();
+            }
+        }
+    }
+
+    public async fetchProduct(id: string, req: Request, res: Response): Promise<void> {
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+           
+            const fetchSql: string = "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id WHERE p.id = ?";
+            const products: any = await queryDatabase(connection, fetchSql, [id]);
+
+            if (products.length > 0) {
+                res.status(200).json(products[0]); 
+            } else {
+                res.status(404).send("Product not found");
+            }
+        } catch (error) {
+            console.error("Failed to fetch product:", error);
+            res.status(500).send("Failed to fetch product.");
+        } finally {
+            if (connection) {
+                await connection.release();
+            }
+        }
+    }
+
+    public async deleteProduct(req: Request, res: Response): Promise<void> {
+        const { id } = req.params;
+    
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+            await connection.beginTransaction();
+    
+            const deleteSql: string = "DELETE FROM product WHERE id = ?";
+            await connection.execute(deleteSql, [id]);
+    
+            await connection.commit();
+            res.status(204).send();
+        } catch (error) {
+            console.error("Failed to delete product:", error);
+            if (connection) {
+                await connection.rollback();
+            }
+            res.status(500).send("Failed to delete product.");
+        } finally {
+            if (connection) {
+                await connection.release();
+            }
+        }
+    }
+
+    public async updateProductDetails(req: Request, res: Response): Promise<void> {
+        const { id, name, description, price, categoryId } = req.body;
+        const parameters: any[] = [name, description, price, categoryId, id];
+    
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+            const updateSql: string = "UPDATE product SET name = ?, description = ?, price = ?, categoryId = ? WHERE id = ?";
+            await connection.execute(updateSql, parameters);
+            res.status(200).send({ message: "Product updated successfully" });
+        } catch (error) {
+            console.error("Failed to update product:", error);
+            res.status(500).send("Failed to update product.");
+        } finally {
+            if (connection) {
+                await connection.release();
+            }
+        }
     }
 }
