@@ -24,6 +24,7 @@ router.post("/users/login", userController.login.bind(userController));
 router.post("/products", (req, res, next) => {
     productController.addProduct(req, res).catch(next);
 });
+router.get("/orderItems", orderItemController.getAllfake);
 
 router.get("/products", (req, res, next) => {
     productController.fetchAllProducts(req, res).catch(next);
