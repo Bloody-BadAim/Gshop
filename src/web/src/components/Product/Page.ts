@@ -66,18 +66,7 @@ export class ProductPage extends LitElement {
             padding: 20px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         }
-        .image-gallery {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .image-gallery img {
-            width: 100px;
-            height: 100px;
-            object-fit: cover;
-            cursor: pointer;
-            border: 1px solid #ddd;
-        }
+
         .main-image {
             flex: 1;
             max-width: 400px;
@@ -320,14 +309,16 @@ export class ProductPage extends LitElement {
     }
 
     private decreaseQuantity(): void {
-        const input: HTMLInputElement | null = this.shadowRoot?.querySelector("input[type='number']");
+        const input: HTMLInputElement | null | undefined =
+            this.shadowRoot?.querySelector("input[type='number']");
         if (input && input.valueAsNumber > 1) {
             input.valueAsNumber -= 1;
         }
     }
 
     private increaseQuantity(): void {
-        const input: HTMLInputElement | null = this.shadowRoot?.querySelector("input[type='number']");
+        const input: HTMLInputElement | null | undefined =
+            this.shadowRoot?.querySelector("input[type='number']");
         if (input) {
             input.valueAsNumber += 1;
         }
