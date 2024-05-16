@@ -9,7 +9,6 @@ export type ProductFormResult = {
 };
 
 export class ProductController {
-
     public async addProduct(req: Request, res: Response): Promise<void> {
         const { name, description, price, categoryId }: ProductFormResult = req.body;
 
@@ -18,8 +17,14 @@ export class ProductController {
             connection = await getConnection();
             await connection.beginTransaction();
 
-            const productInsertSql: string = "INSERT INTO product (name, description, price, categoryId) VALUES (?, ?, ?, ?)";
-            const [productInsertResult]: any = await connection.execute(productInsertSql, [name, description, price, categoryId]);
+            const productInsertSql: string =
+                "INSERT INTO product (name, description, price, categoryId) VALUES (?, ?, ?, ?)";
+            const [productInsertResult]: any = await connection.execute(productInsertSql, [
+                name,
+                description,
+                price,
+                categoryId,
+            ]);
             const productId: number = productInsertResult.insertId;
 
             await connection.commit();
@@ -41,9 +46,10 @@ export class ProductController {
         let connection: any = null;
         try {
             connection = await getConnection();
-            const fetchAllSql: string = "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id";
+            const fetchAllSql: string =
+                "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id";
             const products: any = await queryDatabase(connection, fetchAllSql);
-    
+
             res.status(200).json(products);
         } catch (error) {
             console.error("Failed to fetch products:", error);
@@ -59,12 +65,13 @@ export class ProductController {
         let connection: any = null;
         try {
             connection = await getConnection();
-           
-            const fetchSql: string = "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id WHERE p.id = ?";
+
+            const fetchSql: string =
+                "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id WHERE p.id = ?";
             const products: any = await queryDatabase(connection, fetchSql, [id]);
 
             if (products.length > 0) {
-                res.status(200).json(products[0]); 
+                res.status(200).json(products[0]);
             } else {
                 res.status(404).send("Product not found");
             }
@@ -80,15 +87,15 @@ export class ProductController {
 
     public async deleteProduct(req: Request, res: Response): Promise<void> {
         const { id } = req.params;
-    
+
         let connection: any = null;
         try {
             connection = await getConnection();
             await connection.beginTransaction();
-    
+
             const deleteSql: string = "DELETE FROM product WHERE id = ?";
             await connection.execute(deleteSql, [id]);
-    
+
             await connection.commit();
             res.status(204).send();
         } catch (error) {
@@ -107,11 +114,12 @@ export class ProductController {
     public async updateProductDetails(req: Request, res: Response): Promise<void> {
         const { id, name, description, price, categoryId } = req.body;
         const parameters: any[] = [name, description, price, categoryId, id];
-    
+
         let connection: any = null;
         try {
             connection = await getConnection();
-            const updateSql: string = "UPDATE product SET name = ?, description = ?, price = ?, categoryId = ? WHERE id = ?";
+            const updateSql: string =
+                "UPDATE product SET name = ?, description = ?, price = ?, categoryId = ? WHERE id = ?";
             await connection.execute(updateSql, parameters);
             res.status(200).send({ message: "Product updated successfully" });
         } catch (error) {

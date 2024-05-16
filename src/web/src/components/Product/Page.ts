@@ -1,5 +1,6 @@
 import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { ProductService } from "../../services/ProductService";
 
 @customElement("product-page")
 export class ProductPage extends LitElement {
@@ -7,11 +8,44 @@ export class ProductPage extends LitElement {
     public price: number = 24.99;
 
     @property({ type: String })
-    public title: string = "Behind Closed Doors";
+    public title: string = "Loading...";
 
     @property({ type: String })
-    public description: string =
-        "Step into the mystery of “Behind Closed Doors” as Jack, where the calm facade of Jack’s life is shattered by a strange tension brewing within his own home. As he awakens to find his wife, Emily, acting peculiarly, he senses something amiss. With unanswered questions lingering, Jack delves into a gripping search through their home, uncovering clues hidden within each room. But as the puzzle pieces fall into place, he inches closer to a shocking revelation behind a secretive door. Will you dare to confront the truth, even if it means unraveling everything you thought you knew?";
+    public description: string = "Fetching product details...";
+
+    @property({ type: String })
+    public imageUrl: string = "";
+
+    @property({ type: Boolean })
+    public isLoading: boolean = true;
+
+    @property({ type: String })
+    public productType: string = "";
+
+    public connectedCallback(): void {
+        super.connectedCallback();
+        void this.fetchData();
+    }
+
+    private _productService: ProductService = new ProductService();
+
+    private async fetchData(): Promise<void> {
+        try {
+            this.isLoading = true;
+            const data: any = await this._productService.getProduct("5");
+            this.isLoading = false;
+
+            console.log(data);
+            this.price = Number(data.price);
+            this.description = data.description;
+            this.title = data.name;
+            this.imageUrl = `../../public/assets/img/${data.id}.png`;
+            this.productType = data.categoryName;
+        } catch (error) {
+            console.error("Fetch error:", error);
+            this.isLoading = false;
+        }
+    }
 
     public static styles = css`
         /* Styles for your product page */
@@ -19,30 +53,21 @@ export class ProductPage extends LitElement {
             display: block;
             max-width: 1200px;
             margin: auto;
-            font-family: Arial, sans-serif;
+            font-family: "Poppins", sans-serif;
             color: #333;
         }
+
         .breadcrumb {
             display: flex;
             align-items: center;
             padding: 1rem 0;
         }
-        .breadcrumb a {
-            color: #007bff;
-            text-decoration: none;
-            margin: 0 0.5rem;
-        }
+
         .breadcrumb .icon {
             height: 12px;
             width: 12px;
         }
-        :host {
-            display: block;
-            max-width: 1200px;
-            margin: auto;
-            font-family: Arial, sans-serif;
-            color: #333;
-        }
+
         .breadcrumb {
             display: flex;
             align-items: center;
@@ -119,9 +144,14 @@ export class ProductPage extends LitElement {
         }
 
         .breadcrumb {
+            color: black;
             padding-top: 1rem;
             padding-bottom: 1rem;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .breadcrumb a {
+            color: black;
         }
 
         .main-image {
@@ -192,49 +222,54 @@ export class ProductPage extends LitElement {
         }
     `;
 
+    protected renderBreadcrumb(): TemplateResult {
+        return html`
+            <a href="#">Home</a>
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="icon"
+            >
+                <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+            </svg>
+            ${this.productType === "Games"
+                ? html`<a href="#">Games</a>`
+                : html`
+                      <a href="#">Merchandise</a>
+                      <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke-width="1.5"
+                          stroke="currentColor"
+                          class="icon"
+                      >
+                          <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="m8.25 4.5 7.5 7.5-7.5 7.5"
+                          />
+                      </svg>
+                      <a href="#">Accessories</a>
+                  `}
+        `;
+    }
+
     protected render(): TemplateResult {
         return html`
             <div>
                 <div>
                     <div class="breadcrumb">
-                        <a href="#">Home</a>
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke-width="1.5"
-                            stroke="currentColor"
-                            class="icon"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="m8.25 4.5 7.5 7.5-7.5 7.5"
-                            />
-                        </svg>
-                        <a href="#">Merchandise</a>
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke-width="1.5"
-                            stroke="currentColor"
-                            class="icon"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="m8.25 4.5 7.5 7.5-7.5 7.5"
-                            />
-                        </svg>
-                        <a href="#">Accessories</a>
+                        ${this.isLoading
+                            ? html`<span class="loading">Loading...</span>`
+                            : this.renderBreadcrumb()}
                     </div>
                     <div class="product-container">
                         <div class="main-image">
-                            <img
-                                src="https://s3-alpha-sig.figma.com/img/3462/b081/832bc12d713337479c3311cdeb43bbb9?Expires=1716768000&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=XJ0dnydh~oQjoXngrumTB5ouDl9~CQC9P7ZVoNE3FN33cy-NLeL5cP625dzf0sUTKOBmew36wwhbMNC3-CxksV9ZFKM9glfyITEHF4OIabPQhNBA~lG9~kFHhV1zfieArsl0m8I2YgiPDwFH7evwwLlUnbxjJ2jIUwxq-U78Dmju~O8fZGvRTVB722QzUUuSgZbzr7oojJnDDTfi54L6cKLZ4VCmjwLLko9YhKtGoCfZY4A1Mht0FwEmlb5v0a5lwY44VRrdPwxotlzA8pwyu324Q5Q9ytyuVIx0XHMNEe4T~PYPKFTulhsxG4yPSuDc320E7~-H6IK3PPmxqfHrYw__"
-                                alt="Main Image"
-                            />
+                            <img src=${this.imageUrl} alt="Main Image" />
                         </div>
                         <div class="details-container">
                             <h1>${this.title}</h1>
