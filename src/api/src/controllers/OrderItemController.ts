@@ -11,7 +11,7 @@ export class OrderItemController {
      * @param _ Request object (unused)
      * @param res Response object
      */
-    public getAll(_: Request, res: Response): void {
+    public getAllfake(_: Request, res: Response): void {
         res.json(orderItems);
     }
 }
