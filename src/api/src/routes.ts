@@ -43,7 +43,8 @@ router.delete("/products/:id", (req, res, next) => {
 router.put("/products/:id", (req, res, next) => {
     productController.updateProductDetails(req, res).catch(next);
 });
-router.get("/orderItems", orderItemController.getAllfake);
+
+// router.get("/orderItems", orderItemController.getAllfake);
 
 // JWT Authentication Middleware
 router.use(handleTokenBasedAuthentication);
