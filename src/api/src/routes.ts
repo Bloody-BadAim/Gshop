@@ -1,25 +1,49 @@
+// Import ProductController along with other necessary imports
 import { Router } from "express";
 import { handleTokenBasedAuthentication } from "./middlewares/authenticationMiddleware";
 import { UserController } from "./controllers/UserController";
+import { ProductController } from "./controllers/ProductController";
 import { OrderItemController } from "./controllers/OrderItemController";
 
 export const router: Router = Router();
 
 const userController: UserController = new UserController();
 const orderItemController: OrderItemController = new OrderItemController();
+const productController: ProductController = new ProductController();
 
+// Basic route to check if the API is running
 router.get("/", (_, res) => {
     res.send("Hello, this is a simple webshop API.");
 });
 
-router.post("/users/register", (req, res) => userController.register(req, res));
-router.post("/users/login", (req, res) => userController.login(req, res));
+// User routes
+router.post("/users/register", userController.register.bind(userController));
+router.post("/users/login", userController.login.bind(userController));
 
-router.get("/orderItems", orderItemController.getAll);
+// Product routes
+router.post("/products", (req, res, next) => {
+    productController.addProduct(req, res).catch(next);
+});
+router.get("/orderItems", orderItemController.getAllfake);
 
-// NOTE: Everything after this point only works with a valid JWT token!
+router.get("/products", (req, res, next) => {
+    productController.fetchAllProducts(req, res).catch(next);
+});
+
+
+router.delete("/products/:id", (req, res, next) => {
+    productController.deleteProduct(req, res).catch(next);
+});
+
+router.put("/products/:id", (req, res, next) => {
+    productController.updateProductDetails(req, res).catch(next);
+});
+router.get("/orderItems", orderItemController.getAllfake);
+
+// JWT Authentication Middleware
 router.use(handleTokenBasedAuthentication);
 
-router.get("/users/logout", (req, res) => userController.logout(req, res));
-router.get("/users/hello", (req, res) => userController.hello(req, res));
-router.post("/users/cart/:id", (req, res) => userController.addOrderItemToCart(req, res));
+// Protected user routes
+router.get("/users/logout", userController.logout.bind(userController));
+router.get("/users/hello", userController.hello.bind(userController));
+router.post("/users/cart/:id", userController.addOrderItemToCart.bind(userController));

@@ -13,21 +13,10 @@ import "./Cart/Page";
 import "./Admin/Page";
 import { RouterPage } from "../utils/RouterPage";
 
-/** Enumeration to keep track of all the different pages */
-
-/**
- * Custom element based on Lit for the header of the webshop.
- *
- * @todo Most of the logic in this component is over-simplified. You will have to replace most of if with actual implementions.
- */
 @customElement("webshop-root")
 export class Root extends LitElement {
     [x: string]: any;
     public static styles = css`
-        :host {
-            font-family: "Poppins", sans-serif;
-        }
-
         .service {
             background-color: rgb(54, 62, 152);
             color: white;
@@ -192,7 +181,7 @@ export class Root extends LitElement {
      * Get all available order items
      */
     private async getOrderItems(): Promise<void> {
-        const result: OrderItem[] | undefined = await this._orderItemService.getAll();
+        const result: OrderItem[] | undefined = await this._orderItemService.getAllfake();
 
         if (!result) {
             return;
@@ -291,18 +280,19 @@ export class Root extends LitElement {
                     <div
                         class="navbar"
                         @click=${(): void => {
-                            this._currentPage = RouterPage.Home;
-                        }}
-                    >
-                        <a href="#">Home</a>
-                    </div>
-                    <div
-                        class="navbar"
-                        @click=${(): void => {
                             this.switchPage(RouterPage.AdminPage);
                         }}
                     >
                         <a href="#">Admin</a>
+                    </div>
+
+                    <div
+                        class="navbar"
+                        @click=${(): void => {
+                            this._currentPage = RouterPage.Home;
+                        }}
+                    >
+                        <a href="#">Home</a>
                     </div>
                     <div
                         class="navbar"
@@ -471,15 +461,24 @@ export class Root extends LitElement {
      * @param orderItem Order item to render
      */
     private renderOrderItem(orderItem: OrderItem): TemplateResult {
+        const imageUrl: string = orderItem.imageURLs?.[0] ?? "fallback-image-url.jpg"; // Voeg je fallback image URL hier toe
         return html`
             <div class="order-item">
-                <h2>${orderItem.name}</h2>
-                <p>${orderItem.description}</p>
-                ${this._isLoggedIn
-                    ? html`<button @click=${async (): Promise<void> => await this.addItemToCart(orderItem)}>
-                          Toevoegen aan winkelmandje
-                      </button>`
-                    : nothing}
+                <div class="item-image">
+                    <img src="${imageUrl}" alt="${orderItem.name}" />
+                </div>
+                <div class="item-details">
+                    <h2>${orderItem.name}</h2>
+                    <p>${orderItem.description}</p>
+                    <p class="price">€${orderItem.price}</p>
+                    ${this._isLoggedIn
+                        ? html`<button
+                              @click=${async (): Promise<void> => await this.addItemToCart(orderItem)}
+                          >
+                              Toevoegen aan winkelmandje
+                          </button>`
+                        : nothing}
+                </div>
             </div>
         `;
     }
