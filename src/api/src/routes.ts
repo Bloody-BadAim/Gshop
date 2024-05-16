@@ -26,6 +26,15 @@ router.post("/products", (req, res, next) => {
 router.get("/products", (req, res, next) => {
     productController.fetchAllProducts(req, res).catch(next);
 });
+router.get("/product/:id", async (req, res, next): Promise<data> => {
+    const productId:string= req.params.id;
+    const data = await productController.fetchProduct(productId,req, res).catch(next);
+
+    return res.status(200).json({
+        message: "Product fetched successfully",
+        data: data
+    })
+});
 
 router.delete("/products/:id", (req, res, next) => {
     productController.deleteProduct(req, res).catch(next);

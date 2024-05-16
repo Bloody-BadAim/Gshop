@@ -55,6 +55,29 @@ export class ProductController {
         }
     }
 
+    public async fetchProduct(id: string, req: Request, res: Response): Promise<void> {
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+           
+            const fetchSql: string = "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id WHERE p.id = ?";
+            const products: any = await queryDatabase(connection, fetchSql, [id]);
+
+            if (products.length > 0) {
+                res.status(200).json(products[0]); 
+            } else {
+                res.status(404).send("Product not found");
+            }
+        } catch (error) {
+            console.error("Failed to fetch product:", error);
+            res.status(500).send("Failed to fetch product.");
+        } finally {
+            if (connection) {
+                await connection.release();
+            }
+        }
+    }
+
     public async deleteProduct(req: Request, res: Response): Promise<void> {
         const { id } = req.params;
     
