@@ -31,6 +31,8 @@ export class RegisterPage extends LitElement {
             width: 100%;
             text-align: center;
             margin: auto;
+            margin-bottom: 5em;
+            margin-top: 2em;
         }
 
         .register-container h2 {
@@ -39,7 +41,8 @@ export class RegisterPage extends LitElement {
         }
 
         .register-container input[type="text"],
-        .register-container input[type="password"] {
+        .register-container input[type="password"],
+        .register-container input[type="date"] {
             width: calc(100% - 20px);
             padding: 12px;
             margin-bottom: 20px;
@@ -57,6 +60,7 @@ export class RegisterPage extends LitElement {
             color: #fff;
             cursor: pointer;
             transition: background-color 0.3s ease;
+
         }
 
         .register-container input[type="submit"]:hover {
@@ -122,10 +126,13 @@ export class RegisterPage extends LitElement {
 
             <div>
                 <input type="text" name="email" placeholder="E-mail" required />
-                <input type="text" name="username" placeholder="Gebruikersnaam" required />
-                <input type="password" name="password" placeholder="Wachtwoord" required />
-                <input type="password" name="repeat-password" placeholder="Herhaal wachtwoord" required />
-
+                <input type="text" name="firstName" placeholder="First name" required />
+                <input type="text" name="lastName" placeholder="Last name" required />
+                <input type="text" name="username" placeholder="Username" required />
+                <input type="password" name="password" placeholder="Password" required />
+                <input type="password" name="repeat-password" placeholder="Repeat password" required />
+             
+        
                 <button @click="${this.submitRegisterForm}" class = "register-button" type="submit">Registreer</button>
             </div>
 

@@ -31,6 +31,8 @@ export class LoginPage extends LitElement {
             width: 100%;
             text-align: center;
             margin: auto; 
+            margin-bottom: 5em;
+            margin-top: 5em;
         }
 
         .login-container h2 {
