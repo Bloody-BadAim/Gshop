@@ -22,4 +22,17 @@ export class OrderItemService {
 
         return (await response.json()) as OrderItem[];
     }
+    public async getAllfake(): Promise<OrderItem[] | undefined> {
+        const response: Response = await fetch(`${viteConfiguration.API_URL}orderItems`, {
+            method: "get",
+        });
+
+        if (!response.ok) {
+            console.error(response);
+
+            return undefined;
+        }
+
+        return (await response.json()) as OrderItem[];
+    }
 }

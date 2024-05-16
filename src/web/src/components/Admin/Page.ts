@@ -49,6 +49,24 @@ export class AdminPage extends LitElement {
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     protected render(): TemplateResult {
         return html`
             <h1>All Products</h1>
