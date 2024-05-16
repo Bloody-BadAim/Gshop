@@ -91,7 +91,7 @@ export class ProductCataloguePage extends LitElement {
             align-items: center;
             text-align: center;
             background: #fff;
-            border-radius: 8px;
+            border-radius: 20px;
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
             padding: 2em; /* Padding inside the card */
             transition: transform 0.3s ease-in-out;
