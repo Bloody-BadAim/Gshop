@@ -105,7 +105,7 @@ export class ProductPage extends LitElement {
             display: flex;
             justify-content: center;
             align-items: center;
-            max-width: 400px;
+            max-width: 800px;
         }
         .main-image img {
             width: 100%;
