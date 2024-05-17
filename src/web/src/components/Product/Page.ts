@@ -86,11 +86,14 @@ export class ProductPage extends LitElement {
         .product-container {
             display: flex;
             gap: 2rem;
-            padding: 1rem 1rem 1rem 1rem;
+            padding: 1rem 1rem 1rem 0;
         }
 
         .main-image {
             flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             max-width: 400px;
         }
         .main-image img {
@@ -228,6 +231,35 @@ export class ProductPage extends LitElement {
             padding-bottom: 10px;
             border-width: 2px;
         }
+
+        .description-container {
+            padding-bottom: 2rem;
+        }
+
+        #demo-button {
+            padding: 0.8rem 2rem;
+            background-color: #373e98;
+            color: #ffc633;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        #demo-container {
+            padding: 1rem 0 1rem 0;
+        }
+
+        #demo-button svg {
+            width: 1rem; /* Ensure the icon size is appropriate */
+            height: 1rem;
+            margin-right: 0.5rem; /* Space between icon and text */
+            fill: currentColor; /* Inherit the button's color */
+        }
     `;
 
     protected renderBreadcrumb(): TemplateResult {
@@ -293,6 +325,26 @@ export class ProductPage extends LitElement {
                             </div>
                         </div>
                     </div>
+                    ${this.productType === "Games" &&
+                    html` <div id="demo-container">
+                        <button id="demo-button">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke-width="1.5"
+                                stroke="currentColor"
+                                class="w-4 h-4"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"
+                                />
+                            </svg>
+                            Play demo
+                        </button>
+                    </div>`}
                     <div class="description-container">
                         <h2>Product Details</h2>
                         <p>${this.description}</p>
