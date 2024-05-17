@@ -10,6 +10,12 @@ export type ProductFormResult = {
 
 export class ProductController {
 
+    /**
+     * Adds a new product to the database.
+     * @param req {Request} - The request object, containing the product details in the body.
+     * @param res {Response} - The response object.
+     * @returns {Promise<void>}
+     */
     public async addProduct(req: Request, res: Response): Promise<void> {
         const { name, description, price, categoryId }: ProductFormResult = req.body;
 
@@ -37,6 +43,12 @@ export class ProductController {
         }
     }
 
+    /**
+     * Fetches all products from the database.
+     * @param req {Request} - The request object.
+     * @param res {Response} - The response object.
+     * @returns {Promise<void>}
+     */
     public async fetchAllProducts(req: Request, res: Response): Promise<void> {
         let connection: any = null;
         try {
@@ -55,6 +67,13 @@ export class ProductController {
         }
     }
 
+    /**
+     * Fetches a specific product by ID from the database.
+     * @param id {string} - The ID of the product to fetch.
+     * @param req {Request} - The request object.
+     * @param res {Response} - The response object.
+     * @returns {Promise<void>}
+     */
     public async fetchProduct(id: string, req: Request, res: Response): Promise<void> {
         let connection: any = null;
         try {
@@ -78,6 +97,12 @@ export class ProductController {
         }
     }
 
+    /**
+     * Deletes a product by ID from the database.
+     * @param req {Request} - The request object, containing the product ID in the parameters.
+     * @param res {Response} - The response object.
+     * @returns {Promise<void>}
+     */
     public async deleteProduct(req: Request, res: Response): Promise<void> {
         const { id } = req.params;
     
@@ -104,6 +129,12 @@ export class ProductController {
         }
     }
 
+    /**
+     * Updates the details of an existing product in the database.
+     * @param req {Request} - The request object, containing the updated product details in the body.
+     * @param res {Response} - The response object.
+     * @returns {Promise<void>}
+     */
     public async updateProductDetails(req: Request, res: Response): Promise<void> {
         const { id, name, description, price, categoryId } = req.body;
         const parameters: any[] = [name, description, price, categoryId, id];
