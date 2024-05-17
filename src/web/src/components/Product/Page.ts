@@ -32,7 +32,7 @@ export class ProductPage extends LitElement {
     private async fetchData(): Promise<void> {
         try {
             this.isLoading = true;
-            const data: any = await this._productService.getProduct("5");
+            const data: any = await this._productService.getProduct("3");
             this.isLoading = false;
 
             console.log(data);
@@ -82,14 +82,11 @@ export class ProductPage extends LitElement {
             height: 12px;
             width: 12px;
         }
+
         .product-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
             display: flex;
-            gap: 20px;
-            padding: 20px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            gap: 2rem;
+            padding: 1rem 1rem 1rem 1rem;
         }
 
         .main-image {
@@ -144,14 +141,12 @@ export class ProductPage extends LitElement {
         }
 
         .breadcrumb {
-            color: black;
             padding-top: 1rem;
             padding-bottom: 1rem;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         }
 
         .breadcrumb a {
-            color: black;
+            color: #535353;
         }
 
         .main-image {
@@ -169,13 +164,16 @@ export class ProductPage extends LitElement {
         }
         .details-container h1 {
             font-size: 24px;
+            font-weight: 500;
             margin-bottom: 10px;
         }
         .details-container p {
             font-size: 16px;
             margin-bottom: 20px;
         }
+
         .price {
+            font-weight: 500;
             font-size: 24px;
             color: #373e98;
             margin-bottom: 20px;
@@ -197,7 +195,7 @@ export class ProductPage extends LitElement {
         }
 
         .quantity-container input {
-            width: 40px;
+            flex: 0 0 30%;
             text-align: center;
             margin: 0 10px;
             border: none;
@@ -206,19 +204,29 @@ export class ProductPage extends LitElement {
         }
 
         .button {
-            padding: 10px 50px;
+            padding: 1rem 8rem;
             background-color: #373e98;
             color: #ffc633;
             border: none;
             border-radius: 25px;
             cursor: pointer;
-            font-size: 11px;
+            font-size: 0.8rem;
             font-weight: bold;
+            flex: 0 0 60%;
         }
 
         #order-container {
             display: flex;
+            gap: 1rem;
             align-items: center;
+        }
+
+        .description-container h2 {
+            font-weight: 500;
+            border-bottom: solid;
+            border-color: #e3e3e3;
+            padding-bottom: 10px;
+            border-width: 2px;
         }
     `;
 
@@ -285,8 +293,10 @@ export class ProductPage extends LitElement {
                             </div>
                         </div>
                     </div>
-                    <h2>Product Details</h2>
-                    <p>${this.description}</p>
+                    <div class="description-container">
+                        <h2>Product Details</h2>
+                        <p>${this.description}</p>
+                    </div>
                 </div>
             </div>
         `;
