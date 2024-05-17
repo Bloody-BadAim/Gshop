@@ -16,6 +16,9 @@ export class ProductPage extends LitElement {
     @property({ type: String })
     public imageUrl: string = "";
 
+    @property({ type: String })
+    public demoLink: string = "";
+
     @property({ type: Boolean })
     public isLoading: boolean = true;
 
@@ -46,6 +49,9 @@ export class ProductPage extends LitElement {
             this.title = data.name;
             this.imageUrl = `../../public/assets/img/${data.id}.png`;
             this.productType = data.categoryName;
+            this.demoLink = data.demo_link;
+
+            console.log(data);
         } catch (error) {
             // Handle error
             console.error("Fetch error:", error);
@@ -253,6 +259,7 @@ export class ProductPage extends LitElement {
             font-size: 0.7rem;
             font-weight: bold;
             white-space: nowrap;
+            text-decoration: none;
         }
 
         #demo-container {
@@ -330,26 +337,32 @@ export class ProductPage extends LitElement {
                             </div>
                         </div>
                     </div>
-                    ${this.productType === "Games" &&
-                    html` <div id="demo-container">
-                        <button id="demo-button">
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke-width="1.5"
-                                stroke="currentColor"
-                                class="w-4 h-4"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"
-                                />
-                            </svg>
-                            Play demo
-                        </button>
-                    </div>`}
+                    ${this.productType === "Games"
+                        ? html` <div id="demo-container">
+                              <a
+                                  href=${this.demoLink}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  id="demo-button"
+                              >
+                                  <svg
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      fill="none"
+                                      viewBox="0 0 24 24"
+                                      stroke-width="1.5"
+                                      stroke="currentColor"
+                                      class="w-4 h-4"
+                                  >
+                                      <path
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"
+                                      />
+                                  </svg>
+                                  Play demo
+                              </a>
+                          </div>`
+                        : html``}
                     <div class="description-container">
                         <h2>Product Details</h2>
                         <p>${this.description}</p>
