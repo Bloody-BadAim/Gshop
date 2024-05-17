@@ -31,24 +31,29 @@ export class ProductPage extends LitElement {
 
     private async fetchData(): Promise<void> {
         try {
+            // Set loading state True
             this.isLoading = true;
+
+            // Get product data by product ID
             const data: any = await this._productService.getProduct("3");
+
+            // Set loading state false
             this.isLoading = false;
 
-            console.log(data);
+            // Set state properties in component using fetched data
             this.price = Number(data.price);
             this.description = data.description;
             this.title = data.name;
             this.imageUrl = `../../public/assets/img/${data.id}.png`;
             this.productType = data.categoryName;
         } catch (error) {
+            // Handle error
             console.error("Fetch error:", error);
             this.isLoading = false;
         }
     }
 
     public static styles = css`
-        /* Styles for your product page */
         :host {
             display: block;
             max-width: 1200px;
@@ -255,10 +260,10 @@ export class ProductPage extends LitElement {
         }
 
         #demo-button svg {
-            width: 1rem; /* Ensure the icon size is appropriate */
+            width: 1rem;
             height: 1rem;
-            margin-right: 0.5rem; /* Space between icon and text */
-            fill: currentColor; /* Inherit the button's color */
+            margin-right: 0.5rem;
+            fill: currentColor;
         }
     `;
 
