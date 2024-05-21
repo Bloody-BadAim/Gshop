@@ -1,4 +1,3 @@
-// Import ProductController along with other necessary imports
 import { Router } from "express";
 import { handleTokenBasedAuthentication } from "./middlewares/authenticationMiddleware";
 import { UserController } from "./controllers/UserController";
@@ -25,23 +24,20 @@ router.post("/products", (req, res, next) => {
     productController.addProduct(req, res).catch(next);
 });
 router.get("/orderItems", orderItemController.getAllfake);
-
 router.get("/products", (req, res, next) => {
     productController.fetchAllProducts(req, res).catch(next);
 });
-
-
 router.delete("/products/:id", (req, res, next) => {
     productController.deleteProduct(req, res).catch(next);
 });
-
 router.put("/products/:id", (req, res, next) => {
     productController.updateProductDetails(req, res).catch(next);
 });
-router.get("/orderItems", orderItemController.getAllfake);
 
 // JWT Authentication Middleware
-router.use(handleTokenBasedAuthentication);
+if (process.env.ENABLE_AUTH === "true") {
+    router.use(handleTokenBasedAuthentication);
+}
 
 // Protected user routes
 router.get("/users/logout", userController.logout.bind(userController));

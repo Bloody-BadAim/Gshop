@@ -1,27 +1,65 @@
-import { OrderItem } from "@shared/types";
+import { OrderItem } from "@shared/types/OrderItem";
+import { TokenService } from "./TokenService";
 
-/**
- * Handles order item related functionality
- */
+const tokenService: TokenService = new TokenService();
+
 export class OrderItemService {
-    /**
-     * Get all order items
-     * 
-     * @returns A list of all order items when successful, otherwise `undefined`.
-     */
     public async getAll(): Promise<OrderItem[] | undefined> {
+        // const token: string | undefined = tokenService.getToken();
         const response: Response = await fetch(`${viteConfiguration.API_URL}products`, {
-            method: "get",
+            method: "GET",
+            // headers: {
+            //     "Authorization": token ? `Bearer ${token}` : "",
+            // }
         });
 
         if (!response.ok) {
             console.error(response);
-
             return undefined;
         }
 
         return (await response.json()) as OrderItem[];
     }
+
+    public async addProduct(product: OrderItem): Promise<OrderItem | undefined> {
+        const token: string | undefined = tokenService.getToken();
+        const response: Response = await fetch(`${viteConfiguration.API_URL}products`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": token ? `Bearer ${token}` : "",
+            },
+            body: JSON.stringify(product)
+        });
+
+        if (!response.ok) {
+            console.error("Failed to add product", response);
+            return undefined;
+        }
+
+        return response.json();
+    }
+
+    public async updateProductDetails(product: OrderItem): Promise<OrderItem | undefined> {
+        // const token: string | undefined = tokenService.getToken();
+        const response: Response = await fetch(`${viteConfiguration.API_URL}products/${product.id}`, {
+            method: "PUT",
+            // headers: {
+            //     "Content-Type": "application/json",
+            //     "Authorization": token ? `Bearer ${token}` : "",
+            // },
+            body: JSON.stringify(product)
+        });
+
+        if (!response.ok) {
+            console.error("Failed to update product", response);
+            return undefined;
+        }
+
+        return response.json();
+    }
+
+
     public async getAllfake(): Promise<OrderItem[] | undefined> {
         const response: Response = await fetch(`${viteConfiguration.API_URL}orderItems`, {
             method: "get",
