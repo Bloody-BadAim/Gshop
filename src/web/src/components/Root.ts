@@ -26,10 +26,23 @@ export class Root extends LitElement {
         color: white;
         text-align:center;
         
-        
-
+    }
+    .headerImage{
+        background-color: rgb(54,62,152);
+       
+    }
+    .imageBackground{
+        height:550px;
+        width:550px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        width: 50%;
 
     }
+
+
+    
     .footer-section{
 
         display:inline-block;
@@ -528,6 +541,7 @@ public switchPage(route: RouterPage): void {
        
        // const orderMerch:TemplateResult[] = this._orderMerch.map((e) => this.renderOrderMerch(e));
         
+        
         const orderItems: TemplateResult[] = this._orderItems.map((e) => this.renderOrderItem(e));
 
         if (orderItems.length === 0) {
@@ -542,8 +556,10 @@ public switchPage(route: RouterPage): void {
   ${this._isLoggedIn
                 ? nothing
                 : html`<p>Je moet ingelogd zijn om producten aan je winkelmandje toe te kunnen voegen!</p>`}
-                
-            <!-- <div class="items-container"> -->
+               <div class="headerImage">
+                <img class="imageBackground" src= "https://lucastars.hbo-ict.cloud/media/84c86ce53485454382fb2287e387fa9e/00000006000000000000000000000000.png">
+                </div>
+                <!-- <div class="items-container"> -->
                 <div class = "item-container">
            <div class="order-items">${orderItems}
           
@@ -552,9 +568,7 @@ public switchPage(route: RouterPage): void {
         this.switchPage(RouterPage.ProductCataloguePage);
     }}>Shop Now</button>
                 </div> 
-                <div class = "item-container">
-                <div class="order-items">${orderItems}
-</div></div>
+               
         
              </header>
              
