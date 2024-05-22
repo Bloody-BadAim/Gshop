@@ -281,41 +281,35 @@ export class Root extends LitElement {
             name: "",
             description: "",
             price: 29.99,
-            imageURLs: [
-                "https://lucastars.hbo-ict.cloud/media/4f405d2c417243e8af9877b90e02d1eb/00000006000000000000000000000000.png",
-            ],
+            imageURLs: [""],
         },
         {
             id: 4,
             name: "",
             description: "",
             price: 30,
-            imageURLs: [
-                "https://lucastars.hbo-ict.cloud/media/01995289a2f840beb0eaff9bb76cea65/00000006000000000000000000000000.png",
-            ],
+            imageURLs: [""],
         },
         {
             id: 5,
             name: "",
             description: "",
             price: 10,
-            imageURLs: [
-                "https://lucastars.hbo-ict.cloud/media/2dcd8802866741758117c7184796f1f2/00000006000000000000000000000000.png",
-            ],
+            imageURLs: [""],
         },
         {
             id: 6,
             name: "",
             description: "",
             price: 10,
-            imageURLs: ["assets/img/LucaStars cap F1.jpeg"],
+            imageURLs: [""],
         },
         {
             id: 7,
             name: "",
             description: "",
             price: 10,
-            imageURLs: ["assets/img/LucaStars shirt B1.jpeg"],
+            imageURLs: [""],
         },
     ];
 
@@ -603,7 +597,8 @@ ${
      * @param orderItem Order item to render
      */
     private renderOrderItem(orderItem: OrderItem): TemplateResult {
-        const imageUrl: string = orderItem.imageURLs?.[0] ?? "fallback-image-url.jpg"; // Voeg je fallback image URL hier toe
+        const imgSrc: string = `../../public/assets/productPhotos/${orderItem.id}.png`;
+
         return html`
             <div
                 @click="${(): void => {
@@ -611,9 +606,7 @@ ${
                 }}"
                 class="order-item"
             >
-                <div class="item-image">
-                    <img src="${imageUrl}" alt="${orderItem.name}" />
-                </div>
+                <div class="item-image"><img src="${imgSrc}" alt="${orderItem.name}" /></div>
                 <div class="item-details">
                     <h2>${orderItem.name}</h2>
                     <p>${orderItem.description}</p>
