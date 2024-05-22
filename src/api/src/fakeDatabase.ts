@@ -44,9 +44,15 @@ export const orderItems: OrderItem[] = [
         imageURLs: [  "https://lucastars.hbo-ict.cloud/media/2dcd8802866741758117c7184796f1f2/00000006000000000000000000000000.png"]
     },
        { id: 4,
-        name: "",
+        name: "cap",
         description: "gbfdf",
         price: 10,
-        imageURLs: ["https://lucastars.hbo-ict.cloud/media/4dea3afc5930410c93eb549cc6c2177e/00000006000000000000000000000000.png"]
+        imageURLs: ["assets/img/LucaStars cap F1.jpeg"]
+    },
+    { id: 5,
+        name: "T-shirt",
+        description: "gbfdf",
+        price: 10,
+        imageURLs: ["assets/img/LucaStars shirt B1.jpeg"]
     }
 ];
