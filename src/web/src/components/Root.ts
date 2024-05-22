@@ -158,6 +158,13 @@ export class Root extends LitElement {
     @state()
     public _cartItemsCount: number = 0;
 
+    @state()
+    public _currentProductId: string = "";
+
+    public setCurrentProductId(id: string): void {
+        this._currentProductId = id;
+    }
+
     private _userService: UserService = new UserService();
     private _orderItemService: OrderItemService = new OrderItemService();
     private _tokenService: TokenService = new TokenService();
@@ -403,6 +410,7 @@ export class Root extends LitElement {
     private renderProductCataloguePage(): TemplateResult {
         return html`<product-catalogue-page
             .switchPage="${this.switchPage.bind(this)}"
+            .setCurrentProductId="${this._currentProductId}"
         ></product-catalogue-page>`;
     }
 
