@@ -3,7 +3,6 @@ import { customElement, state } from "lit/decorators.js";
 import { UserService } from "../services/UserService";
 import { OrderItem } from "@shared/types/OrderItem";
 import { TokenService } from "../services/TokenService";
-import { OrderItemService } from "../services/OrderItemService";
 import { UserHelloResponse } from "@shared/responses/UserHelloResponse";
 import "./Product/Page";
 import "./Login/Page";
@@ -276,7 +275,49 @@ export class Root extends LitElement {
     private _isLoggedIn: boolean = false;
 
     @state()
-    private _orderItems: OrderItem[] = [];
+    private _orderItems: OrderItem[] = [
+        {
+            id: 1,
+            name: "Lost in Dissonance",
+            description: "Description 2",
+            price: 29.99,
+            imageURLs: [
+                "https://lucastars.hbo-ict.cloud/media/4f405d2c417243e8af9877b90e02d1eb/00000006000000000000000000000000.png",
+            ],
+        },
+        {
+            id: 2,
+            name: "Realm of the Kings",
+            description: "Description 3",
+            price: 30,
+            imageURLs: [
+                "https://lucastars.hbo-ict.cloud/media/01995289a2f840beb0eaff9bb76cea65/00000006000000000000000000000000.png",
+            ],
+        },
+        {
+            id: 3,
+            name: "Lost Memories",
+            description: "gbfdf",
+            price: 10,
+            imageURLs: [
+                "https://lucastars.hbo-ict.cloud/media/2dcd8802866741758117c7184796f1f2/00000006000000000000000000000000.png",
+            ],
+        },
+        {
+            id: 4,
+            name: "cap",
+            description: "gbfdf",
+            price: 10,
+            imageURLs: ["assets/img/LucaStars cap F1.jpeg"],
+        },
+        {
+            id: 5,
+            name: "T-shirt",
+            description: "gbfdf",
+            price: 10,
+            imageURLs: ["assets/img/LucaStars shirt B1.jpeg"],
+        },
+    ];
 
     @state()
     public _cartItemsCount: number = 0;
@@ -289,14 +330,12 @@ export class Root extends LitElement {
     }
 
     private _userService: UserService = new UserService();
-    private _orderItemService: OrderItemService = new OrderItemService();
     private _tokenService: TokenService = new TokenService();
 
     public async connectedCallback(): Promise<void> {
         super.connectedCallback();
 
         await this.getWelcome();
-        await this.getOrderItems();
     }
 
     /**
@@ -309,19 +348,6 @@ export class Root extends LitElement {
             this._isLoggedIn = true;
             this._cartItemsCount = result.cartItems?.length || 0;
         }
-    }
-
-    /**
-     * Get all available order items
-     */
-    private async getOrderItems(): Promise<void> {
-        const result: OrderItem[] | undefined = await this._orderItemService.getAllfake();
-
-        if (!result) {
-            return;
-        }
-
-        this._orderItems = result;
     }
 
     /**
@@ -420,9 +446,6 @@ export class Root extends LitElement {
                 <a href="#" @click=${(): void => {
                     this.switchPage(RouterPage.ProductCataloguePage);
                 }}>Catalogue</a>
-                <a href="#" @click=${(): void => {
-                    this.switchPage(RouterPage.NewsPage);
-                }}>News</a>
                 <a href="#" @click=${(): void => {
                     this.switchPage(RouterPage.CartPage);
                 }}>Shopping Cart</a>
