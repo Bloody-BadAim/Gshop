@@ -5,12 +5,8 @@ const tokenService: TokenService = new TokenService();
 
 export class OrderItemService {
     public async getAll(): Promise<OrderItem[] | undefined> {
-        // const token: string | undefined = tokenService.getToken();
         const response: Response = await fetch(`${viteConfiguration.API_URL}products`, {
             method: "GET",
-            // headers: {
-            //     "Authorization": token ? `Bearer ${token}` : "",
-            // }
         });
 
         if (!response.ok) {
@@ -41,13 +37,13 @@ export class OrderItemService {
     }
 
     public async updateProductDetails(product: OrderItem): Promise<OrderItem | undefined> {
-        // const token: string | undefined = tokenService.getToken();
+        const token: string | undefined = tokenService.getToken();
         const response: Response = await fetch(`${viteConfiguration.API_URL}products/${product.id}`, {
             method: "PUT",
-            // headers: {
-            //     "Content-Type": "application/json",
-            //     "Authorization": token ? `Bearer ${token}` : "",
-            // },
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": token ? `Bearer ${token}` : "",
+            },
             body: JSON.stringify(product)
         });
 
@@ -57,6 +53,19 @@ export class OrderItemService {
         }
 
         return response.json();
+    }
+    public async deleteProduct(productId: number): Promise<void> {
+        const token: string | undefined = tokenService.getToken();
+        const response: Response = await fetch(`${viteConfiguration.API_URL}products/${productId}`, {
+            method: "DELETE",
+            headers: {
+                "Authorization": token ? `Bearer ${token}` : "",
+            },
+        });
+
+        if (!response.ok) {
+            console.error("Failed to delete product", response);
+        }
     }
 
 

@@ -23,8 +23,8 @@ export class AdminPage extends LitElement {
             padding: 24px;
             box-sizing: border-box;
             font-family: "Arial", sans-serif;
-            align-items: center; /* Centers children horizontally in the middle */
-            justify-content: center; /* Centers children vertically in the middle */
+            align-items: center;
+            justify-content: center;
         }
 
         .product-grid {
@@ -47,14 +47,15 @@ export class AdminPage extends LitElement {
             margin-bottom: 10px;
         }
 
-        .addbutton {
+        .addbutton,
+        .editButton {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             padding: 10px 20px;
-            background-color: #373E98;
-            color: #FFFFFF;
-            font-family: 'Arial', sans-serif;
+            background-color: #373e98;
+            color: #ffffff;
+            font-family: "Arial", sans-serif;
             font-size: 14px;
             font-weight: 700;
             border-radius: 30px;
@@ -66,15 +67,47 @@ export class AdminPage extends LitElement {
             transition: background-color 0.3s, transform 0.3s;
         }
 
-        .addbutton:hover, .addbutton:focus {
+        .addbutton:hover,
+        .addbutton:focus {
             background-color: #4a4fbf;
+        }
+       
+        .editButton:hover,
+        .editButton:focus {
+            background-color: #bfbd4a;
+        }
+        .deleteButton{
+        display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            background-color: #983737;
+            color: #ffffff;
+            font-family: "Arial", sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+            margin-top: 20px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .deleteButton:hover,
+        .deleteButton:focus {
+            background-color: #bf4a4a;
         }
 
         .button-container {
             display: flex;
             justify-content: center;
-            width: 100%; /* Ensures the container takes full width of its parent */
-            margin-top: 20px; /* Optional: Adds space above the button */
+            width: 100%;
+            margin-top: 20px;
+            margin-bottom:10px;
+        }
+        h1{
+            text-align:center;
         }
     `;
 
@@ -109,7 +142,14 @@ export class AdminPage extends LitElement {
             await this.orderItemService.addProduct(product);
         }
         this.isModalOpen = false;
-        void this.loadOrderItems(); // Refresh the product list after saving
+        void this.loadOrderItems();
+    }
+    private async handleDeleteProduct(productId: number): Promise<void> {
+        const confirmed: boolean = window.confirm("Are you sure you want to delete this product?");
+        if (confirmed) {
+            await this.orderItemService.deleteProduct(productId);
+            void this.loadOrderItems(); // Refresh the product list after deletion
+        }
     }
 
     private closeModal(): void {
@@ -119,6 +159,9 @@ export class AdminPage extends LitElement {
     protected render(): TemplateResult {
         return html`
             <h1>All Products</h1>
+            <div class="button-container">
+                <button class="addbutton" @click="${this.openModalForNewProduct}">Add product</button>
+            </div>
             <div class="product-grid">
                 ${this.orderItems.map(
                     (item) => html`
@@ -127,24 +170,21 @@ export class AdminPage extends LitElement {
                             <h3>${item.name}</h3>
                             <p>${item.description}</p>
                             <p><strong>€${item.price}</strong></p>
-                            <button @click="${():void => this.openModalForEditProduct(item)}">Edit</button>
+                            <button class="editButton" @click="${(): void => this.openModalForEditProduct(item)}">Edit</button>
+                            <button class="deleteButton" @click="${(): Promise<void> => this.handleDeleteProduct(item.id)}">Delete</button>
                         </div>
                     `
                 )}
             </div>
-            <div class="button-container">
-                <button class="addbutton" @click="${this.openModalForNewProduct}">Add product</button>
-            </div>
-
             ${this.isModalOpen
                 ? html`
-                    <modal-component ?open="${this.isModalOpen}" @modal-closed="${this.closeModal}">
-                        <product-modal
-                            .product="${this.productToEdit}"
-                            @save-product="${this.handleSaveProduct}"
-                        ></product-modal>
-                    </modal-component>
-                `
+                      <modal-component ?open="${this.isModalOpen}" @modal-closed="${this.closeModal}">
+                          <product-modal
+                              .product="${this.productToEdit}"
+                              @save-product="${this.handleSaveProduct}"
+                          ></product-modal>
+                      </modal-component>
+                  `
                 : nothing}
         `;
     }

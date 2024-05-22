@@ -10,24 +10,65 @@ export class ProductModal extends LitElement {
         :host {
             display: block;
         }
+        .modal {
+            display: flex;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+        }
         .modal-content {
             background-color: #fefefe;
-            margin: 5% auto;
             padding: 20px;
             border: 1px solid #888;
+            border-radius: 10px;
             width: 80%;
+            max-width: 600px;
+            position: relative;
         }
         .close {
             color: #aaa;
-            float: right;
+            position: absolute;
+            top: 10px;
+            right: 10px;
             font-size: 28px;
             font-weight: bold;
+            cursor: pointer;
         }
         .close:hover,
         .close:focus {
             color: black;
             text-decoration: none;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-top: 10px;
+        }
+        input, select, textarea, button {
+            margin-top: 5px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #4a4fbf;
+            color: white;
+            border: none;
             cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        button:hover {
+            background-color: #373E98;
         }
     `;
 
@@ -53,29 +94,29 @@ export class ProductModal extends LitElement {
 
     public render(): TemplateResult {
         return html`
-            <div class="modal-content">
-                <span class="close" @click="${this.closeModal}">&times;</span>
-                <h2>${this.product ? "Edit Product" : "Add New Product"}</h2>
-                <form @submit="${this.handleSubmit}">
-                    <label for="name">Name:</label>
-                    <input type="text" id="name" name="name" .value="${this.product?.name || ""}" required />
+            <div class="modal">
+                <div class="modal-content">
+                    <span class="close" @click="${this.closeModal}">&times;</span>
+                    <h2>${this.product ? "Edit Product" : "Add New Product"}</h2>
+                    <form @submit="${this.handleSubmit}">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" .value="${this.product?.name || ""}" required />
 
-                    <label for="price">Price:</label>
-                    <input type="number" id="price" name="price" .value="${this.product?.price || ""}" required />
+                        <label for="price">Price:</label>
+                        <input type="number" step="0.01" id="price" name="price" .value="${this.product?.price || ""}" required />
 
-                    <label for="category">Category:</label>
-                    <select id="category" name="category">
-                        <option value="1" ?selected="${this.product?.categoryId === 1}">Game</option>
-                        <option value="2" ?selected="${this.product?.categoryId === 2}">Merchandise</option>
-                    </select>
+                        <label for="category">Category:</label>
+                        <select id="category" name="category">
+                            <option value="1" ?selected="${this.product?.categoryId === 1}">Game</option>
+                            <option value="2" ?selected="${this.product?.categoryId === 2}">Merchandise</option>
+                        </select>
 
-                    <label for="description">Description:</label>
-                    <textarea id="description" name="description">${this.product?.description || ""}</textarea>
+                        <label for="description">Description:</label>
+                        <textarea id="description" name="description">${this.product?.description || ""}</textarea>
 
-                    <!-- Handle image upload separately if needed -->
-
-                    <button type="submit">Save</button>
-                </form>
+                        <button type="submit">Save</button>
+                    </form>
+                </div>
             </div>
         `;
     }
