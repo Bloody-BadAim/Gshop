@@ -23,7 +23,7 @@ export class ProductService {
      *
      * @returns A product when successful, otherwise `undefined`.
      */
-    public async getProduct(id: string): Promise<any[] | undefined> {
+    public async getProduct(id: number): Promise<any[] | undefined> {
         const response: Response = await fetch(`${viteConfiguration.API_URL}product/${id}`, {
             method: "get",
         });

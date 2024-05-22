@@ -5,6 +5,9 @@ import { ProductService } from "../../services/ProductService";
 @customElement("product-page")
 export class ProductPage extends LitElement {
     @property({ type: Number })
+    public currentProductId = 0;
+
+    @property({ type: Number })
     public price: number = 24.99;
 
     @property({ type: String })
@@ -38,7 +41,7 @@ export class ProductPage extends LitElement {
             this.isLoading = true;
 
             // Get product data by product ID
-            const data: any = await this._productService.getProduct("3");
+            const data: any = await this._productService.getProduct(this.currentProductId);
 
             // Set loading state false
             this.isLoading = false;

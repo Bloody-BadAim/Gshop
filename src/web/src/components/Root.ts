@@ -277,43 +277,43 @@ export class Root extends LitElement {
     @state()
     private _orderItems: OrderItem[] = [
         {
-            id: 1,
-            name: "Lost in Dissonance",
-            description: "Description 2",
+            id: 3,
+            name: "",
+            description: "",
             price: 29.99,
             imageURLs: [
                 "https://lucastars.hbo-ict.cloud/media/4f405d2c417243e8af9877b90e02d1eb/00000006000000000000000000000000.png",
             ],
         },
         {
-            id: 2,
-            name: "Realm of the Kings",
-            description: "Description 3",
+            id: 4,
+            name: "",
+            description: "",
             price: 30,
             imageURLs: [
                 "https://lucastars.hbo-ict.cloud/media/01995289a2f840beb0eaff9bb76cea65/00000006000000000000000000000000.png",
             ],
         },
         {
-            id: 3,
-            name: "Lost Memories",
-            description: "gbfdf",
+            id: 5,
+            name: "",
+            description: "",
             price: 10,
             imageURLs: [
                 "https://lucastars.hbo-ict.cloud/media/2dcd8802866741758117c7184796f1f2/00000006000000000000000000000000.png",
             ],
         },
         {
-            id: 4,
-            name: "cap",
-            description: "gbfdf",
+            id: 6,
+            name: "",
+            description: "",
             price: 10,
             imageURLs: ["assets/img/LucaStars cap F1.jpeg"],
         },
         {
-            id: 5,
-            name: "T-shirt",
-            description: "gbfdf",
+            id: 7,
+            name: "",
+            description: "",
             price: 10,
             imageURLs: ["assets/img/LucaStars shirt B1.jpeg"],
         },
@@ -323,9 +323,9 @@ export class Root extends LitElement {
     public _cartItemsCount: number = 0;
 
     @state()
-    public _currentProductId: string = "";
+    public _currentProductId: number = 3;
 
-    public setCurrentProductId(id: string): void {
+    public setCurrentProductId(id: number): void {
         this._currentProductId = id;
     }
 
@@ -514,7 +514,10 @@ export class Root extends LitElement {
     }
 
     private renderProductPage(): TemplateResult {
-        return html`<product-page .switchPage="${this.switchPage.bind(this)}"></product-page>`;
+        return html`<product-page
+            .currentProductId="${this._currentProductId}"
+            .switchPage="${this.switchPage.bind(this)}"
+        ></product-page>`;
     }
 
     private renderProductCataloguePage(): TemplateResult {
@@ -580,6 +583,11 @@ export class Root extends LitElement {
         `;
     }
 
+    private handleProductClick(id: number): void {
+        this._currentProductId = id;
+        this.switchPage(RouterPage.ProductPage);
+    }
+
     /**
      * Renders a single order item
      *
@@ -588,7 +596,12 @@ export class Root extends LitElement {
     private renderOrderItem(orderItem: OrderItem): TemplateResult {
         const imageUrl: string = orderItem.imageURLs?.[0] ?? "fallback-image-url.jpg"; // Voeg je fallback image URL hier toe
         return html`
-            <div class="order-item">
+            <div
+                @click="${(): void => {
+                    this.handleProductClick(orderItem.id);
+                }}"
+                class="order-item"
+            >
                 <div class="item-image">
                     <img src="${imageUrl}" alt="${orderItem.name}" />
                 </div>
