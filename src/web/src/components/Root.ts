@@ -125,6 +125,13 @@ export class Root extends LitElement {
             height: 130px;
             cursor: pointer;
         }
+        
+
+        .shoppingCart {
+        height: 50px;
+        width: auto;
+        float: right;
+        }
 
         .form {
             display: flex;
@@ -435,6 +442,7 @@ export class Root extends LitElement {
             <a href="#">
                 <img src="/assets/img/logo.png" alt="Logo" class="logo">
             </a>
+            
         </div>
         <div class="navigation">
             <form class="nav-search" @click=${(): void => {
@@ -471,7 +479,9 @@ ${
     !this._isLoggedIn
         ? html``
         : html` <a href="#" @click=${async (): Promise<void> => await this.clickLogoutButton()}>Log out</a> `
-}
+}<a href="#">
+                <img src="/assets/img/shoppingcartlogo.png" alt="Logo" class="shoppingCart">
+            </a>
 
 
 
