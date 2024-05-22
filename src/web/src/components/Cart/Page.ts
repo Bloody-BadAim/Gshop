@@ -10,7 +10,6 @@ export class CartPage extends LitElement {
     public switchPage!: SwitchPageFunction;
 
     public static styles = css`
-    /* Global styles */
 a {
     color: inherit;
     text-decoration: none;
