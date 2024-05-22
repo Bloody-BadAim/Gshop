@@ -3,10 +3,12 @@ import { Router } from "express";
 import { handleTokenBasedAuthentication } from "./middlewares/authenticationMiddleware";
 import { UserController } from "./controllers/UserController";
 import { ProductController } from "./controllers/ProductController";
+import { OrderItemController } from "./controllers/OrderItemController";
 
 export const router: Router = Router();
 
 const userController: UserController = new UserController();
+const orderItemController: OrderItemController = new OrderItemController();
 const productController: ProductController = new ProductController();
 
 // Basic route to check if the API is running
@@ -22,6 +24,7 @@ router.post("/users/login", userController.login.bind(userController));
 router.post("/products", (req, res, next) => {
     productController.addProduct(req, res).catch(next);
 });
+router.get("/orderItems", orderItemController.getAllfake);
 
 router.get("/products", (req, res, next) => {
     productController.fetchAllProducts(req, res).catch(next);
