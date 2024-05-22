@@ -179,6 +179,9 @@ export class Root extends LitElement {
         .items-container{
             background-color: rgb(54,62,152);
 
+            .items-container {
+                background-color: rgb(54, 62, 152);
+            }
         }
         .navbar-links {
     display: flex;
@@ -310,6 +313,13 @@ footer {
     @state()
     public _cartItemsCount: number = 0;
 
+    @state()
+    public _currentProductId: string = "";
+
+    public setCurrentProductId(id: string): void {
+        this._currentProductId = id;
+    }
+
     private _userService: UserService = new UserService();
     private _orderItemService: OrderItemService = new OrderItemService();
     private _tokenService: TokenService = new TokenService();
@@ -337,7 +347,7 @@ footer {
      * Get all available order items
      */
     private async getOrderItems(): Promise<void> {
-        const result: OrderItem[] | undefined = await this._orderItemService.getAll();
+        const result: OrderItem[] | undefined = await this._orderItemService.getAllfake();
 
         if (!result) {
             return;
@@ -465,6 +475,69 @@ footer {
        
                         
 
+                    <div
+                        class="navbar"
+                        @click=${(): void => {
+                            this._currentPage = RouterPage.Home;
+                        }}
+                    >
+                        <a href="#">Home</a>
+                    </div>
+                    <div
+                        class="navbar"
+                        @click=${(): void => {
+                            this.switchPage(RouterPage.ProductPage);
+                        }}
+                    >
+                        <a href="#">Products</a>
+                    </div>
+                    <div
+                        class="navbar"
+                        @click=${(): void => {
+                            this.switchPage(RouterPage.ProductCataloguePage);
+                        }}
+                    >
+                        <a href="#">catalogue page</a>
+                    </div>
+                    <div
+                        class="navbar"
+                        @click=${(): void => {
+                            this.switchPage(RouterPage.CartPage);
+                        }}
+                    >
+                        <a href="#">News</a>
+                    </div>
+                    <div
+                        class="navbar"
+                        @click=${(): void => {
+                            this.switchPage(RouterPage.CartPage);
+                        }}
+                    >
+                        <a href="#">shopping cart</a>
+                    </div>
+                    <div
+                        class="navbar"
+                        @click=${(): void => {
+                            this.switchPage(RouterPage.Login);
+                        }}
+                    >
+                        <a href="#">login</a>
+                    </div>
+                    <div
+                        class="navbar"
+                        @click=${(): void => {
+                            this.switchPage(RouterPage.Register);
+                        }}
+                    >
+                        <a href="#">sign up</a>
+                    </div>
+                    ${this._isLoggedIn ? html`<li><a href="#">Profiel</a></li>` : nothing}
+                    ${this._isLoggedIn ? html`<li><a href="#">Uitloggen</a></li>` : nothing}
+
+                    <div class="search">
+                        <input type="text" placeholder="Search..." />
+                        <button type="submit">Search</button>
+                    </div>
 
                     <!-- ${this.renderLoginInNav()} ${this.renderRegisterInNav()} ${this.renderCartInNav()} -->
                     ${this.renderLogoutInNav()}
@@ -515,6 +588,7 @@ footer {
     private renderProductCataloguePage(): TemplateResult {
         return html`<product-catalogue-page
             .switchPage="${this.switchPage.bind(this)}"
+            .setCurrentProductId="${this._currentProductId}"
         ></product-catalogue-page>`;
     }
 public switchPage(route: RouterPage): void {
@@ -539,10 +613,6 @@ public switchPage(route: RouterPage): void {
      * Renders the home page, which contains a list of all order items.
      */
     private renderHome(): TemplateResult {
-       
-       // const orderMerch:TemplateResult[] = this._orderMerch.map((e) => this.renderOrderMerch(e));
-        
-        
         const orderItems: TemplateResult[] = this._orderItems.map((e) => this.renderOrderItem(e));
 
         if (orderItems.length === 0) {
@@ -583,28 +653,28 @@ public switchPage(route: RouterPage): void {
      *
      * @param orderItem Order item to render
      */
-   private renderOrderItem(orderItem: OrderItem): TemplateResult {
-    const imageUrl: string = orderItem.imageURLs?.[0] ?? "fallback-image-url.jpg"; // Voeg je fallback image URL hier toe
-    return html` 
-        <div class="order-item">
-       <div class="item-image">
-            <img src="${imageUrl}" alt="${orderItem.name}" />
-        </div>
-            <div class="item-details">
-                <h2>${orderItem.name}</h2>
-                <p>${orderItem.description}</p>
-                <p class="price">€${orderItem.price}</p>
-                ${this._isLoggedIn
-                    ? html`<button
-                          @click=${async (): Promise<void> => await this.addItemToCart(orderItem)}
-                      >
-                          Toevoegen aan winkelmandje
-                      </button>`
-                    : nothing}
+    private renderOrderItem(orderItem: OrderItem): TemplateResult {
+        const imageUrl: string = orderItem.imageURLs?.[0] ?? "fallback-image-url.jpg"; // Voeg je fallback image URL hier toe
+        return html`
+            <div class="order-item">
+                <div class="item-image">
+                    <img src="${imageUrl}" alt="${orderItem.name}" />
+                </div>
+                <div class="item-details">
+                    <h2>${orderItem.name}</h2>
+                    <p>${orderItem.description}</p>
+                    <p class="price">€${orderItem.price}</p>
+                    ${this._isLoggedIn
+                        ? html`<button
+                              @click=${async (): Promise<void> => await this.addItemToCart(orderItem)}
+                          >
+                              Toevoegen aan winkelmandje
+                          </button>`
+                        : nothing}
+                </div>
             </div>
-        </div>
-    `;
-}
+        `;
+    }
 
     /**
      * Renders the login button in the navigation
