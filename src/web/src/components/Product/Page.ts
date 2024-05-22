@@ -1,30 +1,390 @@
 import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { RouterPage } from "../utils/RouterPage";
-
-type SwitchPageFunction = (route: RouterPage) => void;
+import { ProductService } from "../../services/ProductService";
 
 @customElement("product-page")
 export class ProductPage extends LitElement {
-    @property({ type: Function })
-    public switchPage!: SwitchPageFunction;
+    @property({ type: Number })
+    public price: number = 24.99;
+
+    @property({ type: String })
+    public title: string = "Loading...";
+
+    @property({ type: String })
+    public description: string = "Fetching product details...";
+
+    @property({ type: String })
+    public imageUrl: string = "";
+
+    @property({ type: String })
+    public demoLink: string = "";
+
+    @property({ type: Boolean })
+    public isLoading: boolean = true;
+
+    @property({ type: String })
+    public productType: string = "";
+
+    public connectedCallback(): void {
+        super.connectedCallback();
+        void this.fetchData();
+    }
+
+    private _productService: ProductService = new ProductService();
+
+    private async fetchData(): Promise<void> {
+        try {
+            // Set loading state True
+            this.isLoading = true;
+
+            // Get product data by product ID
+            const data: any = await this._productService.getProduct("3");
+
+            // Set loading state false
+            this.isLoading = false;
+
+            // Set state properties in component using fetched data
+            this.price = Number(data.price);
+            this.description = data.description;
+            this.title = data.name;
+            this.imageUrl = `../../public/assets/img/${data.id}.png`;
+            this.productType = data.categoryName;
+            this.demoLink = data.demo_link;
+
+            console.log(data);
+        } catch (error) {
+            // Handle error
+            console.error("Fetch error:", error);
+            this.isLoading = false;
+        }
+    }
 
     public static styles = css`
-        /* Styles for your product page */
+        :host {
+            display: block;
+            max-width: 1200px;
+            margin: auto;
+            font-family: "Poppins", sans-serif;
+            color: #333;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .breadcrumb .icon {
+            height: 12px;
+            width: 12px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        .breadcrumb a {
+            color: #007bff;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+        .breadcrumb .icon {
+            height: 12px;
+            width: 12px;
+        }
+
         .product-container {
-            padding: 20px;
-            border: 1px solid #ccc;
-            margin-top: 10px;
+            display: flex;
+            gap: 2rem;
+            padding: 1rem 1rem 1rem 0;
+        }
+
+        .main-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 800px;
+        }
+        .main-image img {
+            width: 100%;
+            border-radius: 5px;
+        }
+        .details-container {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+        }
+        .details-container h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .details-container p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .price {
+            font-size: 24px;
+            color: #373e98;
+            margin-bottom: 20px;
+        }
+
+        .quantity-container {
+            display: flex;
+            align-items: center;
+            background-color: #f5f5f5;
+            border-radius: 25px;
+            padding: 10px 20px;
+        }
+
+        .quantity-container button {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .quantity-container input {
+            width: 40px;
+            text-align: center;
+            margin: 0 10px;
+            border: none;
+            background: none;
+            font-size: 18px;
+        }
+
+        .breadcrumb {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .breadcrumb a {
+            color: #535353;
+        }
+
+        .main-image {
+            flex: 1;
+            max-width: 400px;
+        }
+        .main-image img {
+            width: 100%;
+            border-radius: 5px;
+        }
+        .details-container {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+        }
+        .details-container h1 {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .details-container p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-weight: 500;
+            font-size: 24px;
+            color: #373e98;
+            margin-bottom: 20px;
+        }
+
+        .quantity-container {
+            display: flex;
+            align-items: center;
+            background-color: #f5f5f5;
+            border-radius: 25px;
+            padding: 10px 20px;
+        }
+
+        .quantity-container button {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .quantity-container input {
+            flex: 0 0 30%;
+            text-align: center;
+            margin: 0 10px;
+            border: none;
+            background: none;
+            font-size: 18px;
+        }
+
+        .button {
+            padding: 1rem 8rem;
+            background-color: #373e98;
+            color: #ffc633;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: bold;
+            flex: 0 0 60%;
+        }
+
+        #order-container {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .description-container h2 {
+            font-weight: 500;
+            border-bottom: solid;
+            border-color: #e3e3e3;
+            padding-bottom: 10px;
+            border-width: 2px;
+        }
+
+        .description-container {
+            padding-bottom: 2rem;
+        }
+
+        #demo-button {
+            padding: 0.8rem 2rem;
+            background-color: #373e98;
+            color: #ffc633;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        #demo-container {
+            padding: 1rem 0 1rem 0;
+        }
+
+        #demo-button svg {
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.5rem;
+            fill: currentColor;
         }
     `;
 
+    protected renderBreadcrumb(): TemplateResult {
+        return html`
+            <a href="#">Home</a>
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="icon"
+            >
+                <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+            </svg>
+            ${this.productType === "Games"
+                ? html`<a href="#">Games</a>`
+                : html`
+                      <a href="#">Merchandise</a>
+                      <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke-width="1.5"
+                          stroke="currentColor"
+                          class="icon"
+                      >
+                          <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="m8.25 4.5 7.5 7.5-7.5 7.5"
+                          />
+                      </svg>
+                      <a href="#">Accessories</a>
+                  `}
+        `;
+    }
+
     protected render(): TemplateResult {
         return html`
-            <div class="product-container">
-                <h2>Product Details</h2>
-                <p>Product ID:</p>
-                <!-- Add more product details here -->
+            <div>
+                <div>
+                    <div class="breadcrumb">
+                        ${this.isLoading
+                            ? html`<span class="loading">Loading...</span>`
+                            : this.renderBreadcrumb()}
+                    </div>
+                    <div class="product-container">
+                        <div class="main-image">
+                            <img src=${this.imageUrl} alt="Main Image" />
+                        </div>
+                        <div class="details-container">
+                            <h1>${this.title}</h1>
+                            <div class="price">€${this.price.toFixed(2)}</div>
+                            <p>${this.description}</p>
+                            <div id="order-container">
+                                <div class="quantity-container">
+                                    <button @click="${this.decreaseQuantity}">-</button>
+                                    <input type="number" value="1" min="1" />
+                                    <button @click="${this.increaseQuantity}">+</button>
+                                </div>
+                                <button class="button">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    ${this.productType === "Games"
+                        ? html` <div id="demo-container">
+                              <a
+                                  href=${this.demoLink}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  id="demo-button"
+                              >
+                                  <svg
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      fill="none"
+                                      viewBox="0 0 24 24"
+                                      stroke-width="1.5"
+                                      stroke="currentColor"
+                                      class="w-4 h-4"
+                                  >
+                                      <path
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"
+                                      />
+                                  </svg>
+                                  Play demo
+                              </a>
+                          </div>`
+                        : html``}
+                    <div class="description-container">
+                        <h2>Product Details</h2>
+                        <p>${this.description}</p>
+                    </div>
+                </div>
             </div>
         `;
+    }
+
+    private decreaseQuantity(): void {
+        const input: HTMLInputElement | null | undefined =
+            this.shadowRoot?.querySelector("input[type='number']");
+        if (input && input.valueAsNumber > 1) {
+            input.valueAsNumber -= 1;
+        }
+    }
+
+    private increaseQuantity(): void {
+        const input: HTMLInputElement | null | undefined =
+            this.shadowRoot?.querySelector("input[type='number']");
+        if (input) {
+            input.valueAsNumber += 1;
+        }
     }
 }

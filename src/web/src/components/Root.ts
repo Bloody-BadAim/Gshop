@@ -17,6 +17,10 @@ import { RouterPage } from "../utils/RouterPage";
 export class Root extends LitElement {
     [x: string]: any;
     public static styles = css`
+        :host {
+            font-family: "Poppins", sans-serif;
+        }
+
         .service {
             background-color: rgb(54, 62, 152);
             color: white;
@@ -153,6 +157,13 @@ export class Root extends LitElement {
 
     @state()
     public _cartItemsCount: number = 0;
+
+    @state()
+    public _currentProductId: string = "";
+
+    public setCurrentProductId(id: string): void {
+        this._currentProductId = id;
+    }
 
     private _userService: UserService = new UserService();
     private _orderItemService: OrderItemService = new OrderItemService();
@@ -399,6 +410,7 @@ export class Root extends LitElement {
     private renderProductCataloguePage(): TemplateResult {
         return html`<product-catalogue-page
             .switchPage="${this.switchPage.bind(this)}"
+            .setCurrentProductId="${this._currentProductId}"
         ></product-catalogue-page>`;
     }
 
