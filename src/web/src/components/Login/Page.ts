@@ -30,7 +30,7 @@ export class LoginPage extends LitElement {
             max-width: 400px;
             width: 100%;
             text-align: center;
-            margin: auto; 
+            margin: auto;
         }
 
         .login-container h2 {
@@ -107,11 +107,7 @@ export class LoginPage extends LitElement {
         });
 
         if (result) {
-            alert("Succesfully logged in!");
-
-            // await this.getWelcome();
-
-            // this._currentPage = RouterPage.Home;
+            window.location.reload();
         } else {
             alert("Failed to login!");
         }

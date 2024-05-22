@@ -336,6 +336,7 @@ export class Root extends LitElement {
         super.connectedCallback();
 
         await this.getWelcome();
+        this._getUserLoggedInStatus();
     }
 
     /**
@@ -449,30 +450,38 @@ export class Root extends LitElement {
                 <a href="#" @click=${(): void => {
                     this.switchPage(RouterPage.CartPage);
                 }}>Shopping Cart</a>
-                <a href="#" @click=${(): void => {
-                    this.switchPage(RouterPage.Login);
-                }}>Login</a>
-                <a href="#" @click=${(): void => {
-                    this.switchPage(RouterPage.Register);
-                }}>Sign Up</a>
+
+
+${
+    this._isLoggedIn
+        ? html``
+        : html`
+              <a href="#" @click=${(): void => this.switchPage(RouterPage.Login)}>Login</a>
+              <a href="#" @click=${(): void => this.switchPage(RouterPage.Register)}>Sign Up</a>
+          `
+}
+
+
+${
+    !this._isLoggedIn
+        ? html``
+        : html` <a href="#" @click=${async (): Promise<void> => await this.clickLogoutButton()}>Log out</a> `
+}
+
+
+
+
             </ul>  
         </div>
     </nav>
 </div>
 
-            ${this._isLoggedIn ? html`<li><a href="#">Profiel</a></li>` : nothing}
-            ${this._isLoggedIn ? html`<li><a href="#">Uitloggen</a></li>` : nothing}
 
-       
-                        
+            <!-- ${this._isLoggedIn ? html`<li><a href="#">Uitloggen</a></li>` : nothing}
+
 
                     
-                    ${this._isLoggedIn ? html`<li><a href="#">Profiel</a></li>` : nothing}
-                    ${this._isLoggedIn ? html`<li><a href="#">Uitloggen</a></li>` : nothing}
-
-
-                    <!-- ${this.renderLoginInNav()} ${this.renderRegisterInNav()} ${this.renderCartInNav()} -->
-                    ${this.renderLogoutInNav()}
+                    ${this.renderLogoutInNav()} -->
                 </nav>
             </header>
             <main>${contentTemplate}
