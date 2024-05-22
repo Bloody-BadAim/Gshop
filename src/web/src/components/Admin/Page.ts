@@ -1,7 +1,7 @@
 import { LitElement, html, css, TemplateResult, CSSResultGroup, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { OrderItem } from "@shared/types/OrderItem";
-import { OrderItemService } from "../../services/OrderItemService";
+import { ProductService } from "../../services/ProductService";
 import "./modal";
 
 @customElement("admin-page")
@@ -15,7 +15,7 @@ export class AdminPage extends LitElement {
     @state()
     private productToEdit: OrderItem | null = null;
 
-    private orderItemService: OrderItemService = new OrderItemService();
+    private productService: ProductService = new ProductService();
 
     public static styles: CSSResultGroup = css`
         :host {
@@ -116,7 +116,7 @@ export class AdminPage extends LitElement {
     }
 
     private async loadOrderItems(): Promise<void> {
-        const result: OrderItem[] | undefined = await this.orderItemService.getAll();
+        const result: OrderItem[] | undefined = await this.productService.getAll();
         if (result) {
             this.orderItems = result;
         } else {
@@ -137,9 +137,9 @@ export class AdminPage extends LitElement {
     private async handleSaveProduct(event: CustomEvent): Promise<void> {
         const product: OrderItem = event.detail as OrderItem;
         if (product.id) {
-            await this.orderItemService.updateProductDetails(product);
+            await this.productService.updateProductDetails(product);
         } else {
-            await this.orderItemService.addProduct(product);
+            await this.productService.addProduct(product);
         }
         this.isModalOpen = false;
         void this.loadOrderItems();
@@ -147,7 +147,7 @@ export class AdminPage extends LitElement {
     private async handleDeleteProduct(productId: number): Promise<void> {
         const confirmed: boolean = window.confirm("Are you sure you want to delete this product?");
         if (confirmed) {
-            await this.orderItemService.deleteProduct(productId);
+            await this.productService.deleteProduct(productId);
             void this.loadOrderItems(); // Refresh the product list after deletion
         }
     }

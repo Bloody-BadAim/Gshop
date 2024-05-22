@@ -282,6 +282,7 @@ export class Root extends LitElement {
             description: "",
             price: 29.99,
             imageURLs: [""],
+            categoryId: 0
         },
         {
             id: 4,
@@ -289,6 +290,7 @@ export class Root extends LitElement {
             description: "",
             price: 30,
             imageURLs: [""],
+            categoryId: 0
         },
         {
             id: 5,
@@ -296,6 +298,7 @@ export class Root extends LitElement {
             description: "",
             price: 10,
             imageURLs: [""],
+            categoryId: 0
         },
         {
             id: 6,
@@ -303,6 +306,7 @@ export class Root extends LitElement {
             description: "",
             price: 10,
             imageURLs: [""],
+            categoryId: 0
         },
         {
             id: 7,
@@ -310,6 +314,7 @@ export class Root extends LitElement {
             description: "",
             price: 10,
             imageURLs: [""],
+            categoryId: 0
         },
     ];
 
@@ -413,6 +418,9 @@ export class Root extends LitElement {
             case RouterPage.CartPage:
                 contentTemplate = this.renderCartPage();
                 break;
+                case RouterPage.AdminPage:
+                contentTemplate = this.renderAdminPage();
+                break;
             default:
                 contentTemplate = this.renderHome();
         }
@@ -444,6 +452,9 @@ export class Root extends LitElement {
                 <a href="#" @click=${(): void => {
                     this.switchPage(RouterPage.CartPage);
                 }}>Shopping Cart</a>
+                 <a href="#" @click=${(): void => {
+                                    this.switchPage(RouterPage.AdminPage);
+                                }}>Admin</a>
 
 
 ${
@@ -532,6 +543,9 @@ ${
     public switchPage(route: RouterPage): void {
         this._currentPage = route;
         console.log(route);
+    }
+    private renderAdminPage(): TemplateResult {
+        return html`<admin-page .switchPage="${this.switchPage.bind(this)}"></admin-page>`;
     }
 
     private renderCartPage(): TemplateResult {
