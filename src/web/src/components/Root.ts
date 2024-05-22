@@ -5,11 +5,12 @@ import { OrderItem } from "@shared/types/OrderItem";
 import { TokenService } from "../services/TokenService";
 import { OrderItemService } from "../services/OrderItemService";
 import { UserHelloResponse } from "@shared/responses/UserHelloResponse";
-// import { ProductPage } from "./Product/Page";
-// import "./Product/Page";
-// import "./RegisterPage";
-// import "./ProductCataloguePage";
-// import "./CartPage";
+import "./Product/Page";
+import "./Login/Page";
+import "./Register/Page";
+import "./ProductCatalogue/Page";
+import "./Cart/Page";
+import "./Admin/Page";
 import { RouterPage } from "../utils/RouterPage";
 // Adjusted to relative import
 
