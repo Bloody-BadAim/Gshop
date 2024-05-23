@@ -1,37 +1,51 @@
 import { LitElement, html, css, TemplateResult } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement, property, state } from "lit/decorators.js";
 import { RouterPage } from "../../utils/RouterPage";
+import { OrderItem } from "@shared/types/OrderItem"; // Adjust path as necessary
+import { OrderItemService } from "../../services/OrderItemService";
 
-
+// Type definition for the switchPage function
 type SwitchPageFunction = (route: RouterPage) => void;
 
 @customElement("product-catalogue-page")
 export class ProductCataloguePage extends LitElement {
+    // Property to hold the function for switching pages
     @property({ type: Function })
     public switchPage!: SwitchPageFunction;
 
+    // State to hold the list of order items
+    @state()
+    private orderItems: OrderItem[] = [];
+
+    // Instance of the OrderItemService to fetch order items
+    private orderItemService: OrderItemService = new OrderItemService();
+
+    // Define CSS styles for the component
     public static styles = css`
         .category-filter {
             text-align: left;
             margin-bottom: 20px;
             border-radius: 8px;
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-            max-width: 200px;
+            max-width: 300px;
             border-radius: 15px;
+            position: absolute;
+            width: 180px;
+        }
 
-            h3 {
-                padding: 10px;
-            }
+        .category-filter h3 {
+            padding: 10px;
         }
 
         .categories {
             list-style: none;
             padding: 0;
+            margin-bottom: 2em;
         }
 
         .category-item {
             position: relative;
-            padding: 10px;
+            padding: 5px;
             color: #333;
             cursor: pointer;
             transition: color 0.3s ease;
@@ -63,42 +77,93 @@ export class ProductCataloguePage extends LitElement {
             color: #3f51b5;
         }
 
-        .wrapper {
+        /* Product Grid Styles */
+        .product-grid {
             display: grid;
-            grid-template-columns: 200px 200px 200px;
-            margin-left: 240px;
-            column-gap: 10px;
-            row-gap: 1em;
+            grid-template-columns: repeat(
+                auto-fill,
+                minmax(200px, 1fr)
+            ); /* Dynamic columns based on available space */
+            gap: 2rem; /* Gap between product cards */
+            margin-left: 200px; /* Adjust as necessary for your layout */
+            margin-bottom: 10em; /* Bottom margin */
+            justify-content: center; /* Center the product grid */
         }
 
-        .wrapper figure {
+        /* Product Card Styles */
+        .product-card {
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
-            margin: 0;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            padding: 2em; /* Padding inside the card */
+            transition: transform 0.3s ease-in-out;
+            margin: 0; /* Reset margin for consistency */
         }
 
-        .wrapper figcaption {
-            margin-top: 0.5em;
-            font-size: 14px;
+        .product-card:hover {
+            transform: scale(1.1); /* Scale effect on hover */
+        }
+
+        .product-image {
+            width: 200px; /* Fixed width */
+            height: 200px; /* Fixed height */
+            object-fit: cover; /* Cover the entire image area */
+            border-radius: 8px; /* Rounded corners */
+            cursor: pointer; /* Pointer cursor on hover */
+        }
+
+        .product-card h3 {
+            margin: 10px 0; /* Margin around the heading */
+            font-size: 1.2em;
             color: #333;
         }
 
-        .wrapper img {
-            width: 200px;
-            height: 200px;
-            object-fit: cover;
+        .product-card p {
+            font-size: 0.9em;
+            color: #666;
+            margin: 5px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%; /* Ensure the element respects its container's width */
         }
 
-        .wrapper .price {
-            align-self: flex-start;
-            margin-top: 0.2em;
-            font-size: 14px;
-            color: #333;
+        .product-card strong {
+            font-size: 1em; 
+            color: #ffffff; 
+            background-color: #3f51b5;
+            padding: 8px 12px; 
+            border-radius: 8px; 
+            display: inline-block;
+            font-weight: bold; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+            border: 2px solid #3f51b5; 
+            
         }
+
+    
     `;
 
+    // method called after the component is first rendered
+    protected firstUpdated(): Promise<void> {
+        return this.loadOrderItems();
+    }
+
+    // Method to load order items from the service
+    private async loadOrderItems(): Promise<void> {
+        const result: OrderItem[] | undefined = await this.orderItemService.getAll();
+        if (result) {
+            this.orderItems = result;
+        } else {
+            console.error("Failed to fetch order items");
+        }
+    }
+
+    // Render method to define the component's HTML structure
     protected render(): TemplateResult {
         return html`
             <div class="category-filter">
@@ -106,55 +171,21 @@ export class ProductCataloguePage extends LitElement {
                 <ul class="categories">
                     <li class="category-item all">All <button class="dropdown-button">▼</button></li>
                     <li class="category-item">Games <button class="dropdown-button">▼</button></li>
-                    <li class="category-item">Tops <button class="dropdown-button">▼</button></li>
-                    <li class="category-item">Bottoms <button class="dropdown-button">▼</button></li>
-                    <li class="category-item">Accessories <button class="dropdown-button">▼</button></li>
+                    <li class="category-item">Merchandise <button class="dropdown-button">▼</button></li>
                 </ul>
             </div>
 
-            <div class="wrapper">
-                <figure>
-                    <img src="/assets/img/sweatshirt.png" alt="Photo 1" />
-                    <figcaption>
-                        <p>Sweatshirt</p>
-                        <span class="price">$40.00</span>
-                    </figcaption>
-                </figure>
-                <figure>
-                    <img src="/assets/img/oversized_hoodie.png" alt="Photo 2" />
-                    <figcaption>
-                        <p>Oversized Hoodie</p>
-                        <span class="price">$50.00</span>
-                    </figcaption>
-                </figure>
-                <figure>
-                    <img src="/assets/img/oversized_tshirt.png" alt="Photo 3" />
-                    <figcaption>
-                        <p>Oversized T-Shirt</p>
-                        <span class="price">$30.00</span>
-                    </figcaption>
-                </figure>
-                <figure>
-                    <img src="/assets/img/pullover.png" alt="Photo 4" />
-                    <figcaption>
-                        <p>Pullover</p>
-                        <span class="price">$45.00</span>
-                    </figcaption>
-                </figure>
-                <figure>
-                    <img src="/assets/img/tank.png" alt="Photo 5" />
-                    <figcaption>
-                        <p>Tank</p>
-                        <span class="price">$20.00</span>
-                    </figcaption>
-                </figure>
-                <figure>
-                    <img src="/assets/img/tshirt.png" alt="Photo 6" />
-                    <figcaption>
-                        <p>T-Shirt</p>
-                        <span class="price">$25.00</span>
-                    </figcaption>
-                </figure>
+            <div class="product-grid">
+                ${this.orderItems.map(
+                    (item) => html`
+                        <div class="product-card">
+                            <img class="product-image" src="/assets/img/${item.id}.png" alt="${item.name}" />
+                            <h3>${item.name}</h3>
+                            <p>${item.description}</p>
+                            <p><strong>€${item.price}</strong></p>
+                        </div>
+                    `
+                )}
             </div>
         `;
     }

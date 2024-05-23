@@ -24,8 +24,16 @@ router.post("/products", (req, res, next) => {
     productController.addProduct(req, res).catch(next);
 });
 router.get("/orderItems", orderItemController.getAllfake);
+
 router.get("/products", (req, res, next) => {
-    productController.fetchAllProducts(req, res).catch(next);
+    const categoryId: any = req.query.categoryId ? req.query.categoryId : null;
+
+    // const categoryId = req.query.categoryId ? parseInt(req.query.categoryId) : undefined;
+    if (categoryId !== null && parseInt(categoryId) !== 1 && parseInt(categoryId) !== 2) {
+        res.status(400).send("Invalid categoryId");
+    } else {
+        productController.fetchAllProducts(req, res, categoryId).catch(next);
+    }
 });
 
 router.get("/product/:id", async (req, res, next): Promise<data> => {

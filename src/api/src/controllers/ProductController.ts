@@ -53,13 +53,25 @@ export class ProductController {
      * @param res {Response} - The response object.
      * @returns {Promise<void>}
      */
-    public async fetchAllProducts(req: Request, res: Response): Promise<void> {
+    public async fetchAllProducts(req: Request, res: Response, categoryId?: "1" | "2"): Promise<void> {
         let connection: any = null;
+
         try {
             connection = await getConnection();
-            const fetchAllSql: string =
+            let fetchAllSql: string =
                 "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id";
-            const products: any = await queryDatabase(connection, fetchAllSql);
+
+            if (categoryId) {
+                if (parseInt(categoryId!) === 1 || parseInt(categoryId!) === 2) {
+                    fetchAllSql += " WHERE p.categoryId = ?";
+                }
+            }
+
+            const products: any = await queryDatabase(
+                connection,
+                fetchAllSql,
+                categoryId ? [categoryId] : []
+            );
 
             res.status(200).json(products);
         } catch (error) {

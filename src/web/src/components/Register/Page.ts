@@ -3,13 +3,16 @@ import { customElement, property } from "lit/decorators.js";
 import { UserService } from "../../services/UserService";
 import { RouterPage } from "../../utils/RouterPage";
 
+// Type definition for the switchPage function
 type SwitchPageFunction = (route: RouterPage) => void;
 
 @customElement("register-page")
 export class RegisterPage extends LitElement {
+    // Property to hold the function for switching pages
     @property({ type: Function })
     public switchPage!: SwitchPageFunction;
 
+    // Define CSS styles for the component
     public static styles = css`
         body {
             font-family: Arial, sans-serif;
@@ -31,6 +34,8 @@ export class RegisterPage extends LitElement {
             width: 100%;
             text-align: center;
             margin: auto;
+            margin-bottom: 5em;
+            margin-top: 2em;
         }
 
         .register-container h2 {
@@ -39,7 +44,8 @@ export class RegisterPage extends LitElement {
         }
 
         .register-container input[type="text"],
-        .register-container input[type="password"] {
+        .register-container input[type="password"],
+        .register-container input[type="date"] {
             width: calc(100% - 20px);
             padding: 12px;
             margin-bottom: 20px;
@@ -96,51 +102,61 @@ export class RegisterPage extends LitElement {
         }
     `;
 
+    // Instance of UserService to handle user registration
     private _userService: UserService = new UserService();
 
+    // Method to handle the form submission for user registration
     private async submitRegisterForm(): Promise<void> {
-        // TODO: Validation
+        // TODO: Add form validation
 
+        // Simulate form data, should be replaced with actual form data
         const result: boolean = await this._userService.register({
             email: "test email",
             password: "test password",
             name: "test name",
         });
 
+        // Check the result of the registration attempt
         if (result) {
-            alert("Succesfully registered!");
-
+            alert("Successfully registered!");
+            // Switch to the login page after successful registration
             // this._currentPage = RouterPage.Login;
         } else {
             alert("Failed to register!");
         }
     }
 
+    // Render method to define the component's HTML structure
     protected render(): TemplateResult {
-        return html` <div class="register-container">
-            <h2>Registreren</h2>
+        return html`
+            <div class="register-container">
+                <h2>Register</h2>
 
-            <div>
-                <input type="text" name="email" placeholder="E-mail" required />
-                <input type="text" name="username" placeholder="Gebruikersnaam" required />
-                <input type="password" name="password" placeholder="Wachtwoord" required />
-                <input type="password" name="repeat-password" placeholder="Herhaal wachtwoord" required />
+                <div>
+                    <input type="text" name="email" placeholder="E-mail" required />
+                    <input type="text" name="firstName" placeholder="First name" required />
+                    <input type="text" name="lastName" placeholder="Last name" required />
+                    <input type="text" name="username" placeholder="Username" required />
+                    <input type="password" name="password" placeholder="Password" required />
+                    <input type="password" name="repeat-password" placeholder="Repeat password" required />
+                    
+                    <!-- Button to submit the registration form -->
+                    <button @click="${this.submitRegisterForm}" class="register-button" type="submit">Register</button>
+                </div>
 
-                <button @click="${this.submitRegisterForm}" class = "register-button" type="submit">Registreer</button>
+                <div>
+                    <!-- Button to switch to the login page -->
+                    <button
+                        @click="${(): void => {
+                            // this._currentPage = RouterPage.Login;
+                            this.switchPage(RouterPage.Login);
+                        }}" class="login-button"
+                    >
+                        Login
+                    </button>
+                </div>
             </div>
-
-            <div>
-              
-                <button
-                    @click="${(): void => {
-                        // this._currentPage = RouterPage.Login;
-                        this.switchPage(RouterPage.Login);
-                    }}" class = "login-button"
-                >
-                    Inloggen
-                </button>
-                
-            </div>
-        </div>`;
+        `;
     }
 }
+
