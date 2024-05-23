@@ -116,9 +116,7 @@ export class LoginPage extends LitElement {
 
         // Check the result of the login attempt
         if (result) {
-            alert("Successfully logged in!");
-            // Switch to the home page after successful login
-            // this._currentPage = RouterPage.Home;
+            window.location.reload();
         } else {
             alert("Failed to login!");
         }
