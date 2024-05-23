@@ -20,6 +20,12 @@ a {
     cursor: pointer;
 }
 
+.navlinks ion-icon{
+    font-size: large;
+    margin-left: 1px; 
+    vertical-align: middle; 
+}
+
 #navlink{
     color: #9e9e9e;
 }
@@ -212,7 +218,7 @@ a {
     protected render(): TemplateResult {
         return html`
         <div class="navlinks">
-        <a href="./" id="navlink">Home</a> > Cart
+        <a href="./" id="navlink">Home</a> <ion-icon name="chevron-forward-outline"></ion-icon> Cart
     </div>
 
     <main class="container">
