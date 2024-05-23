@@ -2,7 +2,7 @@ import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { RouterPage } from "../../utils/RouterPage";
 import { OrderItem } from "@shared/types/OrderItem"; // Adjust path as necessary
-import { OrderItemService } from "../../services/OrderItemService";
+import { ProductService } from "../../services/ProductService";
 
 // Type definition for the switchPage function
 type SwitchPageFunction = (route: RouterPage) => void;
@@ -13,12 +13,19 @@ export class ProductCataloguePage extends LitElement {
     @property({ type: Function })
     public switchPage!: SwitchPageFunction;
 
+    // Property to hold the function for setting current product ID
+    @property({ type: Function })
+    public setCurrentProductId!: (id: number) => void;
+
     // State to hold the list of order items
     @state()
     private orderItems: OrderItem[] = [];
 
-    // Instance of the OrderItemService to fetch order items
-    private orderItemService: OrderItemService = new OrderItemService();
+    // State to track the selected category
+    @state()
+    private selectedCategory?: 1 | 2;
+
+    private _productService: ProductService = new ProductService();
 
     // Define CSS styles for the component
     public static styles = css`
@@ -55,8 +62,13 @@ export class ProductCataloguePage extends LitElement {
             color: #3f51b5;
         }
 
+        .category-item.selected {
+            color: #0264cc;
+            font-weight: bold;
+        }
+
         .category-item:hover {
-            color: #3f51b5;
+            color: #0264cc;
         }
 
         .dropdown-button {
@@ -133,19 +145,16 @@ export class ProductCataloguePage extends LitElement {
         }
 
         .product-card strong {
-            font-size: 1em; 
-            color: #ffffff; 
+            font-size: 1em;
+            color: #ffffff;
             background-color: #3f51b5;
-            padding: 8px 12px; 
-            border-radius: 8px; 
+            padding: 8px 12px;
+            border-radius: 8px;
             display: inline-block;
-            font-weight: bold; 
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
-            border: 2px solid #3f51b5; 
-            
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #3f51b5;
         }
-
-    
     `;
 
     // method called after the component is first rendered
@@ -154,13 +163,25 @@ export class ProductCataloguePage extends LitElement {
     }
 
     // Method to load order items from the service
-    private async loadOrderItems(): Promise<void> {
-        const result: OrderItem[] | undefined = await this.orderItemService.getAll();
+    private async loadOrderItems(categoryId?: 1 | 2): Promise<void> {
+        const result: OrderItem[] | undefined = await this._productService.getAll(categoryId);
         if (result) {
             this.orderItems = result;
+            this.selectedCategory = categoryId;
         } else {
             console.error("Failed to fetch order items");
         }
+    }
+
+    // Event handler for category selection
+    private async handleCategoryClick(categoryId?: 1 | 2): Promise<void> {
+        await this.loadOrderItems(categoryId);
+    }
+
+    private handleProductClick(id: number): void {
+        console.log(id);
+        this.setCurrentProductId(id);
+        this.switchPage(RouterPage.ProductPage);
     }
 
     // Render method to define the component's HTML structure
@@ -169,16 +190,38 @@ export class ProductCataloguePage extends LitElement {
             <div class="category-filter">
                 <h3>Filters</h3>
                 <ul class="categories">
-                    <li class="category-item all">All <button class="dropdown-button">▼</button></li>
-                    <li class="category-item">Games <button class="dropdown-button">▼</button></li>
-                    <li class="category-item">Merchandise <button class="dropdown-button">▼</button></li>
+                    <li
+                        class="category-item all ${this.selectedCategory === undefined ? "selected" : ""}"
+                        @click=${(): Promise<void> => this.handleCategoryClick()}
+                    >
+                        All <button class="dropdown-button">▼</button>
+                    </li>
+                    <li
+                        class="category-item ${this.selectedCategory === 1 ? "selected" : ""}"
+                        @click=${(): Promise<void> => this.handleCategoryClick(1)}
+                    >
+                        Games <button class="dropdown-button">▼</button>
+                    </li>
+                    <li
+                        class="category-item ${this.selectedCategory === 2 ? "selected" : ""}"
+                        @click=${(): Promise<void> => this.handleCategoryClick(2)}
+                    >
+                        Merchandise <button class="dropdown-button">▼</button>
+                    </li>
                 </ul>
             </div>
 
             <div class="product-grid">
                 ${this.orderItems.map(
                     (item) => html`
-                        <div class="product-card">
+                        <div
+                            @click="${(): void => {
+                                this.handleProductClick(item.id);
+                                console.log("joo");
+                            }}"
+                            onC
+                            class="product-card"
+                        >
                             <img class="product-image" src="/assets/img/${item.id}.png" alt="${item.name}" />
                             <h3>${item.name}</h3>
                             <p>${item.description}</p>

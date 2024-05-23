@@ -125,12 +125,11 @@ export class Root extends LitElement {
             height: 130px;
             cursor: pointer;
         }
-        
 
         .shoppingCart {
-        height: 50px;
-        width: auto;
-        float: right;
+            height: 50px;
+            width: auto;
+            float: right;
         }
 
         .form {
@@ -289,7 +288,7 @@ export class Root extends LitElement {
             description: "",
             price: 29.99,
             imageURLs: [""],
-            categoryId: 0
+            categoryId: 0,
         },
         {
             id: 4,
@@ -297,7 +296,7 @@ export class Root extends LitElement {
             description: "",
             price: 30,
             imageURLs: [""],
-            categoryId: 0
+            categoryId: 0,
         },
         {
             id: 5,
@@ -305,7 +304,7 @@ export class Root extends LitElement {
             description: "",
             price: 10,
             imageURLs: [""],
-            categoryId: 0
+            categoryId: 0,
         },
         {
             id: 6,
@@ -313,7 +312,7 @@ export class Root extends LitElement {
             description: "",
             price: 10,
             imageURLs: [""],
-            categoryId: 0
+            categoryId: 0,
         },
         {
             id: 7,
@@ -321,7 +320,7 @@ export class Root extends LitElement {
             description: "",
             price: 10,
             imageURLs: [""],
-            categoryId: 0
+            categoryId: 0,
         },
     ];
 
@@ -425,7 +424,7 @@ export class Root extends LitElement {
             case RouterPage.CartPage:
                 contentTemplate = this.renderCartPage();
                 break;
-                case RouterPage.AdminPage:
+            case RouterPage.AdminPage:
                 contentTemplate = this.renderAdminPage();
                 break;
             default:
@@ -461,8 +460,8 @@ export class Root extends LitElement {
                     this.switchPage(RouterPage.CartPage);
                 }}>Shopping Cart</a>
                  <a href="#" @click=${(): void => {
-                                    this.switchPage(RouterPage.AdminPage);
-                                }}>Admin</a>
+                     this.switchPage(RouterPage.AdminPage);
+                 }}>Admin</a>
 
 
 ${
@@ -547,7 +546,7 @@ ${
     private renderProductCataloguePage(): TemplateResult {
         return html`<product-catalogue-page
             .switchPage="${this.switchPage.bind(this)}"
-            .setCurrentProductId="${this._currentProductId}"
+            .setCurrentProductId="${this.setCurrentProductId.bind(this)}"
         ></product-catalogue-page>`;
     }
     public switchPage(route: RouterPage): void {
