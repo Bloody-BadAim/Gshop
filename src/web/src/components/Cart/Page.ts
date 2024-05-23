@@ -210,6 +210,15 @@ a {
     .product-card #product-delete-btn {
         align-self: flex-end; 
     }
+
+    .btn-outline {
+        margin-top: 10px ;
+    }
+
+    .big-btn{
+        padding: 1px;
+        margin-top: 4px;
+    }
 }
 
     
