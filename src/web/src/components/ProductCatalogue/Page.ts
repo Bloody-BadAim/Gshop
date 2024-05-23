@@ -222,7 +222,11 @@ export class ProductCataloguePage extends LitElement {
                             onC
                             class="product-card"
                         >
-                            <img class="product-image" src="/assets/img/${item.id}.png" alt="${item.name}" />
+                            <img
+                                class="product-image"
+                                src="../../public/assets/productPhotos/${item.id}.png"
+                                alt="${item.name}"
+                            />
                             <h3>${item.name}</h3>
                             <p>${item.description}</p>
                             <p><strong>€${item.price}</strong></p>
