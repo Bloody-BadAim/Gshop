@@ -298,8 +298,7 @@ a {
 
                             <h4 class="product-name">Realm of Enigma | Chronicles of Time</h4>
 
-                            <div class="product-description">Color: White</div>
-                            <div class="product-description">Size: Large</div>
+                            <div class="product-description">Genre: Adventure </div>
 
                             <div class="price">
                                 <span id="price"> €60,00</span>
