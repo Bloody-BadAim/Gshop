@@ -138,10 +138,9 @@ export class RegisterPage extends LitElement {
                     <input type="text" name="lastName" placeholder="Last name" required />
                     <input type="text" name="username" placeholder="Username" required />
                     <input type="password" name="password" placeholder="Password" required />
-                    <input type="password" name="repeat-password" placeholder="Repeat password" required />
                     
                     <!-- Button to submit the registration form -->
-                    <button @click="${this.submitRegisterForm}" class="register-button" type="submit">Register</button>
+                    <button @click="${this.submitRegisterForm}" this.swclass="register-button" type="submit">Register</button>
                 </div>
 
                 <div>

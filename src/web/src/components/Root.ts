@@ -17,129 +17,304 @@ import { RouterPage } from "../utils/RouterPage";
 export class Root extends LitElement {
     [x: string]: any;
     public static styles = css`
-        .service {
-            background-color: rgb(54, 62, 152);
-            color: white;
-            text-align: center;
-        }
-        .footer-section {
-            display: inline-block;
-            margin: 70px;
-        }
-        .footer {
-        }
+   body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f7f7f7;
+}
 
-        .order-item {
-            display: inline-block;
-            /* Afgeronde hoeken voor de order-item */
-            padding: 70px; /* Ruimte binnen de order-item */
-            margin: 70px; /* Ruimte tussen de order-items */
-            background-image: url("/public/assets/img/gamePicture.png");
-            background-repeat: no-repeat;
-            background-size: cover; /* Gebruik 'contain' als je wilt dat de hele afbeelding zichtbaar is */
-            background-position: center center;
-        }
-        .item-container {
-            display: block; /* Verander dit in 'block' als '.order-item' de container is voor individuele items */
-            text-align: center; /* Dit zal de 'Shop Now' knop centreren */
-            background-color: white;
-            border: 8px solid black;
-            border-radius: 10px;
-            padding: 70px;
-            margin: 70px auto; /* Dit zorgt ervoor dat '.order-item' gecentreerd wordt als het een block-level element is */
-            background-image: url("/public/assets/img/homepageAchtergrond.png");
-            background-repeat: no-repeat;
-            background-size: cover; /* Gebruik 'contain' als je wilt dat de hele afbeelding zichtbaar is */
-            background-position: center center;
-        }
+header {
+    width: 100%;
+    background-color: #fbfbfa;
+    padding: 10px 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
 
-        .shop-button {
-            display: inline-block; /* Dit zorgt ervoor dat de knop zijn width behoudt en gecentreerd kan worden met 'text-align' */
-            padding: 15px 30px;
-            background-color: red;
-            color: white;
-            font-size: 1.5em;
-            margin-top: 20px;
-            border: none;
-            cursor: pointer;
-            text-transform: uppercase;
-            border-radius: 5px;
-        }
-        .search {
-            display: flex; /* Zorgt ervoor dat de input en de knop naast elkaar worden weergegeven */
-        }
+h1 {
+    margin: 10px 0;
+}
 
-        .button-container {
-            display: flex;
-            justify-content: center; /* Horizontaal centreren */
-            margin: 20px 0; /* Voeg wat verticale marge toe */
-        }
+.home-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+}
 
-        .search input[type="text"] {
-            margin-right: 20px; /* Voeg wat ruimte toe tussen de input en de knop */
-            padding: 15px;
-            width: 280px;
-        }
+.home-section p {
+    font-weight: bold;
+    letter-spacing: 1px;
+}
 
-        header {
-            background-color: #fbfbfa;
-            padding: 10px;
-            justify-content: center; /* Horizontaal centreren */
-            align-items: center;
-        }
+.items-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+}
 
-        main {
-            padding: 10px;
-        }
+.item-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 0;
+}
 
-        .copyright {
-            background-color: #ecae20;
-            padding: 10px;
-            text-align: center;
-        }
+.order-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    max-width: 300px;
+    width: 100%;
+}
 
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+.order-item:hover {
+    transform: scale(1.1); /* Scale effect on hover */
+}
 
-        nav .logo img {
-            width: auto;
-            height: 130px;
-            cursor: pointer;
-        }
+.order-item .item-image img {
+    width: 100%; /* Occupy the entire width of the container */
+    height: auto; /* Maintain aspect ratio */
+    border-radius: 8px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+}
 
-        .form {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+.order-item .item-details {
+    text-align: center;
+}
 
-        .form label {
-            display: block;
-            margin-bottom: 5px;
-        }
-        .navbar {
-            background-color: rgb(54, 62, 152); /* Blauwe achtergrondkleur */
-            overflow: hidden; /* Om ervoor te zorgen dat de inhoud niet uitsteekt */
-            border-radius: 8px;
-            margin-right: 40px;
-            padding: 4px 10px;
-        }
-        .navbar a {
-            float: left; /* Laat de links naast elkaar uitlijnen */
-            display: flex; /* Maakt de links een blok element */
-            color: white; /* Tekstkleur wit */
-            text-align: center; /* Centreer de tekst */
-            padding: 14px 20px; /* Ruimte binnen de links */
-            text-decoration: none; /* Geen onderstreping onder de links */
-            justify-content: space-between;
+.order-item .item-details h2 {
+    margin: 10px 0; /* Margin around the heading */
+    font-size: 1.2em;
+    color: #333;
+}
 
-            .items-container {
-                background-color: rgb(54, 62, 152);
-            }
-        }
+.order-item .item-details p {
+    font-size: 0.9em;
+    color: #666;
+    margin: 5px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%; /* Ensure the element respects its container's width */
+}
+
+.order-item .item-details .price {
+    font-size: 1em;
+    color: #ffffff;
+    background-color: #3f51b5;
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: inline-block;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: 2px solid #3f51b5;
+}
+
+.order-item .item-details button {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background-color: #3f51b5;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.order-item .item-details button:hover {
+    background-color: #2e3b8a;
+}
+
+.shop-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #ecae20;
+    color: white;
+    font-size: 1.2em;
+    margin-top: 20px;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.shop-button:hover {
+    background-color: #d2a017;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.shop-button-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.service {
+    background-color: #3f51b5;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+}
+
+.footer-section {
+    display: inline-block;
+    margin: 20px;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #3f51b5;
+    color: white;
+    width: 100%;
+}
+
+.copyright {
+    background-color: #ecae20;
+    padding: 10px;
+    text-align: center;
+    color: white;
+    width: 100%;
+}
+
+.search {
+    display: flex;
+    justify-content: center;
+    margin: 0 20px;
+    align-items: center; /* Center the elements vertically */
+}
+
+.search input[type="text"] {
+    padding: 10px;
+    width: 200px;
+    border: 1px solid #ccc;
+    border-radius: 5px 0 0 5px; /* Rounded corners on the left */
+    outline: none; /* Remove outline */
+    font-size: 1em;
+    transition: border-color 0.3s ease; /* Smooth border transition */
+}
+
+.search input[type="text"]:focus {
+    border-color:  #d2a017; /* Change border color on focus */
+}
+
+.search button {
+    padding: 10px 20px;
+    background-color:  #d2a017;
+    color: white;
+    border: none;
+    border-radius: 0 5px 5px 0; /* Rounded corners on the right */
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Smooth background and transform transition */
+}
+
+.search button:hover {
+    background-color: #d2a017; /* Darker shade on hover */
+    transform: translateY(-2px); /* Slight upward movement on hover */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Box shadow on hover */
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+main {
+    padding: 10px;
+    width: 100%;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #3f51b5;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 20px 0;
+    width: 100%;
+}
+
+nav .logo img {
+    width: auto;
+    height: 100px;
+    cursor: pointer;
+}
+
+nav a {
+    color: white;
+    text-align: center;
+    padding: 10px 15px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background-color: #2e3b8a;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form label {
+    margin-bottom: 5px;
+}
+
+.navbar {
+    background-color: #3f51b5;
+    overflow: hidden;
+    border-radius: 8px;
+    padding: 4px 10px;
+    width: 100%;
+}
+
+.navbar a {
+    float: left;
+    display: flex;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 14px 20px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.navbar a:hover {
+    background-color: #2e3b8a;
+}
+
+
     `;
 
     @state()
@@ -424,23 +599,19 @@ export class Root extends LitElement {
      */
     private renderHome(): TemplateResult {
         const orderItems: TemplateResult[] = this._orderItems.map((e) => this.renderOrderItem(e));
-
-        if (orderItems.length === 0) {
-        }
-
+    
         return html`
-            <header>
-                <h1>Welkom op de Luca Stars webshop!</h1>
-
+            <section class="home-section">
+                <h1>Welcome to the Luca Stars webshop!</h1>
+    
                 ${this._isLoggedIn
                     ? nothing
-                    : html`<p>
-                          Je moet ingelogd zijn om producten aan je winkelmandje toe te kunnen voegen!
-                      </p>`}
-
-                <!-- <div class="items-container"> -->
-                <div class="item-container">
-                    <div class="order-item">${orderItems}</div>
+                    : html`<p>Top selling games</p>`}
+    
+                <div class="items-container">
+                    ${orderItems}
+                </div>
+                <div class="shop-button-container">
                     <button
                         class="shop-button"
                         @click=${(): void => {
@@ -450,16 +621,10 @@ export class Root extends LitElement {
                         Shop Now
                     </button>
                 </div>
-                <!-- </div> -->
-            </header>
+            </section>
         `;
     }
-
-    /**
-     * Renders a single order item
-     *
-     * @param orderItem Order item to render
-     */
+    
     private renderOrderItem(orderItem: OrderItem): TemplateResult {
         const imageUrl: string = orderItem.imageURLs?.[0] ?? "fallback-image-url.jpg"; // Voeg je fallback image URL hier toe
         return html`
@@ -472,9 +637,7 @@ export class Root extends LitElement {
                     <p>${orderItem.description}</p>
                     <p class="price">€${orderItem.price}</p>
                     ${this._isLoggedIn
-                        ? html`<button
-                              @click=${async (): Promise<void> => await this.addItemToCart(orderItem)}
-                          >
+                        ? html`<button @click=${async (): Promise<void> => await this.addItemToCart(orderItem)}>
                               Toevoegen aan winkelmandje
                           </button>`
                         : nothing}
