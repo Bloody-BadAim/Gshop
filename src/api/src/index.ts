@@ -8,7 +8,12 @@ export const app: Express = express();
 config();
 config({ path: ".env.local", override: true });
 
-app.use(cors());
+app.use(cors({
+  origin: "http://localhost:3000", // Adjust this to your frontend URL
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true,
+}));
+
 app.use(express.json());
 app.use("/", router);
 

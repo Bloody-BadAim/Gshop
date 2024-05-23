@@ -3,13 +3,16 @@ import { customElement, property } from "lit/decorators.js";
 import { UserService } from "../../services/UserService";
 import { RouterPage } from "../../utils/RouterPage";
 
+// Type definition for the switchPage function
 type SwitchPageFunction = (route: RouterPage) => void;
 
 @customElement("login-page")
 export class LoginPage extends LitElement {
+    // Property to hold the function for switching pages
     @property({ type: Function })
     public switchPage!: SwitchPageFunction;
 
+    // Define CSS styles for the component
     public static styles = css`
         body {
             font-family: Arial, sans-serif;
@@ -31,6 +34,8 @@ export class LoginPage extends LitElement {
             width: 100%;
             text-align: center;
             margin: auto; 
+            margin-bottom: 5em;
+            margin-top: 5em;
         }
 
         .login-container h2 {
@@ -96,50 +101,56 @@ export class LoginPage extends LitElement {
         }
     `;
 
+    // Instance of UserService to handle user login
     private _userService: UserService = new UserService();
 
+    // Method to handle the form submission for user login
     private async submitLoginForm(): Promise<void> {
-        // TODO: Validation
+        // TODO: Add form validation
 
+        // Simulate form data, should be replaced with actual form data
         const result: boolean = await this._userService.login({
             email: "test email",
             password: "test password",
         });
 
+        // Check the result of the login attempt
         if (result) {
-            alert("Succesfully logged in!");
-
-            // await this.getWelcome();
-
-            // this._currentPage = RouterPage.Home;
+            window.location.reload();
         } else {
             alert("Failed to login!");
         }
     }
 
+    // Render method to define the component's HTML structure
     protected render(): TemplateResult {
         return html`
             <div class="login-container">
-                <h2>Inloggen</h2>
+                <h2>Login</h2>
                 <div>
-                    <input type="text" name="username" placeholder="Gebruikersnaam" required />
-                    <input type="password" name="password" placeholder="Wachtwoord" required />
+                    <!-- Input fields for username and password -->
+                    <input type="text" name="username" placeholder="Username" required />
+                    <input type="password" name="password" placeholder="Password" required />
+                    
+                    <!-- Button to submit the login form -->
                     <button @click="${this.submitLoginForm}" class="login-button" type="submit">
-                        Inloggen
+                        Login
                     </button>
                 </div>
 
                 <div>
+                    <!-- Button to switch to the registration page -->
                     <button
                         @click="${(): void => {
                             this.switchPage(RouterPage.Register);
                         }}"
                         class="register-button"
                     >
-                        Registreren
+                        Register
                     </button>
                 </div>
             </div>
         `;
     }
 }
+

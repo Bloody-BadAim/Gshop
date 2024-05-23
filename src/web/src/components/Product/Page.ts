@@ -5,25 +5,28 @@ import { ProductService } from "../../services/ProductService";
 @customElement("product-page")
 export class ProductPage extends LitElement {
     @property({ type: Number })
-    public price: number = 24.99;
+    private currentProductId = 0;
+
+    @property({ type: Number })
+    private price: number = 24.99;
 
     @property({ type: String })
     public title: string = "Loading...";
 
     @property({ type: String })
-    public description: string = "Fetching product details...";
+    private description: string = "Fetching product details...";
 
     @property({ type: String })
-    public imageUrl: string = "";
+    private imageUrl: string = "";
 
     @property({ type: String })
-    public demoLink: string = "";
+    private demoLink: string = "";
 
     @property({ type: Boolean })
-    public isLoading: boolean = true;
+    private isLoading: boolean = true;
 
     @property({ type: String })
-    public productType: string = "";
+    private productType: string = "";
 
     public connectedCallback(): void {
         super.connectedCallback();
@@ -38,7 +41,7 @@ export class ProductPage extends LitElement {
             this.isLoading = true;
 
             // Get product data by product ID
-            const data: any = await this._productService.getProduct("3");
+            const data: any = await this._productService.getProduct(this.currentProductId);
 
             // Set loading state false
             this.isLoading = false;
@@ -47,7 +50,7 @@ export class ProductPage extends LitElement {
             this.price = Number(data.price);
             this.description = data.description;
             this.title = data.name;
-            this.imageUrl = `../../public/assets/img/${data.id}.png`;
+            this.imageUrl = `../../public/assets/productPhotos/${data.id}.png`;
             this.productType = data.categoryName;
             this.demoLink = data.demo_link;
 

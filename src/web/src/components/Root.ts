@@ -3,7 +3,6 @@ import { customElement, state } from "lit/decorators.js";
 import { UserService } from "../services/UserService";
 import { OrderItem } from "@shared/types/OrderItem";
 import { TokenService } from "../services/TokenService";
-import { OrderItemService } from "../services/OrderItemService";
 import { UserHelloResponse } from "@shared/responses/UserHelloResponse";
 import "./Product/Page";
 import "./Login/Page";
@@ -14,122 +13,99 @@ import "./Admin/Page";
 import { RouterPage } from "../utils/RouterPage";
 // Adjusted to relative import
 
-        
-
-    
-    @customElement("webshop-root")
+@customElement("webshop-root")
 export class Root extends LitElement {
     [x: string]: any;
     public static styles = css`
+        .service {
+            background-color: rgb(54, 62, 152);
+            color: white;
+            text-align: center;
+        }
+        .headerImage {
+            background-color: rgb(54, 62, 152);
+        }
+        .imageBackground {
+            height: 550px;
+            width: 550px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            width: 50%;
+        }
 
-    .service{
-        background-color: rgb(54,62,152); 
-        color: white;
-        text-align:center;
-        
-    }
-    .headerImage{
-        background-color: rgb(54,62,152);
-       
-    }
-    .imageBackground{
-        height:550px;
-        width:550px;
-        display: block;
-        margin-left: auto;
-        margin-right: auto;
-        width: 50%;
+        .footer-section {
+            display: inline-block;
+            margin: 70px;
+        }
+        .footer {
+        }
+        .order-item img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover; /* This keeps the aspect ratio and fills the frame */
+        }
 
-    }
+        .order-item {
+            display: inline-block;
+            /* Afgeronde hoeken voor de order-item */
+            /* Ruimte tussen de order-items */
 
+            background-repeat: no-repeat;
+            background-size: cover; /* Gebruik 'contain' als je wilt dat de hele afbeelding zichtbaar is */
+            background-position: center center;
+        }
+        .item-container {
+            display: block; /* Verander dit in 'block' als '.order-item' de container is voor individuele items */
+            text-align: center; /* Dit zal de 'Shop Now' knop centreren */
+            background-color: white;
+            border: 8px solid black;
+            border-radius: 10px;
+            padding: 70px;
+            margin: 70px auto; /* Dit zorgt ervoor dat '.order-item' gecentreerd wordt als het een block-level element is */
+            background-image: url("/public/assets/img/homepageAchtergrond.png");
+            background-repeat: no-repeat;
+            background-size: cover; /* Gebruik 'contain' als je wilt dat de hele afbeelding zichtbaar is */
+            background-position: center center;
+        }
 
-    
-    .footer-section{
+        .shop-button {
+            display: inline-block; /* Dit zorgt ervoor dat de knop zijn width behoudt en gecentreerd kan worden met 'text-align' */
+            padding: 15px 30px;
+            background-color: red;
+            color: white;
+            font-size: 1.5em;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            border-radius: 5px;
+        }
+        .search {
+            display: flex; /* Zorgt ervoor dat de input en de knop naast elkaar worden weergegeven */
+        }
 
-        display:inline-block;
-        margin: 70px;
-        
-    }
-    .footer{
-        
-        
-    }
-    .order-item img {
-    width: 250px;
-    height: 250px;
-    object-fit: cover; /* This keeps the aspect ratio and fills the frame */
-}
-
-    
-    
-    .order-item {
-       
-        display: inline-block;
-        /* Afgeronde hoeken voor de order-item */
-        /* Ruimte tussen de order-items */
-       
-        background-repeat: no-repeat;
-        background-size: cover; /* Gebruik 'contain' als je wilt dat de hele afbeelding zichtbaar is */
-        background-position: center center;
-    }
-    .item-container {
-    display: block; /* Verander dit in 'block' als '.order-item' de container is voor individuele items */
-    text-align: center; /* Dit zal de 'Shop Now' knop centreren */
-    background-color: white;
-    border: 8px solid black;
-    border-radius: 10px;
-    padding: 70px;
-    margin: 70px auto; /* Dit zorgt ervoor dat '.order-item' gecentreerd wordt als het een block-level element is */
-    background-image: url("/public/assets/img/homepageAchtergrond.png");
-    background-repeat: no-repeat;
-    background-size: cover; /* Gebruik 'contain' als je wilt dat de hele afbeelding zichtbaar is */
-    background-position: center center;
-}
-
-
-    .shop-button {
-    display: inline-block; /* Dit zorgt ervoor dat de knop zijn width behoudt en gecentreerd kan worden met 'text-align' */
-    padding: 15px 30px;
-    background-color: red ;
-    color: white;
-    font-size: 1.5em;
-    margin-top: 20px;
-    border: none;
-    cursor: pointer;
-    text-transform: uppercase;
-    border-radius: 5px;
-}
-    .search {
-    display: flex; /* Zorgt ervoor dat de input en de knop naast elkaar worden weergegeven */
-    }
-
-    .button-container {
-    display: flex;
-    justify-content: center; /* Horizontaal centreren */
-    margin: 20px 0; /* Voeg wat verticale marge toe */
-}
-
+        .button-container {
+            display: flex;
+            justify-content: center; /* Horizontaal centreren */
+            margin: 20px 0; /* Voeg wat verticale marge toe */
+        }
 
         .search input[type="text"] {
             margin-right: 20px; /* Voeg wat ruimte toe tussen de input en de knop */
             padding: 15px;
             width: 280px;
         }
-   
+
         header {
             background-color: #fbfbfa;
             padding: 10px;
             justify-content: center; /* Horizontaal centreren */
-        align-items: center; 
-        } 
-       
-
-
-
+            align-items: center;
+        }
 
         main {
             padding: 10px;
-            
         }
 
         .copyright {
@@ -150,6 +126,12 @@ export class Root extends LitElement {
             cursor: pointer;
         }
 
+        .shoppingCart {
+            height: 50px;
+            width: auto;
+            float: right;
+        }
+
         .form {
             display: flex;
             flex-direction: column;
@@ -160,175 +142,206 @@ export class Root extends LitElement {
             display: block;
             margin-bottom: 5px;
         }
-        .navbar{     
-        background-color: rgb(54,62,152); /* Blauwe achtergrondkleur */
-        overflow: hidden; /* Om ervoor te zorgen dat de inhoud niet uitsteekt */
-        border-radius: 8px;
-        margin-right: 40px;
-        padding:    4px 10px;
+        .navbar {
+            background-color: rgb(54, 62, 152); /* Blauwe achtergrondkleur */
+            overflow: hidden; /* Om ervoor te zorgen dat de inhoud niet uitsteekt */
+            border-radius: 8px;
+            margin-right: 40px;
+            padding: 4px 10px;
         }
         .navbar a {
-        float: left; /* Laat de links naast elkaar uitlijnen */
-        display: flex; /* Maakt de links een blok element */
-        color: white; /* Tekstkleur wit */
-        text-align: center; /* Centreer de tekst */
-        padding: 14px 20px; /* Ruimte binnen de links */
-        text-decoration: none; /* Geen onderstreping onder de links */
-        justify-content: space-between;
+            float: left; /* Laat de links naast elkaar uitlijnen */
+            display: flex; /* Maakt de links een blok element */
+            color: white; /* Tekstkleur wit */
+            text-align: center; /* Centreer de tekst */
+            padding: 14px 20px; /* Ruimte binnen de links */
+            text-decoration: none; /* Geen onderstreping onder de links */
+            justify-content: space-between;
         }
-        .items-container{
-            background-color: rgb(54,62,152);
+        .items-container {
+            background-color: rgb(54, 62, 152);
 
             .items-container {
                 background-color: rgb(54, 62, 152);
             }
         }
         .navbar-links {
-    display: flex;
-    gap: 14px;
-    margin: 0;
-}
+            display: flex;
+            gap: 14px;
+            margin: 0;
+        }
 
-ul .navbar-links a {
-    color: #fff;
-    text-decoration: none;
+        ul .navbar-links a {
+            color: #fff;
+            text-decoration: none;
+        }
 
-}
+        .nav-shop {
+            margin: 20px;
+            flex-grow: 1;
+        }
 
-.nav-shop {
-    margin: 20px;
-    flex-grow: 1;
-}
+        .search-bar {
+            width: 40vw;
+            margin-bottom: 30px;
+            align-items: center;
+            height: 36px;
+            padding: 0px;
+            border-color: #373e98;
+            border-width: 2px;
+            border-radius: 4px;
+            color: #000000;
+            text-indent: 5px;
+            font-size: larger;
+        }
+        footer {
+            color: #ecae20;
+            bottom: 0;
+            background-color: #373e98;
+            min-height: fit-content;
+            height: auto;
+        }
 
-.search-bar {
-    width: 40vw;
-    margin-bottom: 30px;
-    align-items: center;
-    height: 36px;
-    padding: 0px;
-    border-color: #373E98;
-    border-width: 2px;
-    border-radius: 4px;
-    color: #000000;
-    text-indent: 5px;
-    font-size: larger;
-}
-footer {
-    color: #ECAE20;
-    bottom: 0;
-    background-color: #373E98;
-    min-height: fit-content;
-    height: auto;
-}
+        .footer-content {
+            color: #ecae20;
+            display: flex;
+            justify-content: left;
+            margin-left: 1px;
+            flex-direction: row;
+            min-height: fit-content;
+        }
 
-.footer-content {
-    color: #ECAE20;
-    display: flex;
-    justify-content: left;
-    margin-left: 1px;
-    flex-direction: row;
-    min-height: fit-content;
+        .footer-column {
+            margin-top: 14px;
+            padding: 0px 10px;
+            border-right: 2px solid #ffffff;
+            border-radius: 1px;
+            min-width: 0;
+            flex-grow: 1;
+        }
 
-}
+        .footer-column ul {
+            list-style-type: none;
+            padding: 0;
+        }
 
-.footer-column {
-    margin-top: 14px;
-    padding: 0px 10px;
-    border-right: 2px solid #FFFFFF;
-    border-radius: 1px;
-    min-width: 0;
-    flex-grow: 1;
-}
+        .footer-column ul li {
+            margin-bottom: 5px;
+        }
 
-.footer-column ul {
-    list-style-type: none;
-    padding: 0;
-}
+        .footer-column h3 {
+            text-transform: uppercase;
+            color: #ecae20;
+            font-family: Inter;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 150%;
+            /* 36px */
+        }
 
-.footer-column ul li {
-    margin-bottom: 5px;
-}
+        .footer-column:last-child {
+            border: none;
+        }
 
-.footer-column h3 {
-    text-transform: uppercase;
-    color: #ECAE20;
-    font-family: Inter;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: 150%;
-    /* 36px */
-}
+        .footer-column:first-child {
+            padding-left: 0;
+        }
 
-.footer-column:last-child {
-    border: none;
-}
+        .footer-link {
+            color: #ecae20;
+            font-family: Inter;
+            font-size: 13px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 150%;
+            /* 36px */
+            text-transform: capitalize;
+        }
 
-.footer-column:first-child {
-    padding-left: 0;
-}
+        /* Responsive styles*/
 
-.footer-link {
-    color: #ECAE20;
-    font-family: Inter;
-    font-size: 13px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 150%;
-    /* 36px */
-    text-transform: capitalize;
-}
+        /* Styles for screens between 576px and 767.98px (e.g., tablets in portrait mode) */
+        @media (min-width: 576px) {
+            .footer-column {
+                border-width: 2px;
+                padding: 0px 10px;
+            }
 
-
-
-/* Responsive styles*/
-
-/* Styles for screens between 576px and 767.98px (e.g., tablets in portrait mode) */
-@media (min-width: 576px) {
-
-    .footer-column {
-        border-width: 2px;
-        padding: 0px 10px;
-    }
-
-    .logo {
-        max-width: 15vw;
-    }
-}
-
-        
-
-
+            .logo {
+                max-width: 15vw;
+            }
+        }
     `;
 
     @state()
-    private _currentPage: RouterPage = RouterPage.Home;
+    private _currentPage: RouterPage = RouterPage.ProductCataloguePage;
 
     @state()
     private _isLoggedIn: boolean = false;
 
     @state()
-    private _orderItems: OrderItem[] = [];
+    private _orderItems: OrderItem[] = [
+        {
+            id: 3,
+            name: "",
+            description: "",
+            price: 29.99,
+            imageURLs: [""],
+            categoryId: 0,
+        },
+        {
+            id: 4,
+            name: "",
+            description: "",
+            price: 30,
+            imageURLs: [""],
+            categoryId: 0,
+        },
+        {
+            id: 5,
+            name: "",
+            description: "",
+            price: 10,
+            imageURLs: [""],
+            categoryId: 0,
+        },
+        {
+            id: 6,
+            name: "",
+            description: "",
+            price: 10,
+            imageURLs: [""],
+            categoryId: 0,
+        },
+        {
+            id: 7,
+            name: "",
+            description: "",
+            price: 10,
+            imageURLs: [""],
+            categoryId: 0,
+        },
+    ];
 
     @state()
     public _cartItemsCount: number = 0;
 
     @state()
-    public _currentProductId: string = "";
+    public _currentProductId: number = 3;
 
-    public setCurrentProductId(id: string): void {
+    public setCurrentProductId(id: number): void {
         this._currentProductId = id;
     }
 
     private _userService: UserService = new UserService();
-    private _orderItemService: OrderItemService = new OrderItemService();
     private _tokenService: TokenService = new TokenService();
 
     public async connectedCallback(): Promise<void> {
         super.connectedCallback();
 
         await this.getWelcome();
-        await this.getOrderItems();
+        this._getUserLoggedInStatus();
     }
 
     /**
@@ -341,19 +354,6 @@ footer {
             this._isLoggedIn = true;
             this._cartItemsCount = result.cartItems?.length || 0;
         }
-    }
-
-    /**
-     * Get all available order items
-     */
-    private async getOrderItems(): Promise<void> {
-        const result: OrderItem[] | undefined = await this._orderItemService.getAllfake();
-
-        if (!result) {
-            return;
-        }
-
-        this._orderItems = result;
     }
 
     /**
@@ -424,6 +424,9 @@ footer {
             case RouterPage.CartPage:
                 contentTemplate = this.renderCartPage();
                 break;
+            case RouterPage.AdminPage:
+                contentTemplate = this.renderAdminPage();
+                break;
             default:
                 contentTemplate = this.renderHome();
         }
@@ -438,6 +441,7 @@ footer {
             <a href="#">
                 <img src="/assets/img/logo.png" alt="Logo" class="logo">
             </a>
+            
         </div>
         <div class="navigation">
             <form class="nav-search" @click=${(): void => {
@@ -453,94 +457,47 @@ footer {
                     this.switchPage(RouterPage.ProductCataloguePage);
                 }}>Catalogue</a>
                 <a href="#" @click=${(): void => {
-                    this.switchPage(RouterPage.NewsPage);
-                }}>News</a>
-                <a href="#" @click=${(): void => {
                     this.switchPage(RouterPage.CartPage);
                 }}>Shopping Cart</a>
-                <a href="#" @click=${(): void => {
-                    this.switchPage(RouterPage.Login);
-                }}>Login</a>
-                <a href="#" @click=${(): void => {
-                    this.switchPage(RouterPage.Register);
-                }}>Sign Up</a>
+                 <a href="#" @click=${(): void => {
+                     this.switchPage(RouterPage.AdminPage);
+                 }}>Admin</a>
+
+
+${
+    this._isLoggedIn
+        ? html``
+        : html`
+              <a href="#" @click=${(): void => this.switchPage(RouterPage.Login)}>Login</a>
+              <a href="#" @click=${(): void => this.switchPage(RouterPage.Register)}>Sign Up</a>
+          `
+}
+
+
+${
+    !this._isLoggedIn
+        ? html``
+        : html` <a href="#" @click=${async (): Promise<void> => await this.clickLogoutButton()}>Log out</a> `
+}<a href="#" @click=${(): void => {
+                    this.switchPage(RouterPage.CartPage);
+                }}>
+                <img src="/assets/img/shoppingcartlogo.png" alt="Logo" class="shoppingCart">
+                </a>
+
+
+
+
             </ul>  
         </div>
     </nav>
 </div>
 
-            ${this._isLoggedIn ? html`<li><a href="#">Profiel</a></li>` : nothing}
-            ${this._isLoggedIn ? html`<li><a href="#">Uitloggen</a></li>` : nothing}
 
-       
-                        
+            <!-- ${this._isLoggedIn ? html`<li><a href="#">Uitloggen</a></li>` : nothing}
 
-                    <div
-                        class="navbar"
-                        @click=${(): void => {
-                            this._currentPage = RouterPage.Home;
-                        }}
-                    >
-                        <a href="#">Home</a>
-                    </div>
-                    <div
-                        class="navbar"
-                        @click=${(): void => {
-                            this.switchPage(RouterPage.ProductPage);
-                        }}
-                    >
-                        <a href="#">Products</a>
-                    </div>
-                    <div
-                        class="navbar"
-                        @click=${(): void => {
-                            this.switchPage(RouterPage.ProductCataloguePage);
-                        }}
-                    >
-                        <a href="#">catalogue page</a>
-                    </div>
-                    <div
-                        class="navbar"
-                        @click=${(): void => {
-                            this.switchPage(RouterPage.CartPage);
-                        }}
-                    >
-                        <a href="#">News</a>
-                    </div>
-                    <div
-                        class="navbar"
-                        @click=${(): void => {
-                            this.switchPage(RouterPage.CartPage);
-                        }}
-                    >
-                        <a href="#">shopping cart</a>
-                    </div>
-                    <div
-                        class="navbar"
-                        @click=${(): void => {
-                            this.switchPage(RouterPage.Login);
-                        }}
-                    >
-                        <a href="#">login</a>
-                    </div>
-                    <div
-                        class="navbar"
-                        @click=${(): void => {
-                            this.switchPage(RouterPage.Register);
-                        }}
-                    >
-                        <a href="#">sign up</a>
-                    </div>
-                    ${this._isLoggedIn ? html`<li><a href="#">Profiel</a></li>` : nothing}
-                    ${this._isLoggedIn ? html`<li><a href="#">Uitloggen</a></li>` : nothing}
 
-                    <div class="search">
-                        <input type="text" placeholder="Search..." />
-                        <button type="submit">Search</button>
-                    </div>
-
-                    <!-- ${this.renderLoginInNav()} ${this.renderRegisterInNav()} ${this.renderCartInNav()} -->
-                    ${this.renderLogoutInNav()}
+                    
+                    ${this.renderLogoutInNav()} -->
                 </nav>
             </header>
             <main>${contentTemplate}
@@ -582,18 +539,24 @@ footer {
     }
 
     private renderProductPage(): TemplateResult {
-        return html`<product-page .switchPage="${this.switchPage.bind(this)}"></product-page>`;
+        return html`<product-page
+            .currentProductId="${this._currentProductId}"
+            .switchPage="${this.switchPage.bind(this)}"
+        ></product-page>`;
     }
 
     private renderProductCataloguePage(): TemplateResult {
         return html`<product-catalogue-page
             .switchPage="${this.switchPage.bind(this)}"
-            .setCurrentProductId="${this._currentProductId}"
+            .setCurrentProductId="${this.setCurrentProductId.bind(this)}"
         ></product-catalogue-page>`;
     }
-public switchPage(route: RouterPage): void {
+    public switchPage(route: RouterPage): void {
         this._currentPage = route;
         console.log(route);
+    }
+    private renderAdminPage(): TemplateResult {
+        return html`<admin-page .switchPage="${this.switchPage.bind(this)}"></admin-page>`;
     }
 
     private renderCartPage(): TemplateResult {
@@ -608,7 +571,6 @@ public switchPage(route: RouterPage): void {
         return html`<register-page .switchPage="${this.switchPage.bind(this)}"></register-page>`;
     }
 
-    
     /**
      * Renders the home page, which contains a list of all order items.
      */
@@ -619,47 +581,57 @@ public switchPage(route: RouterPage): void {
         }
 
         return html`
-        <header>
-               
-           
-  <h1>Welkom op de Luca Stars webshop!</h1>
+            <header>
+                <h1>Welkom op de Luca Stars webshop!</h1>
 
-  ${this._isLoggedIn
-                ? nothing
-                : html`<p>Je moet ingelogd zijn om producten aan je winkelmandje toe te kunnen voegen!</p>`}
-               <div class="headerImage">
-                <img class="imageBackground" src= "https://lucastars.hbo-ict.cloud/media/84c86ce53485454382fb2287e387fa9e/00000006000000000000000000000000.png">
+                ${this._isLoggedIn
+                    ? nothing
+                    : html`<p>
+                          Je moet ingelogd zijn om producten aan je winkelmandje toe te kunnen voegen!
+                      </p>`}
+                <div class="headerImage">
+                    <img
+                        class="imageBackground"
+                        src="https://lucastars.hbo-ict.cloud/media/84c86ce53485454382fb2287e387fa9e/00000006000000000000000000000000.png"
+                    />
                 </div>
                 <!-- <div class="items-container"> -->
-                <div class = "item-container">
-           <div class="order-items">${orderItems}
-          
-           
-            </div><button class="shop-button" @click=${(): void => {
-        this.switchPage(RouterPage.ProductCataloguePage);
-    }}>Shop Now</button>
-                </div> 
-               
-        
-             </header>
-             
-             
+                <div class="item-container">
+                    <div class="order-items">${orderItems}</div>
+                    <button
+                        class="shop-button"
+                        @click=${(): void => {
+                            this.switchPage(RouterPage.ProductCataloguePage);
+                        }}
+                    >
+                        Shop Now
+                    </button>
+                </div>
+            </header>
         `;
     }
 
+    private handleProductClick(id: number): void {
+        this._currentProductId = id;
+        this.switchPage(RouterPage.ProductPage);
+    }
 
-   /**
+    /**
      * Renders a single order item
      *
      * @param orderItem Order item to render
      */
     private renderOrderItem(orderItem: OrderItem): TemplateResult {
-        const imageUrl: string = orderItem.imageURLs?.[0] ?? "fallback-image-url.jpg"; // Voeg je fallback image URL hier toe
+        const imgSrc: string = `../../public/assets/productPhotos/${orderItem.id}.png`;
+
         return html`
-            <div class="order-item">
-                <div class="item-image">
-                    <img src="${imageUrl}" alt="${orderItem.name}" />
-                </div>
+            <div
+                @click="${(): void => {
+                    this.handleProductClick(orderItem.id);
+                }}"
+                class="order-item"
+            >
+                <div class="item-image"><img src="${imgSrc}" alt="${orderItem.name}" /></div>
                 <div class="item-details">
                     <h2>${orderItem.name}</h2>
                     <p>${orderItem.description}</p>

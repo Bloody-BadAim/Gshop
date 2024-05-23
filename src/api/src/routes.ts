@@ -1,4 +1,3 @@
-// Import ProductController along with other necessary imports
 import { Router } from "express";
 import { handleTokenBasedAuthentication } from "./middlewares/authenticationMiddleware";
 import { UserController } from "./controllers/UserController";
@@ -27,7 +26,14 @@ router.post("/products", (req, res, next) => {
 router.get("/orderItems", orderItemController.getAllfake);
 
 router.get("/products", (req, res, next) => {
-    productController.fetchAllProducts(req, res).catch(next);
+    const categoryId: any = req.query.categoryId ? req.query.categoryId : null;
+
+    // const categoryId = req.query.categoryId ? parseInt(req.query.categoryId) : undefined;
+    if (categoryId !== null && parseInt(categoryId) !== 1 && parseInt(categoryId) !== 2) {
+        res.status(400).send("Invalid categoryId");
+    } else {
+        productController.fetchAllProducts(req, res, categoryId).catch(next);
+    }
 });
 
 router.get("/product/:id", async (req, res, next): Promise<data> => {
@@ -38,7 +44,6 @@ router.get("/product/:id", async (req, res, next): Promise<data> => {
 router.delete("/products/:id", (req, res, next) => {
     productController.deleteProduct(req, res).catch(next);
 });
-
 router.put("/products/:id", (req, res, next) => {
     productController.updateProductDetails(req, res).catch(next);
 });
@@ -46,7 +51,9 @@ router.put("/products/:id", (req, res, next) => {
 // router.get("/orderItems", orderItemController.getAllfake);
 
 // JWT Authentication Middleware
-router.use(handleTokenBasedAuthentication);
+if (process.env.ENABLE_AUTH === "true") {
+    router.use(handleTokenBasedAuthentication);
+}
 
 // Protected user routes
 router.get("/users/logout", userController.logout.bind(userController));
