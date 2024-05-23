@@ -276,7 +276,7 @@ export class Root extends LitElement {
     `;
 
     @state()
-    private _currentPage: RouterPage = RouterPage.Home;
+    private _currentPage: RouterPage = RouterPage.ProductCataloguePage;
 
     @state()
     private _isLoggedIn: boolean = false;
