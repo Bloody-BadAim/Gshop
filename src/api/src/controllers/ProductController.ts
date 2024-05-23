@@ -9,7 +9,7 @@ export type ProductFormResult = {
 };
 
 export class ProductController {
-      /**
+    /**
      * Adds a new product to the database.
      * @param req {Request} - The request object, containing the product details in the body.
      * @param res {Response} - The response object.
@@ -47,19 +47,31 @@ export class ProductController {
             }
         }
     }
-  /**
+    /**
      * Fetches all products from the database.
      * @param req {Request} - The request object.
      * @param res {Response} - The response object.
      * @returns {Promise<void>}
      */
-    public async fetchAllProducts(req: Request, res: Response): Promise<void> {
+    public async fetchAllProducts(req: Request, res: Response, categoryId?: "1" | "2"): Promise<void> {
         let connection: any = null;
+
         try {
             connection = await getConnection();
-            const fetchAllSql: string =
+            let fetchAllSql: string =
                 "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id";
-            const products: any = await queryDatabase(connection, fetchAllSql);
+
+            if (categoryId) {
+                if (parseInt(categoryId!) === 1 || parseInt(categoryId!) === 2) {
+                    fetchAllSql += " WHERE p.categoryId = ?";
+                }
+            }
+
+            const products: any = await queryDatabase(
+                connection,
+                fetchAllSql,
+                categoryId ? [categoryId] : []
+            );
 
             res.status(200).json(products);
         } catch (error) {
@@ -71,7 +83,7 @@ export class ProductController {
             }
         }
     }
- /**
+    /**
      * Fetches a specific product by ID from the database.
      * @param id {string} - The ID of the product to fetch.
      * @param req {Request} - The request object.
@@ -101,7 +113,7 @@ export class ProductController {
             }
         }
     }
-  /**
+    /**
      * Deletes a product by ID from the database.
      * @param req {Request} - The request object, containing the product ID in the parameters.
      * @param res {Response} - The response object.
@@ -132,7 +144,7 @@ export class ProductController {
             }
         }
     }
-   /**
+    /**
      * Updates the details of an existing product in the database.
      * @param req {Request} - The request object, containing the updated product details in the body.
      * @param res {Response} - The response object.
@@ -141,7 +153,7 @@ export class ProductController {
     public async updateProductDetails(req: Request, res: Response): Promise<void> {
         const { id, name, description, price, categoryId } = req.body;
         const parameters: any[] = [name, description, parseFloat(price), parseInt(categoryId, 10), id];
-    
+
         let connection: any = null;
         try {
             connection = await getConnection();
@@ -158,5 +170,4 @@ export class ProductController {
             }
         }
     }
-    
 }

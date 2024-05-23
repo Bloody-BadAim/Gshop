@@ -2,8 +2,6 @@ import { OrderItem } from "@shared/types/OrderItem";
 import { TokenService } from "./TokenService";
 const tokenService: TokenService = new TokenService();
 export class ProductService {
-    
-
     /**
      * Get product by id
      *
@@ -22,17 +20,20 @@ export class ProductService {
 
         return (await response.json()) as any[];
     }
- 
-
-
 
     /**
      * Get all order items
      *
      * @returns A list of all order items when successful, otherwise `undefined`.
      */
-    public async getAll(): Promise<OrderItem[] | undefined> {
-        const response: Response = await fetch(`${viteConfiguration.API_URL}products`, {
+    public async getAll(categoryId?: 1 | 2): Promise<OrderItem[] | undefined> {
+        let url: string = `${viteConfiguration.API_URL}products`;
+
+        if (categoryId !== undefined) {
+            url += `?categoryId=${categoryId}`;
+        }
+
+        const response: Response = await fetch(url, {
             method: "GET",
         });
 
@@ -50,9 +51,9 @@ export class ProductService {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": token ? `Bearer ${token}` : "",
+                Authorization: token ? `Bearer ${token}` : "",
             },
-            body: JSON.stringify(product)
+            body: JSON.stringify(product),
         });
 
         if (!response.ok) {
@@ -69,9 +70,9 @@ export class ProductService {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": token ? `Bearer ${token}` : "",
+                Authorization: token ? `Bearer ${token}` : "",
             },
-            body: JSON.stringify(product)
+            body: JSON.stringify(product),
         });
 
         if (!response.ok) {
@@ -86,7 +87,7 @@ export class ProductService {
         const response: Response = await fetch(`${viteConfiguration.API_URL}products/${productId}`, {
             method: "DELETE",
             headers: {
-                "Authorization": token ? `Bearer ${token}` : "",
+                Authorization: token ? `Bearer ${token}` : "",
             },
         });
 
@@ -94,7 +95,6 @@ export class ProductService {
             console.error("Failed to delete product", response);
         }
     }
-
 
     public async getAllfake(): Promise<OrderItem[] | undefined> {
         const response: Response = await fetch(`${viteConfiguration.API_URL}orderItems`, {
@@ -110,5 +110,3 @@ export class ProductService {
         return (await response.json()) as OrderItem[];
     }
 }
-
-
