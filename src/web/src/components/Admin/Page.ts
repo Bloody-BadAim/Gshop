@@ -166,7 +166,7 @@ export class AdminPage extends LitElement {
                 ${this.orderItems.map(
                     (item) => html`
                         <div class="product-card">
-                            <img class="product-image" src="/assets/img/${item.id}.png" alt="${item.name}" />
+                            <img class="product-image" src="/assets/img/productPhotos/${item.id}.png" alt="${item.name}" />
                             <h3>${item.name}</h3>
                             <p>${item.description}</p>
                             <p><strong>€${item.price}</strong></p>
