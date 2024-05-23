@@ -244,18 +244,18 @@ a {
                     <div class="card">
 
                         <div class="img-box">
-                            <img src="./LucaStars tote F1.jpeg" alt="LucaStars Tote" width="80px" class="product-img">
+                            <img src="/public/assets/productPhotos/8.png" alt="LucaStars Tote" width="100px" class="product-img">
                         </div>
 
                         <div class="detail">
 
-                            <h4 class="product-name">LucaStars Tote</h4>
+                            <h4 class="product-name">Oversized Hoodie</h4>
 
                             <div class="product-description">Color: White</div>
                             <div class="product-description">Size: Large</div>
 
                             <div class="price">
-                                <span id="price">€12,00</span>
+                                <span id="price">€65,00</span>
 
 
                             </div>
@@ -291,18 +291,18 @@ a {
                     <div class="card">
 
                         <div class="img-box">
-                            <img src="./LucaStars cup.jpeg" alt="LucaStars Mug" width="80px" class="product-img">
+                            <img src="/public/assets/productPhotos/16.png" alt="LucaStars Mug" width="100px" class="product-img">
                         </div>
 
                         <div class="detail">
 
-                            <h4 class="product-name">LucaStars Mug</h4>
+                            <h4 class="product-name">Realm of Enigma | Chronicles of Time</h4>
 
                             <div class="product-description">Color: White</div>
                             <div class="product-description">Size: Large</div>
 
                             <div class="price">
-                                <span id="price"> €9,00</span>
+                                <span id="price"> €60,00</span>
                             </div>
 
                             <div class="wrapper">
@@ -342,11 +342,11 @@ a {
                     <div class="amount">
 
                         <div class="subtotal">
-                            <span>Subtotal</span> <span class="money-amount">€21,00</span>
+                            <span>Subtotal</span> <span class="money-amount">€125,00</span>
                         </div>
 
                         <div class="subtotal">
-                            <span>Discount (20%)</span> <span class="money-amount" id="discount">- €4,20</span>
+                            <span>Discount (20%)</span> <span class="money-amount" id="discount">- €25,00</span>
                         </div>
 
                         <div class="shipping">
@@ -356,7 +356,7 @@ a {
 
                         <div class="total">
 
-                            <span>Total</span> <span class="money-amount">€20,75</span>
+                            <span>Total</span> <span class="money-amount">€103,95</span>
                         </div>
                         
                         <div class="=wrapper-flex">
