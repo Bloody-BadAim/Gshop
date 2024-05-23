@@ -11,6 +11,8 @@ import "./ProductCatalogue/Page";
 import "./Cart/Page";
 import "./Admin/Page";
 import { RouterPage } from "../utils/RouterPage";
+import { MerchItem } from "@shared/types/merchItem";
+//import { MerchItem } from "@shared/types/merchItem";
 // Adjusted to relative import
 
 @customElement("webshop-root")
@@ -26,12 +28,13 @@ export class Root extends LitElement {
             background-color: rgb(54, 62, 152);
         }
         .imageBackground {
-            height: 550px;
-            width: 550px;
+            background-size: cover;
             display: block;
             margin-left: auto;
             margin-right: auto;
-            width: 50%;
+            width:100%;
+           
+            
         }
 
         .footer-section {
@@ -44,6 +47,7 @@ export class Root extends LitElement {
             width: 250px;
             height: 250px;
             object-fit: cover; /* This keeps the aspect ratio and fills the frame */
+            border-radius:15px;
         }
 
         .order-item {
@@ -60,7 +64,7 @@ export class Root extends LitElement {
             text-align: center; /* Dit zal de 'Shop Now' knop centreren */
             background-color: white;
             border: 8px solid black;
-            border-radius: 10px;
+            border-radius: 20px;
             padding: 70px;
             margin: 70px auto; /* Dit zorgt ervoor dat '.order-item' gecentreerd wordt als het een block-level element is */
             background-image: url("/public/assets/img/homepageAchtergrond.png");
@@ -72,14 +76,14 @@ export class Root extends LitElement {
         .shop-button {
             display: inline-block; /* Dit zorgt ervoor dat de knop zijn width behoudt en gecentreerd kan worden met 'text-align' */
             padding: 15px 30px;
-            background-color: red;
-            color: white;
+            background-color:rgb(54, 62, 152) ;
+            color:rgb(236,174,31);
             font-size: 1.5em;
             margin-top: 20px;
             border: none;
             cursor: pointer;
             text-transform: uppercase;
-            border-radius: 5px;
+            border-radius: 15px;
         }
         .search {
             display: flex; /* Zorgt ervoor dat de input en de knop naast elkaar worden weergegeven */
@@ -122,7 +126,7 @@ export class Root extends LitElement {
 
         nav .logo img {
             width: auto;
-            height: 130px;
+            height: 100px;
             cursor: pointer;
         }
 
@@ -143,7 +147,7 @@ export class Root extends LitElement {
             margin-bottom: 5px;
         }
         .navbar {
-            background-color: rgb(54, 62, 152); /* Blauwe achtergrondkleur */
+            background-color: white; /* Blauwe achtergrondkleur */
             overflow: hidden; /* Om ervoor te zorgen dat de inhoud niet uitsteekt */
             border-radius: 8px;
             margin-right: 40px;
@@ -152,7 +156,7 @@ export class Root extends LitElement {
         .navbar a {
             float: left; /* Laat de links naast elkaar uitlijnen */
             display: flex; /* Maakt de links een blok element */
-            color: white; /* Tekstkleur wit */
+            color: black; /* Tekstkleur wit */
             text-align: center; /* Centreer de tekst */
             padding: 14px 20px; /* Ruimte binnen de links */
             text-decoration: none; /* Geen onderstreping onder de links */
@@ -182,14 +186,14 @@ export class Root extends LitElement {
         }
 
         .search-bar {
-            width: 40vw;
+            width: 60vw;
             margin-bottom: 30px;
             align-items: center;
             height: 36px;
             padding: 0px;
             border-color: #373e98;
             border-width: 2px;
-            border-radius: 4px;
+            border-radius: 15px;
             color: #000000;
             text-indent: 5px;
             font-size: larger;
@@ -273,7 +277,45 @@ export class Root extends LitElement {
             }
         }
     `;
+@state()
+private _merchItems: MerchItem[] = [
+    {
+        id: 5,
+        name: "Luca hat",
+       
+        price: 5.50,
+        categoryId: 2,
+        
+       
+    }, 
+     {
+        id: 6,
+        name: "Luca shirt",
+        
+        price: 12,
+        categoryId: 2,
+        
+       
+    }, 
+     {
+        id: 7,
+        name: "Fitted Joggers",
+        
+        price:35.50,
+        categoryId: 2,
+       
+    } ,
+     {
+        id: 8,
+        name: "Oversized hoodie",
+        
+        price: 65.00,
+        categoryId: 2,
+        
+    }
 
+   
+];
     @state()
     private _currentPage: RouterPage = RouterPage.ProductCataloguePage;
 
@@ -282,41 +324,34 @@ export class Root extends LitElement {
 
     @state()
     private _orderItems: OrderItem[] = [
-        {
-            id: 3,
-            name: "",
-            description: "",
-            price: 29.99,
-            imageURLs: [""],
-            categoryId: 0,
-        },
+     
         {
             id: 4,
-            name: "",
+            name: "Helldiverss",
             description: "",
             price: 30,
             imageURLs: [""],
             categoryId: 0,
         },
         {
-            id: 5,
-            name: "",
+            id: 17,
+            name: "Lost in Dissonance",
             description: "",
             price: 10,
             imageURLs: [""],
             categoryId: 0,
         },
         {
-            id: 6,
-            name: "",
+            id: 19,
+            name: "Bomb squad",
             description: "",
             price: 10,
             imageURLs: [""],
             categoryId: 0,
         },
         {
-            id: 7,
-            name: "",
+            id: 15,
+            name: "Tanner de Virus Scanner",
             description: "",
             price: 10,
             imageURLs: [""],
@@ -447,7 +482,7 @@ export class Root extends LitElement {
             <form class="nav-search" @click=${(): void => {
                 this._currentPage = RouterPage.Home;
             }}>
-                <input type="text" placeholder="Search" class="search-bar">
+                <input type="text" placeholder="Search for products.." class="search-bar">
             </form>
             <ul class="navbar-links">
                 <a href="#" @click=${(): void => {
@@ -576,27 +611,35 @@ ${
      */
     private renderHome(): TemplateResult {
         const orderItems: TemplateResult[] = this._orderItems.map((e) => this.renderOrderItem(e));
-
+console.log(this._orderItems, this.renderOrderItem);
         if (orderItems.length === 0) {
         }
+        const merchItems: TemplateResult[] = this._merchItems.map((e) => this.renderOrderItem(e));
+        console.log(this._orderItems, this.renderOrderItem);
+                if (orderItems.length === 0) {
+                }
 
+
+//         const data: any = this._productService.getProduct(this.currentProductId);
+// console.log(data);
         return html`
             <header>
-                <h1>Welkom op de Luca Stars webshop!</h1>
+              
 
                 ${this._isLoggedIn
                     ? nothing
-                    : html`<p>
-                          Je moet ingelogd zijn om producten aan je winkelmandje toe te kunnen voegen!
-                      </p>`}
+                    : html``}
                 <div class="headerImage">
                     <img
                         class="imageBackground"
-                        src="https://lucastars.hbo-ict.cloud/media/84c86ce53485454382fb2287e387fa9e/00000006000000000000000000000000.png"
+         src="https://lucastars.hbo-ict.cloud/media/028a6097ac954df188cea4cd66bbde3f/00000006000000000000000000000000.png"
+            
+                       
                     />
                 </div>
                 <!-- <div class="items-container"> -->
                 <div class="item-container">
+                    <h1> Top Selling Games</h1> 
                     <div class="order-items">${orderItems}</div>
                     <button
                         class="shop-button"
@@ -604,9 +647,19 @@ ${
                             this.switchPage(RouterPage.ProductCataloguePage);
                         }}
                     >
-                        Shop Now
-                    </button>
-                </div>
+                       view all</button></div>
+                    
+                    <div class="item-container">
+                    <h1> Top Selling Merchandise</h1> 
+                    <div class="order-items">${merchItems}</div>
+                    <button
+                        class="shop-button"
+                        @click=${(): void => {
+                            this.switchPage(RouterPage.ProductCataloguePage);
+                        }}
+                    >
+                       view all</button></div>
+            </div>
             </header>
         `;
     }

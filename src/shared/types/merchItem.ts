@@ -4,4 +4,5 @@ export type MerchItem = {
     description?: string;
     price: number;
     imageURLs?: string[];
+    categoryId:number;
 };
