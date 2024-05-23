@@ -41,10 +41,7 @@ router.get("/product/:id", async (req, res, next): Promise<data> => {
     const productId: string = req.params.id;
     productController.fetchProduct(productId, req, res).catch(next);
 });
-router.get("/product/:id", async (req, res, next): Promise<data> => {
-    const productId: string = req.params.id;
-    productController.fetchProduct(productId, req, res).catch(next);
-});
+
 
 router.delete("/products/:id", (req, res, next) => {
     productController.deleteProduct(req, res).catch(next);
