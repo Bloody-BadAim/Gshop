@@ -478,9 +478,11 @@ ${
     !this._isLoggedIn
         ? html``
         : html` <a href="#" @click=${async (): Promise<void> => await this.clickLogoutButton()}>Log out</a> `
-}<a href="#">
+}<a href="#" @click=${(): void => {
+                    this.switchPage(RouterPage.CartPage);
+                }}>
                 <img src="/assets/img/shoppingcartlogo.png" alt="Logo" class="shoppingCart">
-            </a>
+                </a>
 
 
 
