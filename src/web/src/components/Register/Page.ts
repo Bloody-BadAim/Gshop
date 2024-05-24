@@ -69,7 +69,7 @@ export class RegisterPage extends LitElement {
             background-color: #303f9f;
         }
 
-        .lregister-container p {
+        .register-container p {
             margin-top: 20px;
             color: #666;
         }
@@ -102,56 +102,56 @@ export class RegisterPage extends LitElement {
         }
     `;
 
-    // Instance of UserService to handle user registration
     private _userService: UserService = new UserService();
 
-    // Method to handle the form submission for user registration
-    private async submitRegisterForm(): Promise<void> {
-        // TODO: Add form validation
+    @property({ type: String }) public email = "";
+    @property({ type: String }) public firstName = "";
+    @property({ type: String }) public lastName = "";
+    @property({ type: String }) public password = "";
+    @property({ type: String }) public repeatPassword = "";
 
-        // Simulate form data, should be replaced with actual form data
+    private async submitRegisterForm(): Promise<void> {
+        if (this.password !== this.repeatPassword) {
+            alert("Passwords do not match!");
+            return;
+        }
+
         const result: boolean = await this._userService.register({
-            email: "test email",
-            password: "test password",
-            name: "test name",
+            email: this.email,
+            password: this.password,
+            name: `${this.firstName} ${this.lastName}`,
         });
 
-        // Check the result of the registration attempt
         if (result) {
             alert("Successfully registered!");
-            // Switch to the login page after successful registration
-            // this._currentPage = RouterPage.Login;
+            this.switchPage(RouterPage.Login);
         } else {
             alert("Failed to register!");
         }
     }
 
-    // Render method to define the component's HTML structure
+    private handleInputChange(e: Event): void {
+        const target: any = e.target as HTMLInputElement;
+        this[target.name as keyof this] = target.value;
+    }
+
     protected render(): TemplateResult {
         return html`
             <div class="register-container">
                 <h2>Register</h2>
 
                 <div>
-                    <input type="text" name="email" placeholder="E-mail" required />
-                    <input type="text" name="firstName" placeholder="First name" required />
-                    <input type="text" name="lastName" placeholder="Last name" required />
-                    <input type="text" name="username" placeholder="Username" required />
-                    <input type="password" name="password" placeholder="Password" required />
-                    <input type="password" name="repeat-password" placeholder="Repeat password" required />
+                    <input type="text" name="email" placeholder="E-mail" @input="${this.handleInputChange}" required />
+                    <input type="text" name="firstName" placeholder="First name" @input="${this.handleInputChange}" required />
+                    <input type="text" name="lastName" placeholder="Last name" @input="${this.handleInputChange}" required />
+                    <input type="password" name="password" placeholder="Password" @input="${this.handleInputChange}" required />
+                    <input type="password" name="repeatPassword" placeholder="Repeat password" @input="${this.handleInputChange}" required />
                     
-                    <!-- Button to submit the registration form -->
                     <button @click="${this.submitRegisterForm}" class="register-button" type="submit">Register</button>
                 </div>
 
                 <div>
-                    <!-- Button to switch to the login page -->
-                    <button
-                        @click="${(): void => {
-                            // this._currentPage = RouterPage.Login;
-                            this.switchPage(RouterPage.Login);
-                        }}" class="login-button"
-                    >
+                    <button @click="${():void => this.switchPage(RouterPage.Login)}" class="login-button">
                         Login
                     </button>
                 </div>
@@ -159,4 +159,3 @@ export class RegisterPage extends LitElement {
         `;
     }
 }
-
