@@ -63,7 +63,7 @@ export class Root extends LitElement {
             display: block; /* Verander dit in 'block' als '.order-item' de container is voor individuele items */
             text-align: center; /* Dit zal de 'Shop Now' knop centreren */
             background-color: white;
-            border: 8px solid black;
+
             border-radius: 20px;
             padding: 70px;
             margin: 70px auto; /* Dit zorgt ervoor dat '.order-item' gecentreerd wordt als het een block-level element is */
@@ -329,7 +329,7 @@ private _merchItems: MerchItem[] = [
             id: 4,
             name: "Helldiverss",
             description: "",
-            price: 30,
+            price: 21,
             imageURLs: [""],
             categoryId: 0,
         },
@@ -337,7 +337,7 @@ private _merchItems: MerchItem[] = [
             id: 17,
             name: "Lost in Dissonance",
             description: "",
-            price: 10,
+            price: 70,
             imageURLs: [""],
             categoryId: 0,
         },
@@ -345,7 +345,7 @@ private _merchItems: MerchItem[] = [
             id: 19,
             name: "Bomb squad",
             description: "",
-            price: 10,
+            price: 78,
             imageURLs: [""],
             categoryId: 0,
         },
@@ -353,7 +353,7 @@ private _merchItems: MerchItem[] = [
             id: 15,
             name: "Tanner de Virus Scanner",
             description: "",
-            price: 10,
+            price: 65,
             imageURLs: [""],
             categoryId: 0,
         },
