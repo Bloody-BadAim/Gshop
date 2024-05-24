@@ -371,10 +371,11 @@ private _merchItems: MerchItem[] = [
 
     private _userService: UserService = new UserService();
     private _tokenService: TokenService = new TokenService();
+  
 
     public async connectedCallback(): Promise<void> {
         super.connectedCallback();
-
+        await this.fetchProducts();
         await this.getWelcome();
         this._getUserLoggedInStatus();
     }
@@ -605,17 +606,44 @@ ${
     private renderRegister(): TemplateResult {
         return html`<register-page .switchPage="${this.switchPage.bind(this)}"></register-page>`;
     }
+    
+    private async fetchProducts(): Promise<void> {
+        try {
+            const response = await fetch('http://localhost:3001/products');
+            if (!response.ok) {
+                throw new Error('Network response was not ok ' + response.statusText);
+            }
+            const data: OrderItem[] = await response.json();
+            console.log('Fetched products:', data); // Log the fetched data
+            
+        
+            const merchandise = data.filter(item => item.categoryName === "Merchandise");
+            const games = data.filter(item => item.categoryName === "Games");
+    
+            const topMerchandise = merchandise.sort((a, b) => parseFloat(b.price) - parseFloat(a.price)).slice(0, 4);
+
+            this._merchItems = topMerchandise;
+            this._orderItems = games;
+            this.requestUpdate();
+        } catch (error) {
+            console.error('Error fetching products:', error);
+        }
+    
+    }
 
     /**
      * Renders the home page, which contains a list of all order items.
      */
     private renderHome(): TemplateResult {
-        const orderItems: TemplateResult[] = this._orderItems.map((e) => this.renderOrderItem(e));
-console.log(this._orderItems, this.renderOrderItem);
+    const orderItems: TemplateResult[] = this._orderItems.map((e) => this.renderOrderItem(e));
+    const _m: TemplateResult[] = this._merchItems.map((e) => this.renderOrderItem(e));
+
+    console.log('Order items:', this._orderItems); // Log the order items
+    console.log('Merchandise items:', this._merchItems);
         if (orderItems.length === 0) {
         }
         const merchItems: TemplateResult[] = this._merchItems.map((e) => this.renderOrderItem(e));
-        console.log(this._orderItems, this.renderOrderItem);
+    
                 if (orderItems.length === 0) {
                 }
 
@@ -660,7 +688,7 @@ console.log(this._orderItems, this.renderOrderItem);
                     >
                        view all</button></div>
             </div>
-            </header>
+x            </header>
         `;
     }
 
