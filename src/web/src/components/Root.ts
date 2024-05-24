@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/require-await */
 import { LitElement, TemplateResult, css, html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { UserService } from "../services/UserService";
@@ -365,6 +366,10 @@ private _merchItems: MerchItem[] = [
     @state()
     public _currentProductId: number = 3;
 
+    
+    @state()
+    private _isAdmin: boolean = false;
+
     public setCurrentProductId(id: number): void {
         this._currentProductId = id;
     }
@@ -374,7 +379,7 @@ private _merchItems: MerchItem[] = [
 
     public async connectedCallback(): Promise<void> {
         super.connectedCallback();
-
+        this.loadCartFromSession();
         await this.getWelcome();
         this._getUserLoggedInStatus();
     }
@@ -387,25 +392,41 @@ private _merchItems: MerchItem[] = [
 
         if (result) {
             this._isLoggedIn = true;
-            this._cartItemsCount = result.cartItems?.length || 0;
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-enum-comparison
+            this._isAdmin = result.authorizationLevel === "admin";
         }
+    }
+
+        /**
+     * Load cart items from session storage
+     */
+        private loadCartFromSession(): void {
+            const cart: string | null = sessionStorage.getItem("cart");
+            if (cart) {
+                this._cartItemsCount = JSON.parse(cart).length;
+            } else {
+                this._cartItemsCount = 0;
+            }
+        }
+
+         /**
+     * Save cart items to session storage
+     */
+    private saveCartToSession(cart: OrderItem[]): void {
+        sessionStorage.setItem("cart", JSON.stringify(cart));
+        this._cartItemsCount = cart.length;
     }
 
     /**
      * Handler for the cart button
      */
-    private async clickCartButton(): Promise<void> {
-        const result: UserHelloResponse | undefined = await this._userService.getWelcome();
-
-        if (!result) {
-            return;
-        }
-
-        this._cartItemsCount = result.cartItems?.length || 0;
+    private clickCartButton(): void {
+        const cart: string | null = sessionStorage.getItem("cart");
+        const cartItems:any = cart ? JSON.parse(cart) : [];
 
         alert(
-            `Hallo ${result.email}!\r\n\r\nJe hebt de volgende producten in je winkelmandje:\r\n- ${
-                result.cartItems?.join("\r\n- ") || "Geen"
+            `You have the following products in your cart:\r\n- ${
+                cartItems.map((item: OrderItem) => item.name).join("\r\n- ") || "None"
             }`
         );
     }
@@ -417,8 +438,10 @@ private _merchItems: MerchItem[] = [
         await this._userService.logout();
 
         this._tokenService.removeToken();
+        sessionStorage.removeItem("cart"); 
 
         this._isLoggedIn = false;
+        this._cartItemsCount = 0;
     }
 
     /**
@@ -426,46 +449,17 @@ private _merchItems: MerchItem[] = [
      *
      * @param orderItem Order item to add to the cart
      */
-    private async addItemToCart(orderItem: OrderItem): Promise<void> {
-        const result: number | undefined = await this._userService.addOrderItemToCart(orderItem.id);
-
-        if (!result) {
-            return;
-        }
-
-        this._cartItemsCount = result;
+    private addItemToCart(orderItem: OrderItem): void {
+        const cart: string | null = sessionStorage.getItem("cart");
+        const cartItems: any = cart ? JSON.parse(cart) : [];
+        cartItems.push(orderItem);
+        this.saveCartToSession(cartItems);
     }
 
     /**
      * Renders the components
      */
     protected render(): TemplateResult {
-        let contentTemplate: TemplateResult;
-        console.log(this._currentPage);
-
-        switch (this._currentPage) {
-            case RouterPage.Login:
-                contentTemplate = this.renderLogin();
-                break;
-            case RouterPage.Register:
-                contentTemplate = this.renderRegister();
-                break;
-            case RouterPage.ProductPage:
-                contentTemplate = this.renderProductPage();
-                break;
-            case RouterPage.ProductCataloguePage:
-                contentTemplate = this.renderProductCataloguePage();
-                break;
-            case RouterPage.CartPage:
-                contentTemplate = this.renderCartPage();
-                break;
-            case RouterPage.AdminPage:
-                contentTemplate = this.renderAdminPage();
-                break;
-            default:
-                contentTemplate = this.renderHome();
-        }
-
         return html`
             <header>
             <div class="wrapper">
@@ -494,28 +488,11 @@ private _merchItems: MerchItem[] = [
                 <a href="#" @click=${(): void => {
                     this.switchPage(RouterPage.CartPage);
                 }}>Shopping Cart</a>
-                 <a href="#" @click=${(): void => {
-                     this.switchPage(RouterPage.AdminPage);
-                 }}>Admin</a>
-
-
-${
-    this._isLoggedIn
-        ? html``
-        : html`
-              <a href="#" @click=${(): void => this.switchPage(RouterPage.Login)}>Login</a>
-              <a href="#" @click=${(): void => this.switchPage(RouterPage.Register)}>Sign Up</a>
-          `
-}
-
-
-${
-    !this._isLoggedIn
-        ? html``
-        : html` <a href="#" @click=${async (): Promise<void> => await this.clickLogoutButton()}>Log out</a> `
-}<a href="#" @click=${(): void => {
-                    this.switchPage(RouterPage.CartPage);
-                }}>
+                    ${this._isLoggedIn ? nothing : html`<a href="#" @click=${(): void => this.switchPage(RouterPage.Login)}>Login</a>`}
+                    ${this._isLoggedIn ? nothing : html`<a href="#" @click=${(): void => this.switchPage(RouterPage.Register)}>Sign Up</a>`}
+                    ${this._isLoggedIn ? html`<a href="#" @click=${async (): Promise<void> => await this.clickLogoutButton()}>Log out</a>` : nothing}
+                    ${this._isLoggedIn && this._isAdmin ? html`<a href="#" @click=${(): void => this.switchPage(RouterPage.AdminPage)}>Admin</a>` : nothing}
+                    <a href="#" @click=${(): void => this.switchPage(RouterPage.CartPage)}></a>
                 <img src="/assets/img/shoppingcartlogo.png" alt="Logo" class="shoppingCart">
                 </a>
 
@@ -535,8 +512,7 @@ ${
                     ${this.renderLogoutInNav()} -->
                 </nav>
             </header>
-            <main>${contentTemplate}
-        
+            <main>${this.renderContent()}
     </main>
     
             <footer class="service">
@@ -571,6 +547,17 @@ ${
 <div class= "copyright"> Copyright &copy; Luca Stars 2024</div>
           </footer>
         `;
+    }
+    private renderContent(): TemplateResult {
+        switch (this._currentPage) {
+            case RouterPage.Login: return this.renderLogin();
+            case RouterPage.Register: return this.renderRegister();
+            case RouterPage.ProductPage: return this.renderProductPage();
+            case RouterPage.ProductCataloguePage: return this.renderProductCataloguePage();
+            case RouterPage.CartPage: return this.renderCartPage();
+            case RouterPage.AdminPage: return this.renderAdminPage();
+            default: return this.renderHome();
+        }
     }
 
     private renderProductPage(): TemplateResult {
@@ -691,7 +678,7 @@ console.log(this._orderItems, this.renderOrderItem);
                     <p class="price">€${orderItem.price}</p>
                     ${this._isLoggedIn
                         ? html`<button
-                              @click=${async (): Promise<void> => await this.addItemToCart(orderItem)}
+                             @click=${(): void => this.addItemToCart(orderItem)}
                           >
                               Toevoegen aan winkelmandje
                           </button>`
