@@ -10,4 +10,4 @@ Aan de andere kant waren er ook positieve verrassingen. De kwaliteit van ons wer
 
 Daarnaast heb ik persoonlijk veel vooruitgang geboekt op het gebied van frontend-ontwikkeling. Door intensief te werken aan de gebruikersinterface en de frontend-functionaliteiten heb ik mijn vaardigheden aanzienlijk kunnen verbeteren. Dit heeft niet alleen bijgedragen aan de algehele kwaliteit van ons project, maar heeft me ook meer vertrouwen gegeven in mijn vermogen om complexe frontend-uitdagingen aan te pakken.
 
-Door deze reflectie hebben we veel geleerd over hoe we ons werk kunnen verbeteren en onze doelen beter kunnen bereiken. Het is belangrijk dat we deze lessen meenemen naar de volgende sprint om onze prestaties te blijven verbeteren.
+Door deze reflectie hebben we veel geleerd over hoe we ons werk kunnen verbeteren en onze doelen beter kunnen bereiken. 
