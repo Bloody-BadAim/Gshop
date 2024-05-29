@@ -62,7 +62,7 @@ export class ProductController {
                 "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id";
 
             if (categoryId) {
-                if (parseInt(categoryId!) === 1 || parseInt(categoryId!) === 2) {
+                if (parseInt(categoryId) === 1 || parseInt(categoryId) === 2) {
                     fetchAllSql += " WHERE p.categoryId = ?";
                 }
             }
