@@ -19,15 +19,12 @@ Dit verslag onderzoekt de huidige staat van frontend web frameworks in 2024. De 
 3. Performance en Schaalbaarheid van Webapplicaties
 4. Trends in de Evolutie van Frontend Frameworks
 5. Invloed van de community
-6. Methodologie voor Evaluatie van Frameworks
-7. Maatregelen voor de Keuze van een Framework
-8. Conclusie
-9. Bronnen lijst
-10. Bijlagen
+6. Conclusie
+7. Bronnen lijst
 
 ---
 
-### Inleiding
+### 1.Inleiding
 
 De toenemende complexiteit van webontwikkeling en de behoefte aan effectieve interactieve gebruikerservaringen benadrukken het belang van geavanceerde frontend technologieën. Dit onderzoek evalueert populaire frontend frameworks om te bepalen welke het meest geschikt zijn voor het ontwikkelen van een webshop in 2024.
 
@@ -45,8 +42,6 @@ Het doel van dit onderzoek is om een diepgaand inzicht te verschaffen in de kenm
 2. Hoe beïnvloeden deze frameworks de performance en schaalbaarheid van webapplicaties?
 3. Welke trends zijn er zichtbaar in de evolutie van deze frameworks over de laatste vijf jaar?
 4. Hoe wordt de keuze van een framework beïnvloed door de grootte en activiteit van zijn community?
-5. Welke methoden worden gebruikt om frontend frameworks te vaststellen op basis van technische en niet technische criteria?
-6. Welke maatregelen kunnen ontwikkelaars nemen om de meest geschikte frontend framework te kiezen voor hun specifieke projectbehoeften?
 
 #### Aanpak
 Het onderzoek omvat een systematisch bronnenlijst naar recente bronnen en trends, in het veld.
@@ -100,7 +95,8 @@ Het verslag is gestructureerd in meerdere hoofdstukken, elk gericht op het beant
 
 ### 3. Performance en Schaalbaarheid van Webapplicaties
 
-**Inleiding**: Dit hoofdstuk behandelt hoe frontend frameworks de performance en schaalbaarheid van webapplicaties beïnvloeden en beantwoordt de tweede deelvraag.
+## Inleiding:
+Dit hoofdstuk behandelt hoe frontend frameworks de performance en schaalbaarheid van webapplicaties beïnvloeden en beantwoordt de tweede deelvraag.
 
 #### Performance
 De performance van frontend frameworks is een cruciale factor bij het ontwikkelen van webapplicaties. Een vergelijking van Angular, React, Vue.js, Svelte, Preact, en Backbone.js toont aanzienlijke verschillen in prestaties.
@@ -141,7 +137,8 @@ Samenvattend, React en Angular bieden robuuste oplossingen voor grote, complexe 
 
 ### 4. Trends in de Evolutie van Frontend Frameworks
 
-**Inleiding**: Dit hoofdstuk bespreekt de trends in de evolutie van frontend frameworks over de laatste vijf jaar en beantwoordt de derde deelvraag.
+##Inleiding:
+Dit hoofdstuk bespreekt de trends in de evolutie van frontend frameworks over de laatste vijf jaar en beantwoordt de derde deelvraag.
 
 #### Trends en Innovaties
 De afgelopen vijf jaar hebben aanzienlijke innovaties en veranderingen gebracht in de wereld van frontend frameworks. Enkele belangrijke trends en innovaties zijn:
@@ -235,107 +232,6 @@ De gemeenschappen rond frontend frameworks spelen een cruciale rol in de adoptie
 
 ---
 
-### 6. Methodologie voor Evaluatie van Frameworks
-
-**Inleiding**: Dit hoofdstuk beschrijft de methoden die gebruikt worden om frontend frameworks te evalueren op basis van technische en niet-technische criteria, en beantwoordt de vijfde deelvraag.
-
-#### Beschikbare Methoden
-Er zijn verschillende methoden beschikbaar voor het evalueren van frontend frameworks. Deze methoden kunnen grofweg worden onderverdeeld in technische en niet-technische criteria.
-
-**Technische criteria**:
-1. **Performance**: Metingen zoals laadtijden, First Contentful Paint (FCP), en Total Blocking Time (TBT) helpen bij het bepalen van de efficiëntie van een framework.
-2. **Schaalbaarheid**: Hoe goed een framework omgaat met toenemende complexiteit en gebruikersaantallen.
-3. **Bundelgrootte**: De grootte van de gegenereerde JavaScript-bestanden, wat invloed heeft op de laadtijd van de applicatie.
-4. **Modulariteit**: Het vermogen om code in herbruikbare modules te organiseren.
-5. **Compatibiliteit en integratie**: Hoe goed het framework samenwerkt met andere tools en libraries.
-
-**Niet-technische criteria**:
-1. **Gemeenschap en ondersteuning**: De grootte en activiteit van de ontwikkelgemeenschap, beschikbaarheid van documentatie, en de frequentie van updates.
-2. **Leerbaarheid**: Hoe gemakkelijk het is om het framework onder de knie te krijgen, wat vooral belangrijk is voor nieuwe ontwikkelaars.
-3. **Adoptie en populariteit**: Hoe wijdverspreid het gebruik van het framework is binnen de industrie.
-4. **Documentatie en bronnen**: Kwaliteit en volledigheid van de beschikbare documentatie en educatieve bronnen.
-
-#### Toepassing op Frameworks
-Laten we deze criteria toepassen op enkele populaire frameworks:
-
-**React**:
-- **Performance**: React biedt uitstekende prestaties dankzij de virtual DOM. Het is zeer efficiënt in het minimaliseren van updates aan de daadwerkelijke DOM.
-- **Schaalbaarheid**: React's component-gebaseerde architectuur maakt het zeer schaalbaar voor grote applicaties.
-- **Bundelgrootte**: Gemiddeld, met extra benodigde libraries voor state management en routing.
-- **Gemeenschap en ondersteuning**: Zeer groot en actief, met veel beschikbare tools en libraries.
-- **Leerbaarheid**: Matig; JSX kan initieel een uitdaging zijn voor nieuwe ontwikkelaars.
-
-**Angular**:
-- **Performance**: Angular biedt solide prestaties, vooral in enterprise-omgevingen, dankzij de ingebouwde optimalisaties zoals Ahead-of-Time (AOT) compilatie.
-- **Schaalbaarheid**: Uitstekend; ontworpen voor grote, complexe applicaties met sterke typisering via TypeScript.
-- **Bundelgrootte**: Groter dan sommige andere frameworks, vanwege de uitgebreide ingebouwde functionaliteiten.
-- **Gemeenschap en ondersteuning**: Groot en ondersteund door Google, met uitgebreide documentatie en frequente updates.
-- **Leerbaarheid**: Steile leercurve, vooral vanwege de complexe architectuur en TypeScript.
-
-**Vue.js**:
-- **Performance**: Zeer goed, dankzij de virtual DOM en lichte footprint.
-- **Schaalbaarheid**: Goed voor kleine tot middelgrote projecten; kan ook worden opgeschaald met de juiste architectuur.
-- **Bundelgrootte**: Klein, wat bijdraagt aan snelle laadtijden.
-- **Gemeenschap en ondersteuning**: Groeiende gemeenschap, met uitgebreide documentatie en bronnen.
-- **Leerbaarheid**: Eenvoudig te leren en te gebruiken, ideaal voor beginners.
-
-**Svelte**:
-- **Performance**: Uitstekend, doordat het compileert naar zeer efficiënte JavaScript zonder runtime overhead.
-- **Schaalbaarheid**: Goed voor kleine tot middelgrote projecten; minder getest in zeer grote applicaties.
-- **Bundelgrootte**: Zeer klein, wat leidt tot snelle laadtijden.
-- **Gemeenschap en ondersteuning**: Kleinere maar groeiende gemeenschap, met goede documentatie.
-- **Leerbaarheid**: Eenvoudig, met een syntaxis die gemakkelijk te begrijpen is voor ontwikkelaars.
-
-**Preact**:
-- **Performance**: Zeer goed, vergelijkbaar met React maar met een kleinere footprint.
-- **Schaalbaarheid**: Goed voor kleine tot middelgrote projecten; kan ook grotere projecten aan met de juiste aanpak.
-- **Bundelgrootte**: Zeer klein, wat bijdraagt aan snelle laadtijden.
-- **Gemeenschap en ondersteuning**: Kleinere gemeenschap vergeleken met React, maar met voldoende bronnen en ondersteuning.
-- **Leerbaarheid**: Vergelijkbaar met React, dus matig.
-
-**Backbone.js**:
-- **Performance**: Goed, maar verouderd vergeleken met modernere frameworks.
-- **Schaalbaarheid**: Beperkt; geschikt voor kleinere projecten of projecten met beperkte complexiteit.
-- **Bundelgrootte**: Zeer klein, wat zorgt voor snelle laadtijden.
-- **Gemeenschap en ondersteuning**: Afnemende populariteit en gemeenschap, beperkte documentatie en bronnen.
-- **Leerbaarheid**: Eenvoudig te leren en te gebruiken, vooral voor kleinere projecten.
-
-#### Conclusie
-Voor het evalueren van frontend frameworks is het belangrijk om zowel technische als niet-technische criteria te overwegen. Frameworks zoals React en Angular bieden uitgebreide functionaliteiten en sterke gemeenschappen, wat ze geschikt maakt voor grote en complexe projecten. Vue.js en Svelte bieden uitstekende prestaties en zijn eenvoudig te leren, wat ze ideaal maakt voor kleinere tot middelgrote projecten. De keuze voor een framework moet gebaseerd zijn op specifieke projectvereisten, beschikbare bronnen en de ervaring van het ontwikkelingsteam.
-
----
-
-### 7. Maatregelen voor de Keuze van een Framework
-
-**Inleiding**: Dit hoofdstuk onderzoekt de maatregelen die ontwikkelaars kunnen nemen om de meest geschikte frontend framework te kiezen voor hun specifieke projectbehoeften, en beantwoordt de zesde deelvraag.
-
-#### Analyse van Projectvereisten
-Bij het kiezen van een frontend framework moeten ontwikkelaars rekening houden met zowel technische als niet-technische factoren. Hier zijn enkele belangrijke overwegingen:
-
-**Technische factoren**:
-1. **Projectgrootte en -complexiteit**: Voor grote, complexe applicaties zijn frameworks zoals Angular en React geschikt vanwege hun robuuste structuur en uitgebreide functionaliteiten. Voor kleinere projecten kunnen lichtere frameworks zoals Vue.js en Svelte een betere keuze zijn.
-2. **Performance en schaalbaarheid**: Als performance en snelle laadtijden essentieel zijn, kunnen frameworks zoals Svelte en Preact de voorkeur genieten vanwege hun lichte bundelgrootte en efficiënte prestaties.
-3. **Ecosysteem en compatibiliteit**: React heeft een uitgebreid ecosysteem met veel beschikbare tools en libraries, wat het geschikt maakt voor projecten die flexibiliteit en uitbreidbaarheid vereisen.
-4. **TypeScript ondersteuning**: Frameworks zoals Angular bieden ingebouwde ondersteuning voor TypeScript, wat helpt bij het schrijven van type-veilige code en het verbeteren van de onderhoudbaarheid.
-
-**Niet-technische factoren**:
-1. **Leercurve**: Voor ontwikkelaars met beperkte ervaring kan een framework zoals Vue.js, dat bekend staat om zijn eenvoudige leercurve, een goede keuze zijn. Frameworks zoals Angular hebben een steilere leercurve, wat meer training en ervaring vereist.
-2. **Gemeenschap en ondersteuning**: Een groot en actief ontwikkelaarscommunity, zoals die van React en Angular, kan waardevol zijn voor ondersteuning en snelle probleemoplossing.
-3. **Documentatie en bronnen**: De beschikbaarheid van uitgebreide en duidelijke documentatie kan een groot verschil maken. Vue.js en React staan bekend om hun goede documentatie, wat het leerproces vergemakkelijkt.
-
-#### Strategieën en Best Practices
-Om de juiste keuze te maken, kunnen ontwikkelaars de volgende strategieën en best practices volgen:
-
-1. **Beoordelen van projectvereisten**: Identificeer de specifieke behoeften en doelstellingen van het project. Overweeg factoren zoals de verwachte gebruikersbasis, de complexiteit van de applicatie en toekomstige uitbreidingsmogelijkheden.
-2. **Prototyping en testen**: Maak gebruik van prototyping om verschillende frameworks te testen en te evalueren hoe goed ze voldoen aan de projectvereisten. Dit kan helpen bij het identificeren van mogelijke problemen en het beoordelen van de geschiktheid van elk framework.
-3. **Community feedback**: Raadpleeg de ontwikkelaarscommunity en lees ervaringen en aanbevelingen van andere ontwikkelaars. Dit kan waardevolle inzichten bieden in de praktische aspecten van het werken met een bepaald framework.
-4. **Langetermijnonderhoud**: Overweeg de duurzaamheid en het langetermijnonderhoud van het framework. Kies een framework dat actief wordt onderhouden en ondersteund, en dat waarschijnlijk in de toekomst zal blijven evolueren.
-5. **Integratie met bestaande systemen**: Zorg ervoor dat het gekozen framework goed integreert met bestaande systemen en technologieën die in het project worden gebruikt.
-
-#### Conclusie
-Het kiezen van het juiste frontend framework vereist een zorgvuldige analyse van zowel technische als niet-technische factoren. Door rekening te houden met projectvereisten, het uitvoeren van prototyping, het raadplegen van de gemeenschap en het overwegen van langetermijnonderhoud, kunnen ontwikkelaars een weloverwogen keuze maken. Het is belangrijk om een framework te kiezen dat niet alleen voldoet aan de huidige behoeften, maar ook future-proof is en kan meegroeien met het project.
-
----
 ### Conclusie
 
 **Herhaling van de Hoofdvraag**: Welke frontend frameworks zijn het beste om een webshop te ontwikkelen met verschillende programmeertalen in 2024?
@@ -367,6 +263,3 @@ Toekomstige studies kunnen zich richten op de integratie van AI technologieën i
 6. Monocubed. (2024). 10 Best Front end Frameworks for Web Development in 2024. Geraadpleegd op 29 mei 2024, van [Monocubed](https://www.monocubed.com)
 7. TalkDev. (2024). Top 7 Frontend Development Frameworks to Look in 2024. Geraadpleegd op 29 mei 2024, van [TalkDev](https://www.talkdev.com)
 8. AppMaster. (2024). Los 10 frameworks frontend más populares para usar en 2024. Geraadpleegd op 29 mei 2024, van [AppMaster](https://www.appmaster.io)
-
-
-- **Logboek**: Indien gebruik is gemaakt van Chat GPT.
