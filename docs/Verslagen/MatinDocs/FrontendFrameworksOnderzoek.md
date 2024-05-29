@@ -95,7 +95,7 @@ Het verslag is gestructureerd in meerdere hoofdstukken, elk gericht op het beant
 
 ### 3. Performance en Schaalbaarheid van Webapplicaties
 
-## Inleiding:
+### Inleiding:
 Dit hoofdstuk behandelt hoe frontend frameworks de performance en schaalbaarheid van webapplicaties beïnvloeden en beantwoordt de tweede deelvraag.
 
 #### Performance
@@ -137,7 +137,7 @@ Samenvattend, React en Angular bieden robuuste oplossingen voor grote, complexe 
 
 ### 4. Trends in de Evolutie van Frontend Frameworks
 
-##Inleiding:
+###Inleiding:
 Dit hoofdstuk bespreekt de trends in de evolutie van frontend frameworks over de laatste vijf jaar en beantwoordt de derde deelvraag.
 
 #### Trends en Innovaties
@@ -183,7 +183,8 @@ De evolutie van frontend frameworks in de afgelopen vijf jaar is gekenmerkt door
 
 ### 5. Invloed van de Ontwikkelgemeenschap
 
-**Inleiding**: Dit hoofdstuk onderzoekt hoe de grootte en activiteit van de ontwikkelgemeenschappen de keuze van een framework beïnvloeden, en beantwoordt de vierde deelvraag.
+###Inleiding:
+Dit hoofdstuk onderzoekt hoe de grootte en activiteit van de ontwikkelgemeenschappen de keuze van een framework beïnvloeden, en beantwoordt de vierde deelvraag.
 
 #### Analyse van Gemeenschappen
 De gemeenschappen rond frontend frameworks spelen een cruciale rol in hun evolutie en adoptie. Hier is een overzicht van de gemeenschappen van enkele populaire frameworks:
