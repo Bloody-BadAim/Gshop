@@ -145,6 +145,18 @@ export class ProductCataloguePage extends LitElement {
             
         }
 
+       .shopping-cart{
+        font-size: 1em; 
+            color: #ffffff; 
+            background-color: #3f51b5;
+            padding: 8px 12px; 
+            border-radius: 8px; 
+            display: inline-block;
+            font-weight: bold; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+            border: 2px solid #3f51b5; 
+       }
+
     
     `;
 
@@ -183,10 +195,14 @@ export class ProductCataloguePage extends LitElement {
                             <h3>${item.name}</h3>
                             <p>${item.description}</p>
                             <p><strong>€${item.price}</strong></p>
-                        </div>
+                            <button class="shopping-cart">       
+                             Add to cart
+                            </button>                       
+                         </div>
                     `
                 )}
             </div>
         `;
     }
+    
 }
