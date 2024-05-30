@@ -2,7 +2,7 @@ import { LitElement, html, css, TemplateResult, CSSResultGroup, nothing } from "
 import { customElement, state } from "lit/decorators.js";
 import { OrderItem } from "@shared/types/OrderItem";
 import { ProductService } from "../../services/ProductService";
-import "./Modal";
+
 
 @customElement("admin-page")
 export class AdminPage extends LitElement {
