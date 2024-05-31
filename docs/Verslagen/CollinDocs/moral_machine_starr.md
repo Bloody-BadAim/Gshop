@@ -6,4 +6,4 @@
 
 **Resultaat:** De ervaring was erg interessant. Ik ontdekte dat mijn beslissingen vaak overeenkwamen met die van de meerderheid van de gebruikers, maar soms ook afweken. De website gaf een samenvatting van mijn keuzes en vergeleek deze met die van anderen. Dit was erg inzichtelijk.
 
-**Reflectie:** De ervaring met de Moral Machine heeft mijn blik op ethische besluitvorming uitgebreid. De website is gebruiksvriendelijk en de scenario's zijn goed ontworpen. Hoewel ik tevreden was, denk ik dat toevoeging van wat meer gevarieerde en complexe scenario's in andere contexten de ervaring nog beter zou kunnen maken.
+**Reflectie:** De ervaring met de Moral Machine heeft mijn blik op ethische besluitvorming uitgebreid. De website is gebruiksvriendelijk en de scenario's zijn goed ontworpen. Ik denk dat de toevoeging van wat meer gevarieerde en complexe scenario's in andere contexten de ervaring nog beter had kunnen maken.
