@@ -240,95 +240,7 @@ a {
             <section class="check-out">
                 <h2 class="section-heading">Your Items</h2>
                 <!---------dit deleten na review---------->
-                <div class="product-card">
-                    <div class="card">
-
-                        <div class="img-box">
-                            <img src="/public/assets/productPhotos/8.png" alt="LucaStars Tote" width="100px" class="product-img">
-                        </div>
-
-                        <div class="detail">
-
-                            <h4 class="product-name">Oversized Hoodie</h4>
-
-                            <div class="product-description">Color: White</div>
-                            <div class="product-description">Size: Large</div>
-
-                            <div class="price">
-                                <span id="price">€65,00</span>
-
-
-                            </div>
-
-                            <div class="wrapper">
-
-                                <div class="product-qty">
-                                    <div class="big-btn">
-                                    <button id="decrement">
-                                        <ion-icon name="remove-outline"></ion-icon>
-                                    </button>
-
-                                    <span id="quantity">1</span>
-
-                                    <button id="increment">
-                                        <ion-icon name="add-outline"></ion-icon>
-                                    </button>
-                                </div>
-
-                                    
-                                </div>
-                            </div>
-                        </div>
-
-                        <button id="product-delete-btn">
-                            <ion-icon name="trash-outline"></ion-icon>
-                        </button>
-
-                    </div>
-                </div>
-
-                <div class="product-card">
-                    <div class="card">
-
-                        <div class="img-box">
-                            <img src="/public/assets/productPhotos/16.png" alt="LucaStars Mug" width="100px" class="product-img">
-                        </div>
-
-                        <div class="detail">
-
-                            <h4 class="product-name">Realm of Enigma | Chronicles of Time</h4>
-
-                            <div class="product-description">Genre: Adventure </div>
-
-                            <div class="price">
-                                <span id="price"> €60,00</span>
-                            </div>
-
-                            <div class="wrapper">
-
-                                <div class="product-qty">
-                                <div class="big-btn">
-                                    <button id="decrement">
-                                        <ion-icon name="remove-outline"></ion-icon>
-                                    </button>
-
-                                    <span id="quantity">1</span>
-
-                                    <button id="increment">
-                                        <ion-icon name="add-outline"></ion-icon>
-                                    </button>
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-
-                        <button id="product-delete-btn">
-                            <ion-icon name="trash-outline"></ion-icon>
-                        </button>
-
-                    </div>
-                </div>
+              
 
             </section>
 
@@ -341,21 +253,21 @@ a {
                     <div class="amount">
 
                         <div class="subtotal">
-                            <span>Subtotal</span> <span class="money-amount">€125,00</span>
+                            <span>Subtotal</span> 
                         </div>
 
                         <div class="subtotal">
-                            <span>Discount (20%)</span> <span class="money-amount" id="discount">- €25,00</span>
+                            <span>Discount (20%)</span> 
                         </div>
 
                         <div class="shipping">
 
-                            <span>Shipping</span> <span class="money-amount">€3,95</span>
+                            <span>Shipping</span>
                         </div>
 
                         <div class="total">
 
-                            <span>Total</span> <span class="money-amount">€103,95</span>
+                            <span>Total</span> 
                         </div>
                         
                         <div class="=wrapper-flex">
@@ -373,3 +285,4 @@ a {
         `;
     }
 }
+
