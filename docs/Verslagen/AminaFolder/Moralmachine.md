@@ -1,6 +1,6 @@
 **STARR**
 
-Situatie: Om mijn inzicht in ethische aspecten en maatschappelijke gevolgen te vergroten, heb ik een test gedaan op MoralMachine.net. Deze test was ontworpen om inzicht te krijgen in hoe mensen morele beslissingen maken, die door machine-intelligence (in dit geval zelfrijdende auto's) worden genomen. Hierbij werd je voorgesteld aan diverse ethische dilemma’s; zoals het kiezen tussen het leven van twee passagiers of vijf voetgangers.  
+**Situatie:** Om mijn inzicht in ethische aspecten en maatschappelijke gevolgen te vergroten, heb ik een test gedaan op MoralMachine.net. Deze test was ontworpen om inzicht te krijgen in hoe mensen morele beslissingen maken, die door machine-intelligence (in dit geval zelfrijdende auto's) worden genomen. Hierbij werd je voorgesteld aan diverse ethische dilemma’s; zoals het kiezen tussen het leven van twee passagiers of vijf voetgangers.  
 
 **Taak:** Mijn taak was om als observeerder enkele dilemma’s te beoordelen en te kiezen welke uitkomsten ik acceptabeler vond.
 
