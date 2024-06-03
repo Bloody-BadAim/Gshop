@@ -1,3 +1,4 @@
+
 import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { ProductService } from "../../services/ProductService";
@@ -29,6 +30,7 @@ export class CartPage extends LitElement {
         const items: { productId: string; quantity: number }[] = CartService.getCartItems();
         const productPromises: Promise<CartItem>[] = items.map(async (item) => {
             const product: any = await this.productService.getProduct(Number(item.productId));
+            product.imageUrl = `../../public/assets/productPhotos/${product.id}.png`;
             return { ...item, product };
         });
 
@@ -47,21 +49,21 @@ export class CartPage extends LitElement {
             color: inherit;
             text-decoration: none;
         }
-        .navlinks{
+        .navlinks {
             color: #666666;
             cursor: pointer;
         }
-        
-        .navlinks ion-icon{
+
+        .navlinks ion-icon {
             font-size: large;
-            margin-left: 1px; 
-            vertical-align: middle; 
+            margin-left: 1px;
+            vertical-align: middle;
         }
-        
-        #navlink{
+
+        #navlink {
             color: #9e9e9e;
         }
-        
+
         .container {
             max-width: 1440px;
             min-height: 100vh;
@@ -89,7 +91,8 @@ export class CartPage extends LitElement {
             padding: 20px 60px;
             gap: 20px;
         }
-        .check-out, .order-summary {
+        .check-out,
+        .order-summary {
             padding: 20px;
             border: 1px solid #E0E0E0;
             border-radius: 8px;
@@ -152,7 +155,8 @@ export class CartPage extends LitElement {
             padding: 8px;
             border-radius: 62px;
         }
-        #increment, #decrement {
+        #increment,
+        #decrement {
             border: none;
             background: none;
             cursor: pointer;
@@ -211,9 +215,9 @@ export class CartPage extends LitElement {
 
     protected render(): TemplateResult {
         return html`
-        <div class="navlinks">
-        <a href="./" id="navlink">Home</a> <ion-icon name="chevron-forward-outline"></ion-icon> Cart
-         </div>
+            <div class="navlinks">
+                <a href="./" id="navlink">Home</a> <ion-icon name="chevron-forward-outline"></ion-icon> Cart
+            </div>
             <div class="container">
                 <h1 class="heading">
                     <ion-icon name="cart-outline"></ion-icon>
@@ -237,54 +241,55 @@ export class CartPage extends LitElement {
                                                     <div class="price">€${item.product.price}</div>
                                                     <div class="wrapper">
                                                         <div class="product-qty">
-                                                            <div class="big-btn">
-                                                                <button id="decrement">
-                                                                    <ion-icon name="remove-outline"></ion-icon>
-                                                                </button>
-                                                                <span id="quantity">${item.quantity}</span>
-                                                                <button id="increment">
-                                                                    <ion-icon name="add-outline"></ion-icon>
-                                                                </button>
-                                                            </div>
-                                                        </div>
+                                                        <div class="big-btn">
+                                                        <button id="decrement">
+                                                            <ion-icon name="remove-outline"></ion-icon>
+                                                        </button>
+                                                        <span id="quantity">${item.quantity}</span>
+                                                        <button id="increment">
+                                                            <ion-icon name="add-outline"></ion-icon>
+                                                        </button>
                                                     </div>
                                                 </div>
-                                                <button id="product-delete-btn">
-                                                    <ion-icon name="trash-outline"></ion-icon>
-                                                </button>
                                             </div>
                                         </div>
-                                    `
-                                )}
-                            `}
-                    </section>
-                    <section class="order-summary">
-                        <h2 class="section-heading">Order Summary</h2>
-                        <div class="wrapper">
-                            <div class="amount">
-                                <div class="subtotal">
-                                    <span>Subtotal</span> <span class="money-amount"></span>
+                                        <button id="product-delete-btn">
+                                            <ion-icon name="trash-outline"></ion-icon>
+                                        </button>
+                                    </div>
                                 </div>
-                                <div class="discount">
-                                    <span>Discount</span> <span class="money-amount" id="discount"></span>
-                                </div>
-                                <div class="shipping">
-                                    <span>Shipping</span> <span class="money-amount"></span>
-                                </div>
-                                <div class="total">
-                                    <span>Total</span> <span class="money-amount"></span>
-                                </div>
-                                <div class="wrapper-flex">
-                                    <input type="text" class="input-default" placeholder="Add promo code">
-                                    <button class="btn-outline">Apply</button>
-                                </div>
-                            </div>
-                            <br>
-                            <button class="btn-checkout">Go to Checkout <ion-icon id="arrow-btn" name="arrow-forward-outline"></ion-icon></button>
+                            `
+                        )}
+                    `}
+            </section>
+            <section class="order-summary">
+                <h2 class="section-heading">Order Summary</h2>
+                <div class="wrapper">
+                    <div class="amount">
+                        <div class="subtotal">
+                            <span>Subtotal</span> <span class="money-amount"></span>
                         </div>
-                    </section>
+                        <div class="discount">
+                            <span>Discount</span> <span class="money-amount" id="discount"></span>
+                        </div>
+                        <div class="shipping">
+                            <span>Shipping</span> <span class="money-amount"></span>
+                        </div>
+                        <div class="total">
+                            <span>Total</span> <span class="money-amount"></span>
+                        </div>
+                        <div class="wrapper-flex">
+                            <input type="text" class="input-default" placeholder="Add promo code">
+                            <button class="btn-outline">Apply</button>
+                        </div>
+                    </div>
+                    <br>
+                    <button class="btn-checkout">Go to Checkout <ion-icon id="arrow-btn" name="arrow-forward-outline"></ion-icon></button>
                 </div>
-            </div>
-        `;
-    }
+            </section>
+        </div>
+    </div>
+`;
 }
+}
+
