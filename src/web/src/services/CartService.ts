@@ -28,4 +28,10 @@ export class CartService {
         }
         return [];
     }
+
+    public static removeItem(productId: string): void {
+        const cartItems: CartItem[] = this.getCartItems();
+        const updatedCartItems: CartItem[] = cartItems.filter(item => item.productId !== productId);
+        localStorage.setItem(this.CART_KEY, JSON.stringify(updatedCartItems));
+    }
 }

@@ -1,4 +1,3 @@
-
 import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { ProductService } from "../../services/ProductService";
@@ -36,6 +35,11 @@ export class CartPage extends LitElement {
 
         this.cartItems = await Promise.all(productPromises);
         this.isLoading = false;
+    }
+
+    private handleDelete(productId: string): void {
+        CartService.removeItem(productId);
+        this.cartItems = this.cartItems.filter(item => item.productId !== productId);
     }
 
     public static styles = css`
@@ -238,58 +242,57 @@ export class CartPage extends LitElement {
                                                 </div>
                                                 <div class="detail">
                                                     <h4 class="product-name">${item.product.name}</h4>
-                                                    <div class="price">€${item.product.price}</div>
+                                                    <div class="price">€${item.product.price * item.quantity}</div>
                                                     <div class="wrapper">
                                                         <div class="product-qty">
-                                                        <div class="big-btn">
-                                                        <button id="decrement">
-                                                            <ion-icon name="remove-outline"></ion-icon>
-                                                        </button>
-                                                        <span id="quantity">${item.quantity}</span>
-                                                        <button id="increment">
-                                                            <ion-icon name="add-outline"></ion-icon>
-                                                        </button>
+                                                            <div class="big-btn">
+                                                                <button id="decrement">
+                                                                    <ion-icon name="remove-outline"></ion-icon>
+                                                                </button>
+                                                                <span id="quantity">${item.quantity}</span>
+                                                                <button id="increment">
+                                                                    <ion-icon name="add-outline"></ion-icon>
+                                                                </button>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
+                                                <button id="product-delete-btn" @click="${(): void => this.handleDelete(item.productId)}">
+                                                    <ion-icon name="trash-outline"></ion-icon>
+                                                </button>
                                             </div>
                                         </div>
-                                        <button id="product-delete-btn">
-                                            <ion-icon name="trash-outline"></ion-icon>
-                                        </button>
-                                    </div>
+                                    `
+                                )}
+                            `}
+                    </section>
+                    <section class="order-summary">
+                        <h2 class="section-heading">Order Summary</h2>
+                        <div class="wrapper">
+                            <div class="amount">
+                                <div class="subtotal">
+                                    <span>Subtotal</span> <span class="money-amount"></span>
                                 </div>
-                            `
-                        )}
-                    `}
-            </section>
-            <section class="order-summary">
-                <h2 class="section-heading">Order Summary</h2>
-                <div class="wrapper">
-                    <div class="amount">
-                        <div class="subtotal">
-                            <span>Subtotal</span> <span class="money-amount"></span>
+                                <div class="discount">
+                                    <span>Discount</span> <span class="money-amount" id="discount"></span>
+                                </div>
+                                <div class="shipping">
+                                    <span>Shipping</span> <span class="money-amount"></span>
+                                </div>
+                                <div class="total">
+                                    <span>Total</span> <span class="money-amount"></span>
+                                </div>
+                                <div class="wrapper-flex">
+                                    <input type="text" class="input-default" placeholder="Add promo code">
+                                    <button class="btn-outline">Apply</button>
+                                </div>
+                            </div>
+                            <br>
+                            <button class="btn-checkout">Go to Checkout <ion-icon id="arrow-btn" name="arrow-forward-outline"></ion-icon></button>
                         </div>
-                        <div class="discount">
-                            <span>Discount</span> <span class="money-amount" id="discount"></span>
-                        </div>
-                        <div class="shipping">
-                            <span>Shipping</span> <span class="money-amount"></span>
-                        </div>
-                        <div class="total">
-                            <span>Total</span> <span class="money-amount"></span>
-                        </div>
-                        <div class="wrapper-flex">
-                            <input type="text" class="input-default" placeholder="Add promo code">
-                            <button class="btn-outline">Apply</button>
-                        </div>
-                    </div>
-                    <br>
-                    <button class="btn-checkout">Go to Checkout <ion-icon id="arrow-btn" name="arrow-forward-outline"></ion-icon></button>
+                    </section>
                 </div>
-            </section>
-        </div>
-    </div>
-`;
+            </div>
+        `;
+    }
 }
-}
-
