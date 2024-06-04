@@ -27,7 +27,7 @@ export class CartPage extends LitElement {
     private async fetchCartItems(): Promise<void> {
         this.isLoading = true;
         const items: { productId: string; quantity: number }[] = CartService.getCartItems();
-        const productPromises: Promise<CartItem>[] = items.map(async (item) => {
+        const productPromises: Promise<CartItem>[] = items.map(async (item: { productId: string; quantity: number }): Promise<CartItem> => {
             const product: any = await this.productService.getProduct(Number(item.productId));
             product.imageUrl = `../../public/assets/productPhotos/${product.id}.png`;
             return { ...item, product };
@@ -39,7 +39,18 @@ export class CartPage extends LitElement {
 
     private handleDelete(productId: string): void {
         CartService.removeItem(productId);
-        this.cartItems = this.cartItems.filter(item => item.productId !== productId);
+        this.cartItems = this.cartItems.filter((item: CartItem) => item.productId !== productId);
+    }
+
+    private handleQuantityChange(productId: string, newQuantity: number): void {
+        if (newQuantity <= 0) {
+            this.handleDelete(productId);
+        } else {
+            CartService.updateItemQuantity(productId, newQuantity);
+            this.cartItems = this.cartItems.map((item: CartItem) =>
+                item.productId === productId ? { ...item, quantity: newQuantity } : item
+            );
+        }
     }
 
     public static styles = css`
@@ -53,6 +64,7 @@ export class CartPage extends LitElement {
             color: inherit;
             text-decoration: none;
         }
+
         .navlinks {
             color: #666666;
             cursor: pointer;
@@ -75,6 +87,7 @@ export class CartPage extends LitElement {
             display: flex;
             flex-direction: column;
         }
+
         .heading {
             font-size: 28px;
             font-weight: 600;
@@ -85,16 +98,19 @@ export class CartPage extends LitElement {
             align-items: center;
             gap: 20px;
         }
+
         .heading ion-icon {
             font-size: 40px;
             color: #FFC633;
         }
+
         .main-content {
             display: flex;
             flex-wrap: wrap;
             padding: 20px 60px;
             gap: 20px;
         }
+
         .check-out,
         .order-summary {
             padding: 20px;
@@ -105,43 +121,52 @@ export class CartPage extends LitElement {
             flex: 1;
             margin-bottom: 20px;
         }
+
         .check-out {
             flex: 1;
         }
+
         .order-summary {
             max-width: 600px;
             max-height: 400px;
         }
+
         .product-card {
             display: flex;
             align-items: center;
             border-bottom: 1px solid #E0E0E0;
             padding: 20px;
         }
+
         .product-card .card {
             display: flex;
             align-items: center;
             justify-content: space-between;
             width: 100%;
         }
+
         .product-card .img-box {
             margin-right: 20px;
         }
+
         .product-card .detail {
             flex: 1;
             display: flex;
             flex-direction: column;
         }
+
         .product-card .price {
             margin-top: 8px;
             font-weight: bold;
         }
+
         .product-card .product-qty {
             display: flex;
             align-items: center;
             justify-content: flex-end;
             flex: 1;
         }
+
         .product-card #product-delete-btn {
             align-self: flex-start;
             border: none;
@@ -150,37 +175,45 @@ export class CartPage extends LitElement {
             font-size: larger;
             cursor: pointer;
         }
+
         .product-description {
             font-weight: lighter;
             font-size: smaller;
         }
+
         .big-btn {
             background-color: #f0f0f0;
             padding: 8px;
             border-radius: 62px;
         }
+
         #increment,
         #decrement {
             border: none;
             background: none;
             cursor: pointer;
         }
+
         .amount {
             color: #666666;
         }
+
         .total {
             color: black;
             margin-bottom: 15px;
         }
+
         .money-amount {
             color: black;
             display: flex;
             align-items: center;
             justify-content: flex-end;
         }
+
         #discount {
             color: crimson;
         }
+
         .btn-checkout {
             padding: 20px 40%;
             background-color: #373E98;
@@ -189,16 +222,19 @@ export class CartPage extends LitElement {
             border-radius: 62px;
             cursor: pointer;
         }
+
         .btn-checkout ion-icon {
             font-size: large;
             margin-left: 1px;
             vertical-align: middle;
         }
+
         .input-default {
             padding: 10px 25%;
             border: 1px solid;
             border-radius: 62px;
         }
+
         .btn-outline {
             padding: 10px 10%;
             background-color: #373E98;
@@ -207,9 +243,11 @@ export class CartPage extends LitElement {
             border-radius: 62px;
             cursor: pointer;
         }
+
         .shipping {
             border-bottom: 1px solid #E0E0E0;
         }
+
         @media only screen and (max-width: 768px) {
             .main-content {
                 flex-direction: column;
@@ -233,38 +271,38 @@ export class CartPage extends LitElement {
                         ${this.isLoading
                             ? html`<p>Loading...</p>`
                             : html`
-                                ${this.cartItems.map(
-                                    (item) => html`
-                                        <div class="product-card">
-                                            <div class="card">
-                                                <div class="img-box">
-                                                    <img src="${item.product.imageUrl}" alt="${item.product.name}" width="80px" class="product-img">
-                                                </div>
-                                                <div class="detail">
-                                                    <h4 class="product-name">${item.product.name}</h4>
-                                                    <div class="price">€${item.product.price * item.quantity}</div>
-                                                    <div class="wrapper">
-                                                        <div class="product-qty">
-                                                            <div class="big-btn">
-                                                                <button id="decrement">
-                                                                    <ion-icon name="remove-outline"></ion-icon>
-                                                                </button>
-                                                                <span id="quantity">${item.quantity}</span>
-                                                                <button id="increment">
-                                                                    <ion-icon name="add-outline"></ion-icon>
-                                                                </button>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <button id="product-delete-btn" @click="${(): void => this.handleDelete(item.productId)}">
-                                                    <ion-icon name="trash-outline"></ion-icon>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    `
-                                )}
-                            `}
+                                  ${this.cartItems.map(
+                                      (item: CartItem) => html`
+                                          <div class="product-card">
+                                              <div class="card">
+                                                  <div class="img-box">
+                                                      <img src="${item.product.imageUrl}" alt="${item.product.name}" width="80px" class="product-img">
+                                                  </div>
+                                                  <div class="detail">
+                                                      <h4 class="product-name">${item.product.name}</h4>
+                                                      <div class="price">€${item.product.price * item.quantity}</div>
+                                                      <div class="wrapper">
+                                                          <div class="product-qty">
+                                                              <div class="big-btn">
+                                                                  <button id="decrement" @click="${(): void => this.handleQuantityChange(item.productId, item.quantity - 1)}">
+                                                                      <ion-icon name="remove-outline"></ion-icon>
+                                                                  </button>
+                                                                  <span id="quantity">${item.quantity}</span>
+                                                                  <button id="increment" @click="${(): void => this.handleQuantityChange(item.productId, item.quantity + 1)}">
+                                                                      <ion-icon name="add-outline"></ion-icon>
+                                                                  </button>
+                                                              </div>
+                                                          </div>
+                                                      </div>
+                                                  </div>
+                                                  <button id="product-delete-btn" @click="${(): void => this.handleDelete(item.productId)}">
+                                                      <ion-icon name="trash-outline"></ion-icon>
+                                                  </button>
+                                              </div>
+                                          </div>
+                                      `
+                                  )}
+                              `}
                     </section>
                     <section class="order-summary">
                         <h2 class="section-heading">Order Summary</h2>
@@ -274,7 +312,7 @@ export class CartPage extends LitElement {
                                     <span>Subtotal</span> <span class="money-amount"></span>
                                 </div>
                                 <div class="discount">
-                                    <span>Discount</span> <span class="money-amount" id="discount"></span>
+                                    <span>Discount</span> <span class="money-amount" id="discount></span>
                                 </div>
                                 <div class="shipping">
                                     <span>Shipping</span> <span class="money-amount"></span>

@@ -29,9 +29,18 @@ export class CartService {
         return [];
     }
 
+    public static updateItemQuantity(productId: string, quantity: number): void {
+        const cart: CartItem[] = this.getCartItems();
+        const item: CartItem | undefined = cart.find((item: CartItem) => item.productId === productId);
+        if (item) {
+            item.quantity = quantity;
+            localStorage.setItem(this.CART_KEY, JSON.stringify(cart));
+        }
+    }
+
     public static removeItem(productId: string): void {
-        const cartItems: CartItem[] = this.getCartItems();
-        const updatedCartItems: CartItem[] = cartItems.filter(item => item.productId !== productId);
-        localStorage.setItem(this.CART_KEY, JSON.stringify(updatedCartItems));
+        const cart: CartItem[] = this.getCartItems();
+        const updatedCart: CartItem[] = cart.filter((item: CartItem) => item.productId !== productId);
+        localStorage.setItem(this.CART_KEY, JSON.stringify(updatedCart));
     }
 }
