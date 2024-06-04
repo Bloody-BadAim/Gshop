@@ -303,34 +303,35 @@ export class CartPage extends LitElement {
                                       `
                                   )}
                               `}
-                    </section>
-                    <section class="order-summary">
-                        <h2 class="section-heading">Order Summary</h2>
-                        <div class="wrapper">
-                            <div class="amount">
-                                <div class="subtotal">
-                                    <span>Subtotal</span> <span class="money-amount"></span>
-                                </div>
-                                <div class="discount">
-                                    <span>Discount</span> <span class="money-amount" id="discount></span>
-                                </div>
-                                <div class="shipping">
-                                    <span>Shipping</span> <span class="money-amount"></span>
-                                </div>
-                                <div class="total">
-                                    <span>Total</span> <span class="money-amount"></span>
-                                </div>
-                                <div class="wrapper-flex">
-                                    <input type="text" class="input-default" placeholder="Add promo code">
-                                    <button class="btn-outline">Apply</button>
-                                </div>
-                            </div>
-                            <br>
-                            <button class="btn-checkout">Go to Checkout <ion-icon id="arrow-btn" name="arrow-forward-outline"></ion-icon></button>
-                        </div>
-                    </section>
-                </div>
-            </div>
-        `;
-    }
-}
+                              </section>
+                              <section class="order-summary">
+                                  <h2 class="section-heading">Order Summary</h2>
+                                  <div class="wrapper">
+                                      <div class="amount">
+                                          <div class="subtotal">
+                                              <span>Subtotal</span> <span class="money-amount"></span>
+                                          </div>
+                                          <div class="discount">
+                                              <span>Discount</span> <span class="money-amount" id="discount"></span>
+                                          </div>
+                                          <div class="shipping">
+                                              <span>Shipping</span> <span class="money-amount"></span>
+                                          </div>
+                                          <div class="total">
+                                              <span>Total</span> <span class="money-amount"></span>
+                                          </div>
+                                          <div class="wrapper-flex">
+                                              <input type="text" class="input-default" placeholder="Add promo code">
+                                              <button class="btn-outline">Apply</button>
+                                          </div>
+                                      </div>
+                                      <br>
+                                      <button class="btn-checkout">Go to Checkout <ion-icon id="arrow-btn" name="arrow-forward-outline"></ion-icon></button>
+                                  </div>
+                              </section>
+                          </div>
+                      </div>
+                  `;
+              }
+          }
+          
