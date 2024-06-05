@@ -49,11 +49,11 @@ export class ProductController {
     }
     /**
      * Fetches all products from the database.
-     * @param req {Request} - The request object.
+     * @param _req {Request} - The request object.
      * @param res {Response} - The response object.
      * @returns {Promise<void>}
      */
-    public async fetchAllProducts(req: Request, res: Response, categoryId?: "1" | "2"): Promise<void> {
+    public async fetchAllProducts(_req: Request, res: Response, categoryId?: "1" | "2"): Promise<void> {
         let connection: any = null;
 
         try {

@@ -280,41 +280,6 @@ export class Root extends LitElement {
     `;
 @state()
 private _merchItems: MerchItem[] = [
-    {
-        id: 5,
-        name: "Luca hat",
-       
-        price: 5.50,
-        categoryId: 2,
-        
-       
-    }, 
-     {
-        id: 6,
-        name: "Luca shirt",
-        
-        price: 12,
-        categoryId: 2,
-        
-       
-    }, 
-     {
-        id: 7,
-        name: "Fitted Joggers",
-        
-        price:35.50,
-        categoryId: 2,
-       
-    } ,
-     {
-        id: 8,
-        name: "Oversized hoodie",
-        
-        price: 65.00,
-        categoryId: 2,
-        
-    }
-
    
 ];
     @state()
@@ -326,38 +291,7 @@ private _merchItems: MerchItem[] = [
     @state()
     private _orderItems: OrderItem[] = [
      
-        {
-            id: 4,
-            name: "Helldiverss",
-            description: "",
-            price: 21,
-            imageURLs: [""],
-            categoryId: 0,
-        },
-        {
-            id: 17,
-            name: "Lost in Dissonance",
-            description: "",
-            price: 70,
-            imageURLs: [""],
-            categoryId: 0,
-        },
-        {
-            id: 19,
-            name: "Bomb squad",
-            description: "",
-            price: 78,
-            imageURLs: [""],
-            categoryId: 0,
-        },
-        {
-            id: 15,
-            name: "Tanner de Virus Scanner",
-            description: "",
-            price: 65,
-            imageURLs: [""],
-            categoryId: 0,
-        },
+       
     ];
 
     @state()
@@ -380,11 +314,8 @@ private _merchItems: MerchItem[] = [
 
     public async connectedCallback(): Promise<void> {
         super.connectedCallback();
-<<<<<<< HEAD
         await this.fetchProducts();
-=======
         this.loadCartFromSession();
->>>>>>> d95a7981346bda532929809312805bb05e9ab8e4
         await this.getWelcome();
         this._getUserLoggedInStatus();
     }
@@ -610,11 +541,13 @@ private _merchItems: MerchItem[] = [
         
             const merchandise = data.filter(item => item.categoryName === "Merchandise");
             const games = data.filter(item => item.categoryName === "Games");
+            
+            const topgames = games.sort((a, b) => parseFloat(b.price) - parseFloat(a.price)).slice(0, 4);
     
             const topMerchandise = merchandise.sort((a, b) => parseFloat(b.price) - parseFloat(a.price)).slice(0, 4);
 
             this._merchItems = topMerchandise;
-            this._orderItems = games;
+            this._orderItems = topgames;
             this.requestUpdate();
         } catch (error) {
             console.error('Error fetching products:', error);
@@ -628,15 +561,14 @@ private _merchItems: MerchItem[] = [
     private renderHome(): TemplateResult {
     const orderItems: TemplateResult[] = this._orderItems.map((e) => this.renderOrderItem(e));
     const _m: TemplateResult[] = this._merchItems.map((e) => this.renderOrderItem(e));
-
-    console.log('Order items:', this._orderItems); // Log the order items
-    console.log('Merchandise items:', this._merchItems);
+// console.log("edsvcvdx");
+//     console.log('Order items:', this._orderItems); // Log the order items
+//     console.log('Merchandise items:', this._merchItems);
         if (orderItems.length === 0) {
         }
         const merchItems: TemplateResult[] = this._merchItems.map((e) => this.renderOrderItem(e));
     
-                if (orderItems.length === 0) {
-                }
+                
 
 
 //         const data: any = this._productService.getProduct(this.currentProductId);
@@ -706,7 +638,7 @@ x            </header>
                 <div class="item-image"><img src="${imgSrc}" alt="${orderItem.name}" /></div>
                 <div class="item-details">
                     <h2>${orderItem.name}</h2>
-                    <p>${orderItem.description}</p>
+                    
                     <p class="price">€${orderItem.price}</p>
                     ${this._isLoggedIn
                         ? html`<button
