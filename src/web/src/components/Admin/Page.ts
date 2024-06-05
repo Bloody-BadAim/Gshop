@@ -3,6 +3,7 @@ import { customElement, state } from "lit/decorators.js";
 import { OrderItem } from "@shared/types/OrderItem";
 import { ProductService } from "../../services/ProductService";
 import "./modal";
+import "./csv-import-modal";
 
 @customElement("admin-page")
 export class AdminPage extends LitElement {
@@ -11,6 +12,9 @@ export class AdminPage extends LitElement {
 
     @state()
     private isModalOpen: boolean = false;
+
+    @state()
+    private isCsvModalOpen: boolean = false;
 
     @state()
     private productToEdit: OrderItem | null = null;
@@ -71,13 +75,13 @@ export class AdminPage extends LitElement {
         .addbutton:focus {
             background-color: #4a4fbf;
         }
-       
+
         .editButton:hover,
         .editButton:focus {
             background-color: #bfbd4a;
         }
-        .deleteButton{
-        display: inline-flex;
+        .deleteButton {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             padding: 10px 20px;
@@ -100,14 +104,16 @@ export class AdminPage extends LitElement {
         }
 
         .button-container {
+            margin-bottom: 1rem;
             display: flex;
+            gap: 1rem;
             justify-content: center;
             width: 100%;
             margin-top: 20px;
-            margin-bottom:10px;
+            margin-bottom: 10px;
         }
-        h1{
-            text-align:center;
+        h1 {
+            text-align: center;
         }
     `;
 
@@ -134,6 +140,10 @@ export class AdminPage extends LitElement {
         this.isModalOpen = true;
     }
 
+    private openCsvImportModal(): void {
+        this.isCsvModalOpen = true;
+    }
+
     private async handleSaveProduct(event: CustomEvent): Promise<void> {
         const product: OrderItem = event.detail as OrderItem;
         if (product.id) {
@@ -144,6 +154,7 @@ export class AdminPage extends LitElement {
         this.isModalOpen = false;
         void this.loadOrderItems();
     }
+
     private async handleDeleteProduct(productId: number): Promise<void> {
         const confirmed: boolean = window.confirm("Are you sure you want to delete this product?");
         if (confirmed) {
@@ -154,6 +165,7 @@ export class AdminPage extends LitElement {
 
     private closeModal(): void {
         this.isModalOpen = false;
+        this.isCsvModalOpen = false;
     }
 
     protected render(): TemplateResult {
@@ -161,17 +173,34 @@ export class AdminPage extends LitElement {
             <h1>All Products</h1>
             <div class="button-container">
                 <button class="addbutton" @click="${this.openModalForNewProduct}">Add product</button>
+                <button class="addbutton" @click="${this.openCsvImportModal}">Import CSV file</button>
             </div>
             <div class="product-grid">
                 ${this.orderItems.map(
                     (item) => html`
                         <div class="product-card">
-                            <img class="product-image" src="/assets/productPhotos/${item.id}.png" alt="${item.name}" />
+                            <img
+                                class="product-image"
+                                src="${item.external_product_image_url
+                                    ? item.external_product_image_url
+                                    : `../../public/assets/productPhotos/${item.id}.png`}"
+                                alt="${item.name}"
+                            />
                             <h3>${item.name}</h3>
                             <p>${item.description}</p>
                             <p><strong>€${item.price}</strong></p>
-                            <button class="editButton" @click="${(): void => this.openModalForEditProduct(item)}">Edit</button>
-                            <button class="deleteButton" @click="${(): Promise<void> => this.handleDeleteProduct(item.id)}">Delete</button>
+                            <button
+                                class="editButton"
+                                @click="${(): void => this.openModalForEditProduct(item)}"
+                            >
+                                Edit
+                            </button>
+                            <button
+                                class="deleteButton"
+                                @click="${(): Promise<void> => this.handleDeleteProduct(item.id)}"
+                            >
+                                Delete
+                            </button>
                         </div>
                     `
                 )}
@@ -183,6 +212,16 @@ export class AdminPage extends LitElement {
                               .product="${this.productToEdit}"
                               @save-product="${this.handleSaveProduct}"
                           ></product-modal>
+                      </modal-component>
+                  `
+                : nothing}
+            ${this.isCsvModalOpen
+                ? html`
+                      <modal-component ?open="${this.isCsvModalOpen}" @modal-closed="${this.closeModal}">
+                          <csv-import-modal
+                              .loadOrderItems="${this.loadOrderItems.bind(this)}"
+                              ?open="${this.isCsvModalOpen}"
+                          ></csv-import-modal>
                       </modal-component>
                   `
                 : nothing}

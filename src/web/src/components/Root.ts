@@ -64,7 +64,7 @@ export class Root extends LitElement {
             display: block; /* Verander dit in 'block' als '.order-item' de container is voor individuele items */
             text-align: center; /* Dit zal de 'Shop Now' knop centreren */
             background-color: white;
-
+            border: 8px solid black;
             border-radius: 20px;
             padding: 70px;
             margin: 70px auto; /* Dit zorgt ervoor dat '.order-item' gecentreerd wordt als het een block-level element is */

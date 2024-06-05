@@ -5,5 +5,6 @@ export type OrderItem = {
     description?: string;
     price: any;
     imageURLs?: string[];
-    categoryId:number;
+    categoryId: number;
+    external_product_image_url: string | null;
 };

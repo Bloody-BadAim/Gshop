@@ -1,8 +1,14 @@
 /* eslint-disable @typescript-eslint/no-misused-promises */
+/* eslint-disable @typescript-eslint/no-misused-promises */
 import { Router } from "express";
 import { UserController } from "./controllers/UserController";
 import { ProductController } from "./controllers/ProductController";
-// import { OrderItemController } from "./controllers/OrderItemController";
+// // import { OrderItemController } from "./controllers/OrderItemController";
+import { handleTokenBasedAuthentication } from "./middlewares/authenticationMiddleware";
+import multer from "multer";
+
+const storage = multer.memoryStorage();
+const upload = multer({ storage: storage });
 import { handleTokenBasedAuthentication } from "./middlewares/authenticationMiddleware";
 
 export const router: Router = Router();
@@ -22,7 +28,6 @@ router.post("/users/login", userController.login.bind(userController));
 router.get("/users/hello", handleTokenBasedAuthentication, userController.hello.bind(userController));
 // router.post("/users/cart/:id", handleTokenBasedAuthentication, userController.addOrderItemToCart.bind(userController));
 router.get("/users/logout", userController.logout.bind(userController));
-
 
 // Product routes
 router.post("/products", (req, res, next) => {
@@ -49,7 +54,14 @@ router.get("/product/:id", async (req, res, next): Promise<void> => {
 router.delete("/products/:id", (req, res, next) => {
     productController.deleteProduct(req, res).catch(next);
 });
+
 router.put("/products/:id", (req, res, next) => {
     productController.updateProductDetails(req, res).catch(next);
 });
+
+// CSV Import route
+router.post("/products/import-csv", upload.single("file"), (req, res, next) => {
+    productController.importCsv(req, res).catch(next);
+});
+
 export default router;

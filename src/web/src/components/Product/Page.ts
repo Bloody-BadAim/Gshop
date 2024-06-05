@@ -1,6 +1,7 @@
 import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { ProductService } from "../../services/ProductService";
+import { CartService } from "../../services/CartService";
 
 @customElement("product-page")
 export class ProductPage extends LitElement {
@@ -50,7 +51,9 @@ export class ProductPage extends LitElement {
             this.price = Number(data.price);
             this.description = data.description;
             this.title = data.name;
-            this.imageUrl = `../../public/assets/productPhotos/${data.id}.png`;
+            this.imageUrl = data.external_product_image_url
+                ? data.external_product_image_url
+                : `../../public/assets/productPhotos/${data.id}.png`;
             this.productType = data.categoryName;
             this.demoLink = data.demo_link;
 
@@ -333,10 +336,10 @@ export class ProductPage extends LitElement {
                             <div id="order-container">
                                 <div class="quantity-container">
                                     <button @click="${this.decreaseQuantity}">-</button>
-                                    <input type="number" value="1" min="1" />
+                                    <input id="quantity" type="number" value="1" min="1" />
                                     <button @click="${this.increaseQuantity}">+</button>
                                 </div>
-                                <button class="button">Add to Cart</button>
+                                <button @click="${this.addToCart}" class="button">Add to Cart</button>
                             </div>
                         </div>
                     </div>
@@ -389,5 +392,18 @@ export class ProductPage extends LitElement {
         if (input) {
             input.valueAsNumber += 1;
         }
+    }
+
+    private addToCart(): void {
+        console.log("ADD TO CART");
+        const input: HTMLInputElement | null | undefined = this.shadowRoot?.querySelector("#quantity");
+        console.log(input);
+        if (input) {
+            const quantity: number = input.valueAsNumber;
+            CartService.addItemToCart(this.currentProductId.toString(), quantity);
+            console.log(`Added product ${this.currentProductId} with quantity ${quantity} to cart.`);
+        }
+
+        console.log(CartService.getCartItems());
     }
 }

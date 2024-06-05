@@ -224,7 +224,9 @@ export class ProductCataloguePage extends LitElement {
                         >
                             <img
                                 class="product-image"
-                                src="../../public/assets/productPhotos/${item.id}.png"
+                                src="${item.external_product_image_url
+                                    ? item.external_product_image_url
+                                    : `../../public/assets/productPhotos/${item.id}.png`}"
                                 alt="${item.name}"
                             />
                             <h3>${item.name}</h3>
