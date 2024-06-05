@@ -195,8 +195,11 @@ export class ProductCataloguePage extends LitElement {
                             <h3>${item.name}</h3>
                             <p>${item.description}</p>
                             <p><strong>€${item.price}</strong></p>
-                            <button class="shopping-cart">       
-                             Add to cart
+                            <button class="shopping-cart" 
+                             @click=${(): void => {
+                            this.switchPage(RouterPage.CartPage);
+                        }}>       
+                            Add to cart
                             </button>                       
                          </div>
                     `
