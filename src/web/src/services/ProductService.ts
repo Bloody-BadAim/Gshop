@@ -82,6 +82,28 @@ export class ProductService {
 
         return response.json();
     }
+
+    public async uploadCsvFile(file: File): Promise<void> {
+        const token: string | undefined = tokenService.getToken();
+        const formData: any = new FormData();
+        formData.append("file", file);
+
+        const response: Response = await fetch(`${viteConfiguration.API_URL}products/import-csv`, {
+            method: "POST",
+            headers: {
+                Authorization: token ? `Bearer ${token}` : "",
+            },
+            body: formData,
+        });
+
+        if (!response.ok) {
+            console.error("Failed to upload CSV file", response);
+            throw new Error("Failed to upload CSV file");
+        }
+
+        console.log("CSV file uploaded successfully");
+    }
+
     public async deleteProduct(productId: number): Promise<void> {
         const token: string | undefined = tokenService.getToken();
         const response: Response = await fetch(`${viteConfiguration.API_URL}products/${productId}`, {

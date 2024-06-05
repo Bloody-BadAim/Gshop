@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { getConnection, queryDatabase } from "../services/databaseService";
+import csv from "csv-parser";
 
 export type ProductFormResult = {
     name: string;
@@ -169,5 +170,77 @@ export class ProductController {
                 await connection.release();
             }
         }
+    }
+
+    /**
+     * Imports products from a CSV file.
+     * @param req {Request} - The request object, containing the CSV file.
+     * @param res {Response} - The response object.
+     * @returns {Promise<void>}
+     */
+    public async importCsv(req: Request, res: Response): Promise<void> {
+        if (!req.file) {
+            res.status(400).send("No file uploaded.");
+            return;
+        }
+
+        const products: any[] = [];
+        const stream = require("stream");
+        const bufferStream = new stream.PassThrough();
+        bufferStream.end(req.file.buffer);
+
+        bufferStream
+            .pipe(csv())
+            .on("data", (row: any) => {
+                products.push(row);
+            })
+            .on("end", async () => {
+                let connection: any = null;
+                try {
+                    connection = await getConnection();
+                    await connection.beginTransaction();
+
+                    for (const product of products) {
+                        const {
+                            Title,
+                            Thumbnail,
+                            DescriptionMarkdown,
+                            DescriptionHtml,
+                            Url,
+                            Images,
+                            Authors,
+                            Tags,
+                        } = product;
+
+                        const productInsertSql: string =
+                            "INSERT INTO product (name, description, price, categoryId, demo_link, external_product_image_url) VALUES (?, ?, ?, ?, ?, ?)";
+                        await connection.execute(productInsertSql, [
+                            Title,
+                            DescriptionMarkdown,
+                            49,
+                            1,
+                            Url,
+                            Thumbnail,
+                        ]);
+                    }
+
+                    await connection.commit();
+                    res.status(201).send("CSV import successful.");
+                } catch (error) {
+                    console.error("Failed to import CSV:", error);
+                    if (connection) {
+                        await connection.rollback();
+                    }
+                    res.status(500).send("Failed to import CSV.");
+                } finally {
+                    if (connection) {
+                        await connection.release();
+                    }
+                }
+            })
+            .on("error", (error: any) => {
+                console.error("Error reading CSV file:", error);
+                res.status(500).send("Error reading CSV file.");
+            });
     }
 }

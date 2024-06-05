@@ -51,7 +51,9 @@ export class ProductPage extends LitElement {
             this.price = Number(data.price);
             this.description = data.description;
             this.title = data.name;
-            this.imageUrl = `../../public/assets/productPhotos/${data.id}.png`;
+            this.imageUrl = data.external_product_image_url
+                ? data.external_product_image_url
+                : `../../public/assets/productPhotos/${data.id}.png`;
             this.productType = data.categoryName;
             this.demoLink = data.demo_link;
 
