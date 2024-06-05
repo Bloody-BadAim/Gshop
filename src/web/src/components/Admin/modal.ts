@@ -84,7 +84,8 @@ export class ProductModal extends LitElement {
             price: parseFloat(formData.get("price") as string),
             categoryId: parseInt(formData.get("category") as string, 10),
             description: formData.get("description") as string,
-            imageURLs: [], // Note: Handle image separately if needed
+            external_product_image_url: null,
+            imagePath:""
         };
 
         this.dispatchEvent(

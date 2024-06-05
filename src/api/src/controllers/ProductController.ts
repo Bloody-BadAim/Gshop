@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { Request, Response } from "express";
 import { getConnection, queryDatabase } from "../services/databaseService";
 import csv from "csv-parser";
@@ -7,6 +8,7 @@ export type ProductFormResult = {
     description?: string;
     price: number;
     categoryId: number;
+    imagePath:string|null;
 };
 
 export class ProductController {
@@ -17,7 +19,7 @@ export class ProductController {
      * @returns {Promise<void>}
      */
     public async addProduct(req: Request, res: Response): Promise<void> {
-        const { name, description, price, categoryId }: ProductFormResult = req.body;
+        const { name, description, price, categoryId, imagePath }: ProductFormResult = req.body;
 
         let connection: any = null;
         try {
@@ -25,12 +27,13 @@ export class ProductController {
             await connection.beginTransaction();
 
             const productInsertSql: string =
-                "INSERT INTO product (name, description, price, categoryId) VALUES (?, ?, ?, ?)";
+                "INSERT INTO product (name, description, price, categoryId, imagePath) VALUES (?, ?, ?, ?, ?)";
             const [productInsertResult]: any = await connection.execute(productInsertSql, [
                 name,
                 description,
                 price,
                 categoryId,
+                imagePath,
             ]);
             const productId: number = productInsertResult.insertId;
 
@@ -48,12 +51,7 @@ export class ProductController {
             }
         }
     }
-    /**
-     * Fetches all products from the database.
-     * @param req {Request} - The request object.
-     * @param res {Response} - The response object.
-     * @returns {Promise<void>}
-     */
+
     public async fetchAllProducts(req: Request, res: Response, categoryId?: "1" | "2"): Promise<void> {
         let connection: any = null;
 
@@ -68,22 +66,18 @@ export class ProductController {
                 }
             }
 
-            const products: any = await queryDatabase(
-                connection,
-                fetchAllSql,
-                categoryId ? [categoryId] : []
-            );
-
-            res.status(200).json(products);
-        } catch (error) {
-            console.error("Failed to fetch products:", error);
-            res.status(500).send("Failed to fetch products.");
-        } finally {
-            if (connection) {
-                await connection.release();
-            }
+        const products: any = await queryDatabase(connection, fetchAllSql);
+        res.status(200).json(products);
+    } catch (error) {
+        console.error("Failed to fetch products:", error);
+        res.status(500).send("Failed to fetch products.");
+    } finally {
+        if (connection) {
+            await connection.release();
         }
     }
+}
+
     /**
      * Fetches a specific product by ID from the database.
      * @param id {string} - The ID of the product to fetch.
@@ -178,6 +172,7 @@ export class ProductController {
      * @param res {Response} - The response object.
      * @returns {Promise<void>}
      */
+    // eslint-disable-next-line @typescript-eslint/require-await
     public async importCsv(req: Request, res: Response): Promise<void> {
         if (!req.file) {
             res.status(400).send("No file uploaded.");
@@ -185,8 +180,9 @@ export class ProductController {
         }
 
         const products: any[] = [];
-        const stream = require("stream");
-        const bufferStream = new stream.PassThrough();
+        // eslint-disable-next-line @typescript-eslint/no-var-requires
+        const stream: any = require("stream");
+        const bufferStream: any = new stream.PassThrough();
         bufferStream.end(req.file.buffer);
 
         bufferStream

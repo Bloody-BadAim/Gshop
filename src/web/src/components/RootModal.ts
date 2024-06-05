@@ -9,11 +9,10 @@ export class ImageSelectionModal extends LitElement {
     @property({ type: Array }) public selectedItems: number[] = [];
 
     public static styles = css`
-            :host {
+        :host {
             display: block;
         }
         .modal {
-            display: flex;
             position: fixed;
             z-index: 1000;
             left: 0;
@@ -31,7 +30,9 @@ export class ImageSelectionModal extends LitElement {
             border: 1px solid #888;
             border-radius: 10px;
             width: 80%;
-            max-width: 600px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
             position: relative;
         }
         .close {
@@ -67,13 +68,52 @@ export class ImageSelectionModal extends LitElement {
         .image-card img.selected {
             border: 2px solid #373E98;
         }
+        .section-title {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #373E98;
+            text-align: center;
+        }
+        .selected-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .selected-item {
+            border: 2px solid #373E98;
+            padding: 5px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .selected-item img {
+            width: 50px;
+            height: auto;
+        }
+        .selected-item button {
+            display: block;
+            margin-top: 5px;
+            background: #bf4a4a;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .selected-item button:hover {
+            background: #a43a3a;
+        }
     `;
 
     private toggleSelection(item: OrderItem): void {
+        const categoryItems: OrderItem[] = this.items.filter(i => i.categoryId === item.categoryId && this.selectedItems.includes(i.id));
+
         if (this.selectedItems.includes(item.id)) {
             this.selectedItems = this.selectedItems.filter(id => id !== item.id);
-        } else {
+        } else if (categoryItems.length < 3) {
             this.selectedItems = [...this.selectedItems, item.id];
+        } else {
+            alert("You can only select up to 3 items from each category.");
         }
     }
 
@@ -89,15 +129,48 @@ export class ImageSelectionModal extends LitElement {
     }
 
     public render(): TemplateResult {
+        const games: OrderItem[] = this.items.filter(item => item.categoryId === 1);
+        const merch: OrderItem[] = this.items.filter(item => item.categoryId === 2);
+
+        const selectedItems: OrderItem[] = this.items.filter(item => this.selectedItems.includes(item.id));
+
         return html`
             <div class="modal ${this.open ? "open" : ""}">
                 <div class="modal-content">
+                    <span class="close" @click=${this.closeModal}>&times;</span>
                     <h3>Select Images</h3>
+                    <div class="section-title">Games</div>
                     <div class="image-grid">
-                        ${this.items.map(item => html`
-                            <div class="image-card">
-                                <img src="/assets/productPhotos/${item.id}.png" alt="${item.name}" />
-                                <input type="checkbox" .checked=${this.selectedItems.includes(item.id)} @change=${():void => this.toggleSelection(item)} />
+                        ${games.map(item => {
+                            const imagePath:any = item.external_product_image_url; // For games, use the external image URL
+    
+                            return html`
+                                <div class="image-card">
+                                    <img src="${imagePath}" alt="${item.name}" class="${this.selectedItems.includes(item.id) ? "selected" : ""}" @click=${(): void => this.toggleSelection(item)} />
+                                    <input type="checkbox" .checked=${this.selectedItems.includes(item.id)} @change=${(): void => this.toggleSelection(item)} />
+                                </div>
+                            `;
+                        })}
+                    </div>
+                    <div class="section-title">Merchandise</div>
+                    <div class="image-grid">
+                        ${merch.map(item => {
+                            const imagePath:any = `/${item.imagePath}`; // For merch, use the imagePath column
+    
+                            return html`
+                                <div class="image-card">
+                                    <img src="${imagePath}" alt="${item.name}" class="${this.selectedItems.includes(item.id) ? "selected" : ""}" @click=${(): void => this.toggleSelection(item)} />
+                                    <input type="checkbox" .checked=${this.selectedItems.includes(item.id)} @change=${(): void => this.toggleSelection(item)} />
+                                </div>
+                            `;
+                        })}
+                    </div>
+                    <div class="section-title">Selected Items</div>
+                    <div class="selected-items">
+                        ${selectedItems.map(item => html`
+                            <div class="selected-item">
+                                <img src="${item.categoryId === 2 ? `/${item.imagePath}` : item.external_product_image_url}" alt="${item.name}" />
+                                <button @click=${(): void => this.toggleSelection(item)}>Remove</button>
                             </div>
                         `)}
                     </div>
