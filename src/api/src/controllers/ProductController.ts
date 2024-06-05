@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { getConnection, queryDatabase } from "../services/databaseService";
+import csv from "csv-parser";
 
 export type ProductFormResult = {
     name: string;
@@ -9,7 +10,12 @@ export type ProductFormResult = {
 };
 
 export class ProductController {
-
+    /**
+     * Adds a new product to the database.
+     * @param req {Request} - The request object, containing the product details in the body.
+     * @param res {Response} - The response object.
+     * @returns {Promise<void>}
+     */
     public async addProduct(req: Request, res: Response): Promise<void> {
         const { name, description, price, categoryId }: ProductFormResult = req.body;
 
@@ -18,8 +24,14 @@ export class ProductController {
             connection = await getConnection();
             await connection.beginTransaction();
 
-            const productInsertSql: string = "INSERT INTO product (name, description, price, categoryId) VALUES (?, ?, ?, ?)";
-            const [productInsertResult]: any = await connection.execute(productInsertSql, [name, description, price, categoryId]);
+            const productInsertSql: string =
+                "INSERT INTO product (name, description, price, categoryId) VALUES (?, ?, ?, ?)";
+            const [productInsertResult]: any = await connection.execute(productInsertSql, [
+                name,
+                description,
+                price,
+                categoryId,
+            ]);
             const productId: number = productInsertResult.insertId;
 
             await connection.commit();
@@ -36,14 +48,32 @@ export class ProductController {
             }
         }
     }
-
-    public async fetchAllProducts(req: Request, res: Response): Promise<void> {
+    /**
+     * Fetches all products from the database.
+     * @param req {Request} - The request object.
+     * @param res {Response} - The response object.
+     * @returns {Promise<void>}
+     */
+    public async fetchAllProducts(req: Request, res: Response, categoryId?: "1" | "2"): Promise<void> {
         let connection: any = null;
+
         try {
             connection = await getConnection();
-            const fetchAllSql: string = "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id";
-            const products: any = await queryDatabase(connection, fetchAllSql);
-    
+            let fetchAllSql: string =
+                "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id";
+
+            if (categoryId) {
+                if (parseInt(categoryId) === 1 || parseInt(categoryId) === 2) {
+                    fetchAllSql += " WHERE p.categoryId = ?";
+                }
+            }
+
+            const products: any = await queryDatabase(
+                connection,
+                fetchAllSql,
+                categoryId ? [categoryId] : []
+            );
+
             res.status(200).json(products);
         } catch (error) {
             console.error("Failed to fetch products:", error);
@@ -54,17 +84,24 @@ export class ProductController {
             }
         }
     }
-
+    /**
+     * Fetches a specific product by ID from the database.
+     * @param id {string} - The ID of the product to fetch.
+     * @param req {Request} - The request object.
+     * @param res {Response} - The response object.
+     * @returns {Promise<void>}
+     */
     public async fetchProduct(id: string, req: Request, res: Response): Promise<void> {
         let connection: any = null;
         try {
             connection = await getConnection();
-           
-            const fetchSql: string = "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id WHERE p.id = ?";
+
+            const fetchSql: string =
+                "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id WHERE p.id = ?";
             const products: any = await queryDatabase(connection, fetchSql, [id]);
 
             if (products.length > 0) {
-                res.status(200).json(products[0]); 
+                res.status(200).json(products[0]);
             } else {
                 res.status(404).send("Product not found");
             }
@@ -77,18 +114,23 @@ export class ProductController {
             }
         }
     }
-
+    /**
+     * Deletes a product by ID from the database.
+     * @param req {Request} - The request object, containing the product ID in the parameters.
+     * @param res {Response} - The response object.
+     * @returns {Promise<void>}
+     */
     public async deleteProduct(req: Request, res: Response): Promise<void> {
         const { id } = req.params;
-    
+
         let connection: any = null;
         try {
             connection = await getConnection();
             await connection.beginTransaction();
-    
+
             const deleteSql: string = "DELETE FROM product WHERE id = ?";
             await connection.execute(deleteSql, [id]);
-    
+
             await connection.commit();
             res.status(204).send();
         } catch (error) {
@@ -103,15 +145,21 @@ export class ProductController {
             }
         }
     }
-
+    /**
+     * Updates the details of an existing product in the database.
+     * @param req {Request} - The request object, containing the updated product details in the body.
+     * @param res {Response} - The response object.
+     * @returns {Promise<void>}
+     */
     public async updateProductDetails(req: Request, res: Response): Promise<void> {
         const { id, name, description, price, categoryId } = req.body;
-        const parameters: any[] = [name, description, price, categoryId, id];
-    
+        const parameters: any[] = [name, description, parseFloat(price), parseInt(categoryId, 10), id];
+
         let connection: any = null;
         try {
             connection = await getConnection();
-            const updateSql: string = "UPDATE product SET name = ?, description = ?, price = ?, categoryId = ? WHERE id = ?";
+            const updateSql: string =
+                "UPDATE product SET name = ?, description = ?, price = ?, categoryId = ? WHERE id = ?";
             await connection.execute(updateSql, parameters);
             res.status(200).send({ message: "Product updated successfully" });
         } catch (error) {
@@ -122,5 +170,77 @@ export class ProductController {
                 await connection.release();
             }
         }
+    }
+
+    /**
+     * Imports products from a CSV file.
+     * @param req {Request} - The request object, containing the CSV file.
+     * @param res {Response} - The response object.
+     * @returns {Promise<void>}
+     */
+    public async importCsv(req: Request, res: Response): Promise<void> {
+        if (!req.file) {
+            res.status(400).send("No file uploaded.");
+            return;
+        }
+
+        const products: any[] = [];
+        const stream = require("stream");
+        const bufferStream = new stream.PassThrough();
+        bufferStream.end(req.file.buffer);
+
+        bufferStream
+            .pipe(csv())
+            .on("data", (row: any) => {
+                products.push(row);
+            })
+            .on("end", async () => {
+                let connection: any = null;
+                try {
+                    connection = await getConnection();
+                    await connection.beginTransaction();
+
+                    for (const product of products) {
+                        const {
+                            Title,
+                            Thumbnail,
+                            DescriptionMarkdown,
+                            DescriptionHtml,
+                            Url,
+                            Images,
+                            Authors,
+                            Tags,
+                        } = product;
+
+                        const productInsertSql: string =
+                            "INSERT INTO product (name, description, price, categoryId, demo_link, external_product_image_url) VALUES (?, ?, ?, ?, ?, ?)";
+                        await connection.execute(productInsertSql, [
+                            Title,
+                            DescriptionMarkdown,
+                            49,
+                            1,
+                            Url,
+                            Thumbnail,
+                        ]);
+                    }
+
+                    await connection.commit();
+                    res.status(201).send("CSV import successful.");
+                } catch (error) {
+                    console.error("Failed to import CSV:", error);
+                    if (connection) {
+                        await connection.rollback();
+                    }
+                    res.status(500).send("Failed to import CSV.");
+                } finally {
+                    if (connection) {
+                        await connection.release();
+                    }
+                }
+            })
+            .on("error", (error: any) => {
+                console.error("Error reading CSV file:", error);
+                res.status(500).send("Error reading CSV file.");
+            });
     }
 }

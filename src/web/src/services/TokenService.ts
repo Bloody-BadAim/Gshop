@@ -1,6 +1,4 @@
-/**
- * Handles token related functionality
- */
+// TokenService.ts
 export class TokenService {
     /**
      * Store the current JWT token in local storage
@@ -8,6 +6,7 @@ export class TokenService {
      * @param token The current JWT token
      */
     public setToken(token: string): void {
+        console.log("Setting token in localStorage:", token);
         localStorage.setItem("token", token);
     }
 
@@ -17,13 +16,16 @@ export class TokenService {
      * @returns JWT token when successful, otherwise `undefined`.
      */
     public getToken(): string | undefined {
-        return localStorage.getItem("token") || undefined;
+        const token: string | undefined = localStorage.getItem("token") || undefined;
+        console.log("Retrieved token from localStorage:", token);
+        return token;
     }
 
     /**
      * Remove the JWT token from local storage
      */
     public removeToken(): void {
-        return localStorage.removeItem("token");
+        console.log("Removing token from localStorage");
+        localStorage.removeItem("token");
     }
 }

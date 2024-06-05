@@ -1,5 +1,5 @@
 import { LitElement, html, css, TemplateResult } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement, property, state } from "lit/decorators.js";
 import { UserService } from "../../services/UserService";
 import { RouterPage } from "../../utils/RouterPage";
 
@@ -101,53 +101,55 @@ export class LoginPage extends LitElement {
         }
     `;
 
-    // Instance of UserService to handle user login
     private _userService: UserService = new UserService();
 
-    // Method to handle the form submission for user login
-    private async submitLoginForm(): Promise<void> {
-        // TODO: Add form validation
+    @state()
+    private _email: string = "";
 
-        // Simulate form data, should be replaced with actual form data
+    @state()
+    private _password: string = "";
+
+    private async submitLoginForm(): Promise<void> {
+        if (!this._email || !this._password) {
+            alert("Email and password are required.");
+            return;
+        }
+
         const result: boolean = await this._userService.login({
-            email: "test email",
-            password: "test password",
+            email: this._email,
+            password: this._password,
         });
 
-        // Check the result of the login attempt
         if (result) {
-            alert("Successfully logged in!");
-            // Switch to the home page after successful login
-            // this._currentPage = RouterPage.Home;
+            window.location.reload();
         } else {
             alert("Failed to login!");
         }
     }
 
-    // Render method to define the component's HTML structure
+    private handleInputChange(e: Event): void {
+        const target: HTMLInputElement = e.target as HTMLInputElement;
+        if (target.name === "email") {
+            this._email = target.value;
+        } else if (target.name === "password") {
+            this._password = target.value;
+        }
+    }
+
     protected render(): TemplateResult {
         return html`
             <div class="login-container">
                 <h2>Login</h2>
                 <div>
-                    <!-- Input fields for username and password -->
-                    <input type="text" name="username" placeholder="Username" required />
-                    <input type="password" name="password" placeholder="Password" required />
-                    
-                    <!-- Button to submit the login form -->
+                    <input type="text" name="email" placeholder="Email" @input="${this.handleInputChange}" required />
+                    <input type="password" name="password" placeholder="Password" @input="${this.handleInputChange}" required />
                     <button @click="${this.submitLoginForm}" class="login-button" type="submit">
                         Login
                     </button>
                 </div>
 
                 <div>
-                    <!-- Button to switch to the registration page -->
-                    <button
-                        @click="${(): void => {
-                            this.switchPage(RouterPage.Register);
-                        }}"
-                        class="register-button"
-                    >
+                    <button @click="${():void => this.switchPage(RouterPage.Register)}" class="register-button">
                         Register
                     </button>
                 </div>
@@ -155,4 +157,3 @@ export class LoginPage extends LitElement {
         `;
     }
 }
-

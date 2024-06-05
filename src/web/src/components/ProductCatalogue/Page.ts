@@ -2,7 +2,7 @@ import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { RouterPage } from "../../utils/RouterPage";
 import { OrderItem } from "@shared/types/OrderItem"; // Adjust path as necessary
-import { OrderItemService } from "../../services/OrderItemService";
+import { ProductService } from "../../services/ProductService";
 
 // Type definition for the switchPage function
 type SwitchPageFunction = (route: RouterPage) => void;
@@ -19,8 +19,11 @@ export class ProductCataloguePage extends LitElement {
     @state()
     private orderItems: OrderItem[] = [];
 
-    // Instance of the OrderItemService to fetch order items
-    private orderItemService: OrderItemService = new OrderItemService();
+    // State to track the selected category
+    @state()
+    private selectedCategory?: 1 | 2;
+
+    private _productService: ProductService = new ProductService();
 
     // Define CSS styles for the component
     public static styles = css`
@@ -57,8 +60,13 @@ export class ProductCataloguePage extends LitElement {
             color: #3f51b5;
         }
 
+        .category-item.selected {
+            color: #0264cc;
+            font-weight: bold;
+        }
+
         .category-item:hover {
-            color: #3f51b5;
+            color: #0264cc;
         }
 
         .dropdown-button {
@@ -210,10 +218,11 @@ protected async firstUpdated(): Promise<void> {
   
 
     // Method to load order items from the service
-    private async loadOrderItems(): Promise<void> {
-        const result: OrderItem[] | undefined = await this.orderItemService.getAll();
+    private async loadOrderItems(categoryId?: 1 | 2): Promise<void> {
+        const result: OrderItem[] | undefined = await this._productService.getAll(categoryId);
         if (result) {
             this.orderItems = result;
+            this.selectedCategory = categoryId;
         } else {
             console.error("Failed to fetch order items");
         }
@@ -242,8 +251,21 @@ protected async firstUpdated(): Promise<void> {
             <div class="product-grid">
                 ${this.orderItems.map(
                     (item) => html`
-                        <div class="product-card">
-                            <img class="product-image" src="/assets/img/${item.id}.png" alt="${item.name}" />
+                        <div
+                            @click="${(): void => {
+                                this.handleProductClick(item.id);
+                                console.log("joo");
+                            }}"
+                            onC
+                            class="product-card"
+                        >
+                            <img
+                                class="product-image"
+                                src="${item.external_product_image_url
+                                    ? item.external_product_image_url
+                                    : `../../public/assets/productPhotos/${item.id}.png`}"
+                                alt="${item.name}"
+                            />
                             <h3>${item.name}</h3>
                             <p>${item.description}</p>
                             <p><strong>€${item.price}</strong></p>
