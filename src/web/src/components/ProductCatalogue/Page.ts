@@ -13,6 +13,8 @@ export class ProductCataloguePage extends LitElement {
     @property({ type: Function })
     public switchPage!: SwitchPageFunction;
 
+    @property({ type: Boolean })
+    public gamesDropdownOpen = false;
     // State to hold the list of order items
     @state()
     private orderItems: OrderItem[] = [];
@@ -133,37 +135,79 @@ export class ProductCataloguePage extends LitElement {
         }
 
         .product-card strong {
-            font-size: 1em; 
-            color: #ffffff; 
+            font-size: 1em;
+            color: #ffffff;
             background-color: #3f51b5;
-            padding: 8px 12px; 
-            border-radius: 8px; 
+            padding: 8px 12px;
+            border-radius: 8px;
             display: inline-block;
-            font-weight: bold; 
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
-            border: 2px solid #3f51b5; 
-            
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #3f51b5;
         }
 
-       .shopping-cart{
-        font-size: 1em; 
-            color: #ffffff; 
+        .shopping-cart {
+            font-size: 1em;
+            color: #ffffff;
             background-color: #3f51b5;
-            padding: 8px 12px; 
-            border-radius: 8px; 
+            padding: 8px 12px;
+            border-radius: 8px;
             display: inline-block;
-            font-weight: bold; 
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
-            border: 2px solid #3f51b5; 
-       }
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #3f51b5;
+        }
 
-    
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        .dropdown-content li {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown-content li:hover {
+            background-color: #f1f1f1;
+        }
+
+        .button_card {
+            font-size: 1em;
+            color: #ffffff;
+            background-color: #3f51b5;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #3f51b5;
+        }
     `;
 
-    // method called after the component is first rendered
-    protected firstUpdated(): Promise<void> {
-        return this.loadOrderItems();
-    }
+protected async firstUpdated(): Promise<void> {
+    await this.loadOrderItems();
+    this.shadowRoot?.querySelectorAll(".dropdown-button").forEach(button => {
+      button.addEventListener("click", this.toggleDropdown.bind(this));
+    });
+  }
+
+  private toggleDropdown(event: Event): void {
+    const button: HTMLButtonElement = event.currentTarget as HTMLButtonElement;
+    const dropdownContent: HTMLElement = button.nextElementSibling as HTMLElement;
+    dropdownContent.style.display = dropdownContent.style.display === "block" ? "none" : "block";
+  }
+  
 
     // Method to load order items from the service
     private async loadOrderItems(): Promise<void> {
@@ -175,6 +219,7 @@ export class ProductCataloguePage extends LitElement {
         }
     }
 
+
     // Render method to define the component's HTML structure
     protected render(): TemplateResult {
         return html`
@@ -182,7 +227,14 @@ export class ProductCataloguePage extends LitElement {
                 <h3>Filters</h3>
                 <ul class="categories">
                     <li class="category-item all">All <button class="dropdown-button">▼</button></li>
-                    <li class="category-item">Games <button class="dropdown-button">▼</button></li>
+                    <li class="category-item games">
+                        Games <button class="dropdown-button">▼</button>
+                        <ul class="dropdown-content">
+                            <li>Adventure</li>
+                            <li>Action</li>
+                            <li>Horror</li>
+                        </ul>
+                    </li>
                     <li class="category-item">Merchandise <button class="dropdown-button">▼</button></li>
                 </ul>
             </div>
@@ -195,17 +247,11 @@ export class ProductCataloguePage extends LitElement {
                             <h3>${item.name}</h3>
                             <p>${item.description}</p>
                             <p><strong>€${item.price}</strong></p>
-                            <button class="shopping-cart" 
-                             @click=${(): void => {
-                            this.switchPage(RouterPage.CartPage);
-                        }}>       
-                            Add to cart
-                            </button>                       
-                         </div>
+                            <button class ="button_card">Add to cart</button>
+                        </div>
                     `
                 )}
             </div>
         `;
     }
-    
 }
