@@ -11,6 +11,7 @@ import "./Register/Page";
 import "./ProductCatalogue/Page";
 import "./Cart/Page";
 import "./Admin/Page";
+import "./RootModal";
 import { RouterPage } from "../utils/RouterPage";
 import { MerchItem } from "@shared/types/merchItem";
 //import { MerchItem } from "@shared/types/merchItem";
@@ -278,6 +279,7 @@ export class Root extends LitElement {
             }
         }
     `;
+  
 @state()
 private _merchItems: MerchItem[] = [
    
@@ -303,6 +305,13 @@ private _merchItems: MerchItem[] = [
     
     @state()
     private _isAdmin: boolean = false;
+
+    @state()
+    private _selectedImageIds: number[] = [];
+
+    @state()
+    private isModalOpen: boolean = false;
+
 
     public setCurrentProductId(id: number): void {
         this._currentProductId = id;
@@ -380,6 +389,20 @@ private _merchItems: MerchItem[] = [
         this._cartItemsCount = 0;
     }
 
+    private openImageSelectionModal(): void {
+        this.isModalOpen = true;
+    }
+
+    private closeImageSelectionModal(): void {
+        this.isModalOpen = false;
+    }
+    private handleSaveSelection(event: CustomEvent): void {
+        this._selectedImageIds = event.detail;
+        localStorage.setItem("selectedImageIds", JSON.stringify(this._selectedImageIds));
+        this.closeImageSelectionModal();
+        window.location.reload();
+    }
+
     /**
      * Handler for the "Add to cart"-button
      *
@@ -395,95 +418,7 @@ private _merchItems: MerchItem[] = [
     /**
      * Renders the components
      */
-    protected render(): TemplateResult {
-        return html`
-            <header>
-            <div class="wrapper">
-    <nav class="navbar">
-        <div class="navbar-logo" @click=${(): void => {
-            this._currentPage = RouterPage.Home;
-        }}>
-            <a href="#">
-                <img src="/assets/img/logo.png" alt="Logo" class="logo">
-            </a>
-            
-        </div>
-        <div class="navigation">
-            <form class="nav-search" @click=${(): void => {
-                this._currentPage = RouterPage.Home;
-            }}>
-                <input type="text" placeholder="Search for products.." class="search-bar">
-            </form>
-            <ul class="navbar-links">
-                <a href="#" @click=${(): void => {
-                    this.switchPage(RouterPage.ProductPage);
-                }}>Products</a>
-                <a href="#" @click=${(): void => {
-                    this.switchPage(RouterPage.ProductCataloguePage);
-                }}>Catalogue</a>
-                <a href="#" @click=${(): void => {
-                    this.switchPage(RouterPage.CartPage);
-                }}>Shopping Cart</a>
-                    ${this._isLoggedIn ? nothing : html`<a href="#" @click=${(): void => this.switchPage(RouterPage.Login)}>Login</a>`}
-                    ${this._isLoggedIn ? nothing : html`<a href="#" @click=${(): void => this.switchPage(RouterPage.Register)}>Sign Up</a>`}
-                    ${this._isLoggedIn ? html`<a href="#" @click=${async (): Promise<void> => await this.clickLogoutButton()}>Log out</a>` : nothing}
-                    ${this._isLoggedIn && this._isAdmin ? html`<a href="#" @click=${(): void => this.switchPage(RouterPage.AdminPage)}>Admin</a>` : nothing}
-                    <a href="#" @click=${(): void => this.switchPage(RouterPage.CartPage)}></a>
-                <img src="/assets/img/shoppingcartlogo.png" alt="Logo" class="shoppingCart">
-                </a>
-
-
-
-
-            </ul>  
-        </div>
-    </nav>
-</div>
-
-
-            <!-- ${this._isLoggedIn ? html`<li><a href="#">Uitloggen</a></li>` : nothing}
-
-
-                    
-                    ${this.renderLogoutInNav()} -->
-                </nav>
-            </header>
-            <main>${this.renderContent()}
-    </main>
-    
-            <footer class="service">
-            <footer> 
-    <div class="footer-content">
-      <div class="footer-column">
-        <h3>Customer Service</h3>
-        <ul>
-          <li><a href="#" class="footer-link">Membership</a></li>
-          <li><a href="#" class="footer-link">Returns</a></li>
-          <li><a href="#" class="footer-link">Payments</a></li>
-        </ul>
-      </div>
-      <div class="footer-column">
-        <h3>Shop</h3>
-        <ul>
-          <li><a href="#" class="footer-link">Games</a></li>
-          <li><a href="#" class="footer-link">Merchandise</a></li>
-          <li><a href="#" class="footer-link">Sales & deals</a></li>
-        </ul>
-      </div>
-      <div class="footer-column">
-        <h3>Privacy</h3>
-        <ul>
-          <li><a href="#" class="footer-link">Privacy Policy</a></li>
-          <li><a href="#" class="footer-link">Terms & Conditions</a></li>
-        </ul>
-      </div>
-      </div>
-  </footer>
-
-<div class= "copyright"> Copyright &copy; Luca Stars 2024</div>
-          </footer>
-        `;
-    }
+  
     private renderContent(): TemplateResult {
         switch (this._currentPage) {
             case RouterPage.Login: return this.renderLogin();
@@ -575,18 +510,40 @@ private _merchItems: MerchItem[] = [
 // console.log(data);
         return html`
             <header>
-              
-
-                ${this._isLoggedIn
-                    ? nothing
-                    : html``}
-                <div class="headerImage">
-                    <img
-                        class="imageBackground"
-         src="https://lucastars.hbo-ict.cloud/media/028a6097ac954df188cea4cd66bbde3f/00000006000000000000000000000000.png"
-            
-                       
-                    />
+                <div class="wrapper">
+                    <nav class="navbar">
+                        <div class="navbar-logo" @click=${(): void => {
+                            this._currentPage = RouterPage.Home;
+                        }}>
+                            <a href="#">
+                                <img src="/assets/img/logo.png" alt="Logo" class="logo">
+                            </a>
+                        </div>
+                        <div class="navigation">
+                            <form class="nav-search" @click=${(): void => {
+                                this._currentPage = RouterPage.Home;
+                            }}>
+                                <input type="text" placeholder="Search for products.." class="search-bar">
+                            </form>
+                            <ul class="navbar-links">
+                                <a href="#" @click=${(): void => {
+                                    this.switchPage(RouterPage.ProductPage);
+                                }}>Products</a>
+                                <a href="#" @click=${(): void => {
+                                    this.switchPage(RouterPage.ProductCataloguePage);
+                                }}>Catalogue</a>
+                                <a href="#" @click=${(): void => {
+                                    this.switchPage(RouterPage.CartPage);
+                                }}>Shopping Cart</a>
+                                ${this._isLoggedIn ? nothing : html`<a href="#" @click=${(): void => this.switchPage(RouterPage.Login)}>Login</a>`}
+                                ${this._isLoggedIn ? nothing : html`<a href="#" @click=${(): void => this.switchPage(RouterPage.Register)}>Sign Up</a>`}
+                                ${this._isLoggedIn ? html`<a href="#" @click=${async (): Promise<void> => await this.clickLogoutButton()}>Log out</a>` : nothing}
+                                ${this._isLoggedIn && this._isAdmin ? html`<a href="#" @click=${(): void => this.switchPage(RouterPage.AdminPage)}>Admin</a>` : nothing}
+                                <a href="#" @click=${(): void => this.switchPage(RouterPage.CartPage)}></a>
+                                <img src="/assets/img/shoppingcartlogo.png" alt="Logo" class="shoppingCart">
+                            </ul>
+                        </div>
+                    </nav>
                 </div>
                 <!-- <div class="items-container"> -->
                 <div class="item-container">
@@ -614,6 +571,65 @@ private _merchItems: MerchItem[] = [
 x            </header>
         `;
     }
+    
+    private renderHome(): TemplateResult {
+        // Load selected images from local storage
+        const storedImageIds: string | null = localStorage.getItem("selectedImageIds");
+        if (storedImageIds) {
+            this._selectedImageIds = JSON.parse(storedImageIds);
+        }
+    
+        const selectedOrderItems: OrderItem[] = this._orderItems.filter(item => this._selectedImageIds.includes(item.id));
+        const orderItems: TemplateResult[] = selectedOrderItems.map((e) => this.renderOrderItem(e));
+    
+        const selectedMerchItems: MerchItem[] = this._merchItems.filter(item => this._selectedImageIds.includes(item.id));
+        const merchItems: TemplateResult[] = selectedMerchItems.map((e) => this.renderOrderItem(e));
+    
+        return html`
+            <div>
+                <header>
+                    ${this._isLoggedIn ? nothing : html``}
+                    <div class="headerImage">
+                        <img class="imageBackground" src="https://lucastars.hbo-ict.cloud/media/028a6097ac954df188cea4cd66bbde3f/00000006000000000000000000000000.png"/>
+                    </div>
+                    <div class="item-container">
+                        <h1>Top Selling Games</h1>
+                        <div class="order-items">${orderItems}</div>
+                        <button class="shop-button" @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
+                            View all
+                        </button>
+                    </div>
+                    <div class="item-container">
+                        <h1>Top Selling Merchandise</h1>
+                        <div class="order-items">${merchItems}</div>
+                        <button class="shop-button" @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
+                            View all
+                        </button>
+                    </div>
+                    ${this._isAdmin ? html`
+                        <button @click="${this.openImageSelectionModal}">Select Images for Home Page</button>
+                    ` : nothing}
+                </header>
+            </div>
+        `;
+    }
+    
+    private renderOrderItem(orderItem: OrderItem): TemplateResult {
+        const imgSrc: string = `/public/assets/productPhotos/${orderItem.id}.png`;
+    
+        return html`
+            <div @click="${(): void => { this.handleProductClick(orderItem.id); }}" class="order-item">
+                <div class="item-image"><img src="${imgSrc}" alt="${orderItem.name}" /></div>
+                <div class="item-details">
+                    <h2>${orderItem.name}</h2>
+                    <p>${orderItem.description}</p>
+                    <p class="price">€${orderItem.price}</p>
+                    ${this._isLoggedIn ? html`<button @click=${(): void => this.addItemToCart(orderItem)}>Toevoegen aan winkelmandje</button>` : nothing}
+                </div>
+            </div>
+        `;
+    }
+    
 
     private handleProductClick(id: number): void {
         this._currentProductId = id;
@@ -625,8 +641,6 @@ x            </header>
      *
      * @param orderItem Order item to render
      */
-    private renderOrderItem(orderItem: OrderItem): TemplateResult {
-        const imgSrc: string = `../../public/assets/productPhotos/${orderItem.id}.png`;
 
         return html`
             <div
