@@ -326,38 +326,7 @@ private _merchItems: MerchItem[] = [
     @state()
     private _orderItems: OrderItem[] = [
      
-        {
-            id: 4,
-            name: "Helldiverss",
-            description: "",
-            price: 21,
-            imageURLs: [""],
-            categoryId: 0,
-        },
-        {
-            id: 17,
-            name: "Lost in Dissonance",
-            description: "",
-            price: 70,
-            imageURLs: [""],
-            categoryId: 0,
-        },
-        {
-            id: 19,
-            name: "Bomb squad",
-            description: "",
-            price: 78,
-            imageURLs: [""],
-            categoryId: 0,
-        },
-        {
-            id: 15,
-            name: "Tanner de Virus Scanner",
-            description: "",
-            price: 65,
-            imageURLs: [""],
-            categoryId: 0,
-        },
+       
     ];
 
     @state()
