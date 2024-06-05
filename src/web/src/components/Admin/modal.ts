@@ -53,7 +53,10 @@ export class ProductModal extends LitElement {
         label {
             margin-top: 10px;
         }
-        input, select, textarea, button {
+        input,
+        select,
+        textarea,
+        button {
             margin-top: 5px;
             padding: 10px;
             font-size: 16px;
@@ -68,7 +71,7 @@ export class ProductModal extends LitElement {
             transition: background-color 0.3s, transform 0.3s;
         }
         button:hover {
-            background-color: #373E98;
+            background-color: #373e98;
         }
     `;
 
@@ -76,15 +79,17 @@ export class ProductModal extends LitElement {
         e.preventDefault();
         const formData: FormData = new FormData(e.target as HTMLFormElement);
         const product: OrderItem = {
-            id: this.product?.id || 0,  // Keep id if editing an existing product
+            id: this.product?.id || 0, // Keep id if editing an existing product
             name: formData.get("name") as string,
             price: parseFloat(formData.get("price") as string),
             categoryId: parseInt(formData.get("category") as string, 10),
             description: formData.get("description") as string,
-            imageURLs: [] // Note: Handle image separately if needed
+            imageURLs: [], // Note: Handle image separately if needed
         };
 
-        this.dispatchEvent(new CustomEvent("save-product", { detail: product, bubbles: true, composed: true }));
+        this.dispatchEvent(
+            new CustomEvent("save-product", { detail: product, bubbles: true, composed: true })
+        );
         this.closeModal();
     }
 
@@ -100,19 +105,36 @@ export class ProductModal extends LitElement {
                     <h2>${this.product ? "Edit Product" : "Add New Product"}</h2>
                     <form @submit="${this.handleSubmit}">
                         <label for="name">Name:</label>
-                        <input type="text" id="name" name="name" .value="${this.product?.name || ""}" required />
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            .value="${this.product?.name || ""}"
+                            required
+                        />
 
                         <label for="price">Price:</label>
-                        <input type="number" step="0.01" id="price" name="price" .value="${this.product?.price || ""}" required />
+                        <input
+                            type="number"
+                            step="0.01"
+                            id="price"
+                            name="price"
+                            .value="${this.product?.price || ""}"
+                            required
+                        />
 
                         <label for="category">Category:</label>
                         <select id="category" name="category">
                             <option value="1" ?selected="${this.product?.categoryId === 1}">Game</option>
-                            <option value="2" ?selected="${this.product?.categoryId === 2}">Merchandise</option>
+                            <option value="2" ?selected="${this.product?.categoryId === 2}">
+                                Merchandise
+                            </option>
                         </select>
 
                         <label for="description">Description:</label>
-                        <textarea id="description" name="description">${this.product?.description || ""}</textarea>
+                        <textarea id="description" name="description">
+${this.product?.description || ""}</textarea
+                        >
 
                         <button type="submit">Save</button>
                     </form>
