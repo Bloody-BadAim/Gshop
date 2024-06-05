@@ -344,7 +344,7 @@ export class CartPage extends LitElement {
                                     <span>Subtotal</span> <span class="money-amount">€${this.subtotal.toFixed(2)}</span>
                                 </div>
                                 <div class="discount">
-                                    <span>Discount</span> <span class="money-amount" id="discount">-€${this.discount.toFixed(2)}</span>
+                                    <span>Discount</span> <span class="money-amount" id="discount">- €${this.discount.toFixed(2)}</span>
                                 </div>
                                 <div class="shipping">
                                     <span>Shipping</span> <span class="money-amount">€${this.shipping.toFixed(2)}</span>
