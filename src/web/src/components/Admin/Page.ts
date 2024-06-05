@@ -2,7 +2,7 @@ import { LitElement, html, css, TemplateResult, CSSResultGroup, nothing } from "
 import { customElement, state } from "lit/decorators.js";
 import { OrderItem } from "@shared/types/OrderItem";
 import { ProductService } from "../../services/ProductService";
-import "./Modal";
+import "./modal";
 
 @customElement("admin-page")
 export class AdminPage extends LitElement {
@@ -71,13 +71,13 @@ export class AdminPage extends LitElement {
         .addbutton:focus {
             background-color: #4a4fbf;
         }
-       
+
         .editButton:hover,
         .editButton:focus {
             background-color: #bfbd4a;
         }
-        .deleteButton{
-        display: inline-flex;
+        .deleteButton {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             padding: 10px 20px;
@@ -104,10 +104,10 @@ export class AdminPage extends LitElement {
             justify-content: center;
             width: 100%;
             margin-top: 20px;
-            margin-bottom:10px;
+            margin-bottom: 10px;
         }
-        h1{
-            text-align:center;
+        h1 {
+            text-align: center;
         }
     `;
 
@@ -166,12 +166,26 @@ export class AdminPage extends LitElement {
                 ${this.orderItems.map(
                     (item) => html`
                         <div class="product-card">
-                            <img class="product-image" src="/assets/productPhotos/${item.id}.png" alt="${item.name}" />
+                            <img
+                                class="product-image"
+                                src="/assets/productPhotos/${item.id}.png"
+                                alt="${item.name}"
+                            />
                             <h3>${item.name}</h3>
                             <p>${item.description}</p>
                             <p><strong>€${item.price}</strong></p>
-                            <button class="editButton" @click="${(): void => this.openModalForEditProduct(item)}">Edit</button>
-                            <button class="deleteButton" @click="${(): Promise<void> => this.handleDeleteProduct(item.id)}">Delete</button>
+                            <button
+                                class="editButton"
+                                @click="${(): void => this.openModalForEditProduct(item)}"
+                            >
+                                Edit
+                            </button>
+                            <button
+                                class="deleteButton"
+                                @click="${(): Promise<void> => this.handleDeleteProduct(item.id)}"
+                            >
+                                Delete
+                            </button>
                         </div>
                     `
                 )}
