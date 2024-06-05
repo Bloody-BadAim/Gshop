@@ -280,7 +280,7 @@ export class CartPage extends LitElement {
                                                   </div>
                                                   <div class="detail">
                                                       <h4 class="product-name">${item.product.name}</h4>
-                                                      <div class="price">€${item.product.price * item.quantity}</div>
+                                                      <div class="price">€${(item.product.price * item.quantity).toFixed(2)}</div>
                                                       <div class="wrapper">
                                                           <div class="product-qty">
                                                               <div class="big-btn">
