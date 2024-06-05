@@ -11,8 +11,11 @@ export class ImageSelectionModal extends LitElement {
     public static styles = css`
         :host {
             display: block;
+            align-items: center;
+            justify-content: center;
         }
         .modal {
+            display: flex;
             position: fixed;
             z-index: 1000;
             left: 0;
@@ -24,6 +27,11 @@ export class ImageSelectionModal extends LitElement {
             justify-content: center;
             align-items: center;
         }
+        .selectbtn{
+            display: flex;
+            justify-content: center; 
+            padding: 20px 0; 
+        }
         .modal-content {
             background-color: #fefefe;
             padding: 20px;
@@ -34,6 +42,7 @@ export class ImageSelectionModal extends LitElement {
             max-height: 90vh;
             overflow-y: auto;
             position: relative;
+           
         }
         .close {
             color: #aaa;
@@ -59,11 +68,12 @@ export class ImageSelectionModal extends LitElement {
             text-align: center;
         }
         .image-card img {
-            width: 100%;
-            height: auto;
+            width: 90%;
+            height: 70%;
             cursor: pointer;
             border: 2px solid transparent;
             transition: border 0.3s;
+            object-fit: contain;
         }
         .image-card img.selected {
             border: 2px solid #373E98;
@@ -103,6 +113,28 @@ export class ImageSelectionModal extends LitElement {
         .selected-item button:hover {
             background: #a43a3a;
         }
+        button{
+            position:relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            background-color: #373e98;
+            color: #ffffff;
+            font-family: "Arial", sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+            margin-top: 20px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        button:hover{
+            background-color: #4a4fbf;
+        }
     `;
 
     private toggleSelection(item: OrderItem): void {
@@ -138,7 +170,7 @@ export class ImageSelectionModal extends LitElement {
             <div class="modal ${this.open ? "open" : ""}">
                 <div class="modal-content">
                     <span class="close" @click=${this.closeModal}>&times;</span>
-                    <h3>Select Images</h3>
+                    <h3>Select Products</h3>
                     <div class="section-title">Games</div>
                     <div class="image-grid">
                         ${games.map(item => {
@@ -174,8 +206,10 @@ export class ImageSelectionModal extends LitElement {
                             </div>
                         `)}
                     </div>
+                    <div class="selectbtn">
                     <button @click=${this.saveSelection}>Save</button>
                     <button @click=${this.closeModal}>Cancel</button>
+                    </div>
                 </div>
             </div>
         `;
