@@ -38,7 +38,9 @@ export class CartPage extends LitElement {
         const items: { productId: string; quantity: number }[] = CartService.getCartItems();
         const productPromises: Promise<CartItem>[] = items.map(async (item) => {
             const product: any = await this.productService.getProduct(Number(item.productId));
-            product.imageUrl = `../../public/assets/productPhotos/${product.id}.png`;
+            product.imageUrl = product.external_product_image_url
+                ? product.external_product_image_url
+                : `../../public/assets/productPhotos/${product.id}.png`;
             return { ...item, product };
         });
 
@@ -81,8 +83,6 @@ export class CartPage extends LitElement {
         this.cartItems = this.cartItems.filter((item: CartItem) => item.productId !== productId);
         this.calculateSubtotal();
     }
-
-
 
     public static styles = css`
         :host {
