@@ -246,4 +246,54 @@ export class ProductController {
                 res.status(500).send("Error reading CSV file.");
             });
     }
+
+    public async saveSelectedImages(req: Request, res: Response): Promise<void> {
+        const { selectedImages } = req.body;
+
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+            await connection.beginTransaction();
+
+            // Clear the existing selected images
+            await connection.execute("DELETE FROM selected_images");
+
+            // Insert the new selected images
+            const insertQuery:string = "INSERT INTO selected_images (image_id) VALUES (?)";
+            for (const imageId of selectedImages) {
+                await connection.execute(insertQuery, [imageId]);
+            }
+
+            await connection.commit();
+            res.status(200).send("Selected images saved successfully.");
+        } catch (error) {
+            console.error("Failed to save selected images:", error);
+            if (connection) {
+                await connection.rollback();
+            }
+            res.status(500).send("Failed to save selected images.");
+        } finally {
+            if (connection) {
+                await connection.release();
+            }
+        }
+    }
+
+    public async getSelectedImages(req: Request, res: Response): Promise<void> {
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+            const [results] = await connection.query("SELECT image_id FROM selected_images");
+            const selectedImages: any = results.map((row: any) => row.image_id);
+
+            res.status(200).json(selectedImages);
+        } catch (error) {
+            console.error("Failed to fetch selected images:", error);
+            res.status(500).send("Failed to fetch selected images.");
+        } finally {
+            if (connection) {
+                await connection.release();
+            }
+        }
+    }
 }

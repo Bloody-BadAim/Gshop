@@ -79,22 +79,24 @@ export class Root extends LitElement {
         }
 
         .order-item {
-            padding: 16px;
+            padding: 15px;
             text-align: center;
-            border-radius: 20px;
             max-width: 90%;
             height: auto;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             cursor: pointer;
+            /* background-color:#dddff3; */
+            border-radius: 25px;
         }
 
         .order-item img {
-            object-fit: contain;
-            width: 100%;
-            height: 300px;
-            margin-bottom: 10px;
+            object-fit: cover;
+            max-width: 70%;
+            height: 310px;
+            margin-bottom: 5px;
+            border-radius: 25px;
         }
 
         .item-details h2,
@@ -322,26 +324,43 @@ export class Root extends LitElement {
         }
         .wrapper2 {
             position: relative;
-            height: 70vh;
-            width: 100vw;
+            height: 60vh;
+            width: 95vw;
             overflow: hidden;
             justify-content: center;
+            margin-left: 20px;
         }
 
         .slideshow {
             position: absolute;
             top: 0;
-            left: 50%;
+
             width: 100%;
             height: 100%;
             transform: translateX(-50%);
         }
-
+        .slide-title {
+    position: relative;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    text-align: center;
+    width: 30%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    visibility: visible; 
+    background-color:rgba(0, 0, 0, 0.4);
+    border-radius:21px;
+}
         .slideshow--hero {
             z-index: 3;
-            left: 0;
-            top: 50%;
-            height: 85%;
+            left: 50%;
+            top: 0px;
+            width: 69%;
+            height: 100%;
             transform: translateY(-50%) skewY(-10deg);
             transform-origin: center;
             overflow: hidden;
@@ -650,6 +669,7 @@ export class Root extends LitElement {
         this.loadCartFromSession();
         await this.getWelcome();
         await this.loadProducts();
+        await this.loadSelectedImages();
         this._getUserLoggedInStatus();
     }
 
@@ -718,11 +738,30 @@ export class Root extends LitElement {
         this.isModalOpen = false;
     }
 
-    private handleSaveSelection(event: CustomEvent): void {
-        this._selectedImagePaths = event.detail;
-        localStorage.setItem("selectedImageIds", JSON.stringify(this._selectedImagePaths));
+    private async saveSelectedImagesToServer(selectedImageIds: number[]): Promise<void> {
+        try {
+            await this._productService.saveSelectedImages(selectedImageIds);
+        } catch (error) {
+            console.error("Error saving selected images to server:", error);
+        }
+    }
+
+    private async loadSelectedImages(): Promise<void> {
+        try {
+            const selectedImages: number[] | undefined = await this._productService.getSelectedImages();
+            if (selectedImages) {
+                this._selectedImageIds = selectedImages;
+                this.requestUpdate();
+            }
+        } catch (error) {
+            console.error("Error fetching selected images from server:", error);
+        }
+    }
+
+    private async handleSaveSelection(event: CustomEvent): Promise<void> {
+        this._selectedImageIds = event.detail;
+        await this.saveSelectedImagesToServer(this._selectedImageIds);
         this.closeImageSelectionModal();
-        // Reload the component to reflect changes
         this.requestUpdate();
     }
 
@@ -911,81 +950,73 @@ export class Root extends LitElement {
     }
 
     private renderHome(): TemplateResult {
-        // Load selected images from local storage
-        const storedImageIds: string | null = localStorage.getItem("selectedImageIds");
-        if (storedImageIds) {
-            this._selectedImageIds = JSON.parse(storedImageIds);
-        }
-
-        const selectedOrderItems: OrderItem[] = this._orderItems.filter((item) =>
-            this._selectedImageIds.includes(item.id)
-        );
+        const selectedOrderItems: OrderItem[] = this._orderItems
+            .filter((item) => this._selectedImageIds.includes(item.id))
+            .slice(0, 3); // Ensure only top 3 items are selected
         const orderItems: TemplateResult[] = selectedOrderItems.map((e) => this.renderOrderItem(e));
 
-        const selectedMerchItems: OrderItem[] = this._merchItems.filter((item) =>
-            this._selectedImageIds.includes(item.id)
-        );
+        const selectedMerchItems: OrderItem[] = this._merchItems
+            .filter((item) => this._selectedImageIds.includes(item.id))
+            .slice(0, 3); // Ensure only top 3 items are selected
         const merchItems: TemplateResult[] = selectedMerchItems.map((e) => this.renderOrderItem(e));
 
         return html`
             <div>
-                <header>
-                    ${this._isLoggedIn ? nothing : html``}
-                    <!-- <div class="headerImage">
-                        <img
-                            class="imageBackground"
-                            src="https://lucastars.hbo-ict.cloud/media/028a6097ac954df188cea4cd66bbde3f/00000006000000000000000000000000.png"
-                        />
-                    </div> -->
-                    <div class="wrapper2">
-                        <div class="slideshows">
-                            <div class="slideshow slideshow--hero">
-                                <div class="slides">
-                                    <div class="slide slide1"></div>
-                                    <div class="slide slide2"></div>
-                                    <div class="slide slide3"></div>
-                                </div>
+                ${this._isLoggedIn ? nothing : html``}
+                <div class="wrapper2">
+                <div class="slideshows">
+                    <div class="slideshow slideshow--hero">
+                        <div class="slides">
+                            <div class="slide slide1">
+                                <div class="slide-title">Elden Ring</div>
                             </div>
-                            <div class="slideshow slideshow--contrast slideshow--contrast--before">
-                                <div class="slides">
-                                    <div class="slide slide1"></div>
-                                    <div class="slide slide2"></div>
-                                    <div class="slide slide3"></div>
-                                </div>
+                            <div class="slide slide2">
+                                <div class="slide-title">Helldivers</div>
                             </div>
-                            <div class="slideshow slideshow--contrast slideshow--contrast--after">
-                                <div class="slides">
-                                    <div class="slide slide1"></div>
-                                    <div class="slide slide2"></div>
-                                    <div class="slide slide3"></div>
-                                </div>
+                            <div class="slide slide3">
+                                <div class="slide-title">Tanner The Virus Scanner</div>
                             </div>
                         </div>
                     </div>
-                    <div class="item-container">
-                        <h1>Top Selling Games</h1>
-                        <div class="order-items">${orderItems}</div>
-                        <button @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
-                            View all
-                        </button>
+                    <div class="slideshow slideshow--contrast slideshow--contrast--before">
+                        <div class="slides">
+                            <div class="slide slide1"></div>
+                            <div class="slide slide2"></div>
+                            <div class="slide slide3"></div>
+                        </div>
                     </div>
-                    <div class="item-container">
-                        <h1>Top Selling Merchandise</h1>
-                        <div class="order-items">${merchItems}</div>
-                        <button @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
-                            View all
-                        </button>
+                    <div class="slideshow slideshow--contrast slideshow--contrast--after">
+                        <div class="slides">
+                            <div class="slide slide1"></div>
+                            <div class="slide slide2"></div>
+                            <div class="slide slide3"></div>
+                        </div>
                     </div>
-                    ${this._isAdmin
-                        ? html`
-                              <div class="selectbtn">
-                                  <button @click="${this.openImageSelectionModal}">
-                                      change the products for Home Page
-                                  </button>
-                              </div>
-                          `
-                        : nothing}
-                </header>
+                </div>
+            </div>
+            <div class="item-container">
+                <h1>Top Selling Games</h1>
+                <div class="order-items">${orderItems}</div>
+                <button @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
+                    View all
+                </button>
+            </div>
+            <div class="item-container">
+                <h1>Top Selling Merchandise</h1>
+                <div class="order-items">${merchItems}</div>
+                <button @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
+                    View all
+                </button>
+            </div>
+            ${this._isAdmin
+                ? html`
+                      <div class="selectbtn">
+                          <button @click="${this.openImageSelectionModal}">
+                              change the products for Home Page
+                          </button>
+                      </div>
+                      `
+                    : nothing}
             </div>
         `;
     }
