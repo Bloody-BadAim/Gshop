@@ -10,6 +10,33 @@ export class CheckoutPage extends LitElement {
   @query("#same-as-shipping") private sameAsShippingCheckbox!: HTMLInputElement;
   @query(".billing-section") private billingSection!: HTMLElement;
 
+  public firstUpdated(): void {
+    this.creditSelectedButton.addEventListener("click", this.showCreditPaymentOption);
+    this.paypalSelectedButton.addEventListener("click", this.showPaypalPaymentOption);
+    this.sameAsShippingCheckbox.addEventListener("change", this.toggleBillingSection);
+
+    // Initially, hide the PayPal payment option
+    this.paypalPaymentOption.style.display = "none";
+  }
+
+  private showCreditPaymentOption = (): void => {
+    this.paypalPaymentOption.style.display = "none";
+    this.creditPaymentOption.style.display = "block";
+  };
+
+  private showPaypalPaymentOption = (): void => {
+    this.creditPaymentOption.style.display = "none";
+    this.paypalPaymentOption.style.display = "block";
+  };
+
+  private toggleBillingSection = (): void => {
+    if (this.sameAsShippingCheckbox.checked) {
+      this.billingSection.style.display = "none";
+    } else {
+      this.billingSection.style.display = "block";
+    }
+  };
+
   public static styles = css`
     a {
         color: inherit;
@@ -305,31 +332,4 @@ export class CheckoutPage extends LitElement {
       </main>
     `;
   }
-
-  public firstUpdated(): void {
-    this.creditSelectedButton.addEventListener("click", this.showCreditPaymentOption);
-    this.paypalSelectedButton.addEventListener("click", this.showPaypalPaymentOption);
-    this.sameAsShippingCheckbox.addEventListener("change", this.toggleBillingSection);
-
-    // Initially, hide the PayPal payment option
-    this.paypalPaymentOption.style.display = "none";
-  }
-
-  private showCreditPaymentOption = (): void => {
-    this.paypalPaymentOption.style.display = "none";
-    this.creditPaymentOption.style.display = "block";
-  };
-
-  private showPaypalPaymentOption = (): void => {
-    this.creditPaymentOption.style.display = "none";
-    this.paypalPaymentOption.style.display = "block";
-  };
-
-  private toggleBillingSection = (): void => {
-    if (this.sameAsShippingCheckbox.checked) {
-      this.billingSection.style.display = "none";
-    } else {
-      this.billingSection.style.display = "block";
-    }
-  };
 }
