@@ -15,7 +15,6 @@ export class CheckoutPage extends LitElement {
     this.paypalSelectedButton.addEventListener("click", this.showPaypalPaymentOption);
     this.sameAsShippingCheckbox.addEventListener("change", this.toggleBillingSection);
 
-    // Initially, hide the PayPal payment option
     this.paypalPaymentOption.style.display = "none";
   }
 
