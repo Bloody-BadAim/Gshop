@@ -280,529 +280,334 @@ export class Root extends LitElement {
         }
     `;
   
-@state()
-private _merchItems: MerchItem[] = [
-   
-];
-    @state()
-    private _currentPage: RouterPage = RouterPage.ProductCataloguePage;
 
-    @state()
-    private _isLoggedIn: boolean = false;
-
-    @state()
-    private _orderItems: OrderItem[] = [
-     
-        {
-            id: 4,
-            name: "Helldiverss",
-            description: "",
-            price: 21,
-            imageURLs: [""],
-            categoryId: 0,
-        },
-        {
-            id: 17,
-            name: "Lost in Dissonance",
-            description: "",
-            price: 70,
-            imageURLs: [""],
-            categoryId: 0,
-        },
-        {
-            id: 19,
-            name: "Bomb squad",
-            description: "",
-            price: 78,
-            imageURLs: [""],
-            categoryId: 0,
-        },
-        {
-            id: 15,
-            name: "Tanner de Virus Scanner",
-            description: "",
-            price: 65,
-            imageURLs: [""],
-            categoryId: 0,
-        },
-    ];
-
-    @state()
-    public _cartItemsCount: number = 0;
-
-    @state()
-    public _currentProductId: number = 3;
-
-    
-    @state()
-    private _isAdmin: boolean = false;
-
-    @state()
-    private _selectedImageIds: number[] = [];
-
-    @state()
-    private isModalOpen: boolean = false;
-
-
-    public setCurrentProductId(id: number): void {
-        this._currentProductId = id;
-    }
-
-    private _userService: UserService = new UserService();
-    private _tokenService: TokenService = new TokenService();
+  @state()
+  private _merchItems: MerchItem[] = [];
   
+  @state()
+  private _orderItems: OrderItem[] = [];
 
-    public async connectedCallback(): Promise<void> {
-        super.connectedCallback();
-        await this.fetchProducts();
-        this.loadCartFromSession();
-        await this.getWelcome();
-        this._getUserLoggedInStatus();
-    }
+  @state()
+  private _currentPage: RouterPage = RouterPage.ProductCataloguePage;
 
-    /**
-     * Check if the current token is valid and update the cart item total
-     */
-    private async getWelcome(): Promise<void> {
-        const result: UserHelloResponse | undefined = await this._userService.getWelcome();
+  @state()
+  private _isLoggedIn: boolean = false;
 
-        if (result) {
-            this._isLoggedIn = true;
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-enum-comparison
-            this._isAdmin = result.authorizationLevel === "admin";
-        }
-    }
+  @state()
+  private _cartItemsCount: number = 0;
 
-        /**
-     * Load cart items from session storage
-     */
-        private loadCartFromSession(): void {
-            const cart: string | null = sessionStorage.getItem("cart");
-            if (cart) {
-                this._cartItemsCount = JSON.parse(cart).length;
-            } else {
-                this._cartItemsCount = 0;
-            }
-        }
+  @state()
+  private _currentProductId: number = 3;
 
-         /**
-     * Save cart items to session storage
-     */
-    private saveCartToSession(cart: OrderItem[]): void {
-        sessionStorage.setItem("cart", JSON.stringify(cart));
-        this._cartItemsCount = cart.length;
-    }
+  @state()
+  private _isAdmin: boolean = false;
 
-    /**
-     * Handler for the cart button
-     */
-    private clickCartButton(): void {
-        const cart: string | null = sessionStorage.getItem("cart");
-        const cartItems:any = cart ? JSON.parse(cart) : [];
+  @state()
+  private _selectedImageIds: number[] = [];
 
-        alert(
-            `You have the following products in your cart:\r\n- ${
-                cartItems.map((item: OrderItem) => item.name).join("\r\n- ") || "None"
-            }`
-        );
-    }
+  @state()
+  private isModalOpen: boolean = false;
 
-    /**
-     * Handler for the logout button
-     */
-    private async clickLogoutButton(): Promise<void> {
-        await this._userService.logout();
+  private _userService: UserService = new UserService();
+  private _tokenService: TokenService = new TokenService();
 
-        this._tokenService.removeToken();
-        sessionStorage.removeItem("cart"); 
+  public async connectedCallback(): Promise<void> {
+      super.connectedCallback();
+      await this.fetchProducts();
+      this.loadCartFromSession();
+      await this.getWelcome();
+      this._getUserLoggedInStatus();
+  }
 
-        this._isLoggedIn = false;
-        this._cartItemsCount = 0;
-    }
+  private async getWelcome(): Promise<void> {
+      const result: UserHelloResponse | undefined = await this._userService.getWelcome();
 
-    private openImageSelectionModal(): void {
-        this.isModalOpen = true;
-    }
+      if (result) {
+          this._isLoggedIn = true;
+          this._isAdmin = result.authorizationLevel === "admin";
+      }
+  }
 
-    private closeImageSelectionModal(): void {
-        this.isModalOpen = false;
-    }
-    private handleSaveSelection(event: CustomEvent): void {
-        this._selectedImageIds = event.detail;
-        localStorage.setItem("selectedImageIds", JSON.stringify(this._selectedImageIds));
-        this.closeImageSelectionModal();
-        window.location.reload();
-    }
+  private loadCartFromSession(): void {
+      const cart: string | null = sessionStorage.getItem("cart");
+      if (cart) {
+          this._cartItemsCount = JSON.parse(cart).length;
+      } else {
+          this._cartItemsCount = 0;
+      }
+  }
 
-    /**
-     * Handler for the "Add to cart"-button
-     *
-     * @param orderItem Order item to add to the cart
-     */
-    private addItemToCart(orderItem: OrderItem): void {
-        const cart: string | null = sessionStorage.getItem("cart");
-        const cartItems: any = cart ? JSON.parse(cart) : [];
-        cartItems.push(orderItem);
-        this.saveCartToSession(cartItems);
-    }
+  private saveCartToSession(cart: OrderItem[]): void {
+      sessionStorage.setItem("cart", JSON.stringify(cart));
+      this._cartItemsCount = cart.length;
+  }
 
-    /**
-     * Renders the components
-     */
-  
-    private renderContent(): TemplateResult {
-        switch (this._currentPage) {
-            case RouterPage.Login: return this.renderLogin();
-            case RouterPage.Register: return this.renderRegister();
-            case RouterPage.ProductPage: return this.renderProductPage();
-            case RouterPage.ProductCataloguePage: return this.renderProductCataloguePage();
-            case RouterPage.CartPage: return this.renderCartPage();
-            case RouterPage.AdminPage: return this.renderAdminPage();
-            default: return this.renderHome();
-        }
-    }
+  private clickCartButton(): void {
+      const cart: string | null = sessionStorage.getItem("cart");
+      const cartItems: any = cart ? JSON.parse(cart) : [];
 
-    private renderProductPage(): TemplateResult {
-        return html`<product-page
-            .currentProductId="${this._currentProductId}"
-            .switchPage="${this.switchPage.bind(this)}"
-        ></product-page>`;
-    }
+      alert(
+          `You have the following products in your cart:\r\n- ${
+              cartItems.map((item: OrderItem) => item.name).join("\r\n- ") || "None"
+          }`
+      );
+  }
 
-    private renderProductCataloguePage(): TemplateResult {
-        return html`<product-catalogue-page
-            .switchPage="${this.switchPage.bind(this)}"
-            .setCurrentProductId="${this.setCurrentProductId.bind(this)}"
-        ></product-catalogue-page>`;
-    }
-    public switchPage(route: RouterPage): void {
-        this._currentPage = route;
-        console.log(route);
-    }
-    private renderAdminPage(): TemplateResult {
-        return html`<admin-page .switchPage="${this.switchPage.bind(this)}"></admin-page>`;
-    }
+  private async clickLogoutButton(): Promise<void> {
+      await this._userService.logout();
+      this._tokenService.removeToken();
+      sessionStorage.removeItem("cart");
+      this._isLoggedIn = false;
+      this._cartItemsCount = 0;
+  }
 
-    private renderCartPage(): TemplateResult {
-        return html`<cart-page .switchPage="${this.switchPage.bind(this)}"></cart-page>`;
-    }
+  private openImageSelectionModal(): void {
+      this.isModalOpen = true;
+  }
 
-    private renderLogin(): TemplateResult {
-        return html`<login-page .switchPage="${this.switchPage.bind(this)}"></login-page>`;
-    }
+  private closeImageSelectionModal(): void {
+      this.isModalOpen = false;
+  }
 
-    private renderRegister(): TemplateResult {
-        return html`<register-page .switchPage="${this.switchPage.bind(this)}"></register-page>`;
-    }
-    
-    private async fetchProducts(): Promise<void> {
-        try {
-            const response = await fetch('http://localhost:3001/products');
-            if (!response.ok) {
-                throw new Error('Network response was not ok ' + response.statusText);
-            }
-            const data: OrderItem[] = await response.json();
-            console.log('Fetched products:', data); // Log the fetched data
-            
-        
-            const merchandise = data.filter(item => item.categoryName === "Merchandise");
-            const games = data.filter(item => item.categoryName === "Games");
-            
-            const topgames = games.sort((a, b) => parseFloat(b.price) - parseFloat(a.price)).slice(0, 4);
-    
-            const topMerchandise = merchandise.sort((a, b) => parseFloat(b.price) - parseFloat(a.price)).slice(0, 4);
+  private handleSaveSelection(event: CustomEvent): void {
+      this._selectedImageIds = event.detail;
+      localStorage.setItem("selectedImageIds", JSON.stringify(this._selectedImageIds));
+      this.closeImageSelectionModal();
+      window.location.reload();
+  }
 
-            this._merchItems = topMerchandise;
-            this._orderItems = topgames;
-            this.requestUpdate();
-        } catch (error) {
-            console.error('Error fetching products:', error);
-        }
-    
-    }
+  private addItemToCart(orderItem: OrderItem): void {
+      const cart: string | null = sessionStorage.getItem("cart");
+      const cartItems: any = cart ? JSON.parse(cart) : [];
+      cartItems.push(orderItem);
+      this.saveCartToSession(cartItems);
+  }
 
-    /**
-     * Renders the home page, which contains a list of all order items.
-     */
-    private renderHome(): TemplateResult {
-    const orderItems: TemplateResult[] = this._orderItems.map((e) => this.renderOrderItem(e));
-    const _m: TemplateResult[] = this._merchItems.map((e) => this.renderOrderItem(e));
-// console.log("edsvcvdx");
-//     console.log('Order items:', this._orderItems); // Log the order items
-//     console.log('Merchandise items:', this._merchItems);
-        if (orderItems.length === 0) {
-        }
-        const merchItems: TemplateResult[] = this._merchItems.map((e) => this.renderOrderItem(e));
-    
-                
+  private renderContent(): TemplateResult {
+      switch (this._currentPage) {
+          case RouterPage.Login: return this.renderLogin();
+          case RouterPage.Register: return this.renderRegister();
+          case RouterPage.ProductPage: return this.renderProductPage();
+          case RouterPage.ProductCataloguePage: return this.renderProductCataloguePage();
+          case RouterPage.CartPage: return this.renderCartPage();
+          case RouterPage.AdminPage: return this.renderAdminPage();
+          default: return this.renderHome();
+      }
+  }
 
+  private renderProductPage(): TemplateResult {
+      return html`<product-page
+          .currentProductId="${this._currentProductId}"
+          .switchPage="${this.switchPage.bind(this)}"
+      ></product-page>`;
+  }
 
-//         const data: any = this._productService.getProduct(this.currentProductId);
-// console.log(data);
-        return html`
-            <header>
-                <div class="wrapper">
-                    <nav class="navbar">
-                        <div class="navbar-logo" @click=${(): void => {
-                            this._currentPage = RouterPage.Home;
-                        }}>
-                            <a href="#">
-                                <img src="/assets/img/logo.png" alt="Logo" class="logo">
-                            </a>
-                        </div>
-                        <div class="navigation">
-                            <form class="nav-search" @click=${(): void => {
-                                this._currentPage = RouterPage.Home;
-                            }}>
-                                <input type="text" placeholder="Search for products.." class="search-bar">
-                            </form>
-                            <ul class="navbar-links">
-                                <a href="#" @click=${(): void => {
-                                    this.switchPage(RouterPage.ProductPage);
-                                }}>Products</a>
-                                <a href="#" @click=${(): void => {
-                                    this.switchPage(RouterPage.ProductCataloguePage);
-                                }}>Catalogue</a>
-                                <a href="#" @click=${(): void => {
-                                    this.switchPage(RouterPage.CartPage);
-                                }}>Shopping Cart</a>
-                                ${this._isLoggedIn ? nothing : html`<a href="#" @click=${(): void => this.switchPage(RouterPage.Login)}>Login</a>`}
-                                ${this._isLoggedIn ? nothing : html`<a href="#" @click=${(): void => this.switchPage(RouterPage.Register)}>Sign Up</a>`}
-                                ${this._isLoggedIn ? html`<a href="#" @click=${async (): Promise<void> => await this.clickLogoutButton()}>Log out</a>` : nothing}
-                                ${this._isLoggedIn && this._isAdmin ? html`<a href="#" @click=${(): void => this.switchPage(RouterPage.AdminPage)}>Admin</a>` : nothing}
-                                <a href="#" @click=${(): void => this.switchPage(RouterPage.CartPage)}></a>
-                                <img src="/assets/img/shoppingcartlogo.png" alt="Logo" class="shoppingCart">
-                            </ul>
-                        </div>
-                    </nav>
-                </div>
-                <!-- <div class="items-container"> -->
-                <div class="item-container">
-                    <h1> Top Selling Games</h1> 
-                    <div class="order-items">${orderItems}</div>
-                    <button
-                        class="shop-button"
-                        @click=${(): void => {
-                            this.switchPage(RouterPage.ProductCataloguePage);
-                        }}
-                    >
-                       view all</button></div>
-                    
-                    <div class="item-container">
-                    <h1> Top Selling Merchandise</h1> 
-                    <div class="order-items">${merchItems}</div>
-                    <button
-                        class="shop-button"
-                        @click=${(): void => {
-                            this.switchPage(RouterPage.ProductCataloguePage);
-                        }}
-                    >
-                       view all</button></div>
-            </div>
-x            </header>
-        `;
-    }
-    
-    private renderHome(): TemplateResult {
-        // Load selected images from local storage
-        const storedImageIds: string | null = localStorage.getItem("selectedImageIds");
-        if (storedImageIds) {
-            this._selectedImageIds = JSON.parse(storedImageIds);
-        }
-    
-        const selectedOrderItems: OrderItem[] = this._orderItems.filter(item => this._selectedImageIds.includes(item.id));
-        const orderItems: TemplateResult[] = selectedOrderItems.map((e) => this.renderOrderItem(e));
-    
-        const selectedMerchItems: MerchItem[] = this._merchItems.filter(item => this._selectedImageIds.includes(item.id));
-        const merchItems: TemplateResult[] = selectedMerchItems.map((e) => this.renderOrderItem(e));
-    
-        return html`
-            <div>
-                <header>
-                    ${this._isLoggedIn ? nothing : html``}
-                    <div class="headerImage">
-                        <img class="imageBackground" src="https://lucastars.hbo-ict.cloud/media/028a6097ac954df188cea4cd66bbde3f/00000006000000000000000000000000.png"/>
-                    </div>
-                    <div class="item-container">
-                        <h1>Top Selling Games</h1>
-                        <div class="order-items">${orderItems}</div>
-                        <button class="shop-button" @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
-                            View all
-                        </button>
-                    </div>
-                    <div class="item-container">
-                        <h1>Top Selling Merchandise</h1>
-                        <div class="order-items">${merchItems}</div>
-                        <button class="shop-button" @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
-                            View all
-                        </button>
-                    </div>
-                    ${this._isAdmin ? html`
-                        <button @click="${this.openImageSelectionModal}">Select Images for Home Page</button>
-                    ` : nothing}
-                </header>
-            </div>
-        `;
-    }
-    
-    private renderOrderItem(orderItem: OrderItem): TemplateResult {
-        const imgSrc: string = `/public/assets/productPhotos/${orderItem.id}.png`;
-    
-        return html`
-            <div @click="${(): void => { this.handleProductClick(orderItem.id); }}" class="order-item">
-                <div class="item-image"><img src="${imgSrc}" alt="${orderItem.name}" /></div>
-                <div class="item-details">
-                    <h2>${orderItem.name}</h2>
-                    <p>${orderItem.description}</p>
-                    <p class="price">€${orderItem.price}</p>
-                    ${this._isLoggedIn ? html`<button @click=${(): void => this.addItemToCart(orderItem)}>Toevoegen aan winkelmandje</button>` : nothing}
-                </div>
-            </div>
-        `;
-    }
-    
+  private renderProductCataloguePage(): TemplateResult {
+      return html`<product-catalogue-page
+          .switchPage="${this.switchPage.bind(this)}"
+          .setCurrentProductId="${this.setCurrentProductId.bind(this)}"
+      ></product-catalogue-page>`;
+  }
 
-    private handleProductClick(id: number): void {
-        this._currentProductId = id;
-        this.switchPage(RouterPage.ProductPage);
-    }
+  public switchPage(route: RouterPage): void {
+      this._currentPage = route;
+  }
 
-    /**
-     * Renders a single order item
-     *
-     * @param orderItem Order item to render
-     */
+  private renderAdminPage(): TemplateResult {
+      return html`<admin-page .switchPage="${this.switchPage.bind(this)}"></admin-page>`;
+  }
 
-        return html`
-            <div
-                @click="${(): void => {
-                    this.handleProductClick(orderItem.id);
-                }}"
-                class="order-item"
-            >
-                <div class="item-image"><img src="${imgSrc}" alt="${orderItem.name}" /></div>
-                <div class="item-details">
-                    <h2>${orderItem.name}</h2>
-                    
-                    <p class="price">€${orderItem.price}</p>
-                    ${this._isLoggedIn
-                        ? html`<button
-                             @click=${(): void => this.addItemToCart(orderItem)}
-                          >
-                              Toevoegen aan winkelmandje
-                          </button>`
-                        : nothing}
-                </div>
-            </div>
-        `;
-    }
+  private renderCartPage(): TemplateResult {
+      return html`<cart-page .switchPage="${this.switchPage.bind(this)}"></cart-page>`;
+  }
 
-    /**
-     * Renders the login button in the navigation
-     */
-    private renderLoginInNav(): TemplateResult {
-        if (this._isLoggedIn) {
-            return html``;
-        }
+  private renderLogin(): TemplateResult {
+      return html`<login-page .switchPage="${this.switchPage.bind(this)}"></login-page>`;
+  }
 
-        return html`<div
-            @click=${(): void => {
-                this.switchPage(RouterPage.Login);
-            }}
-        >
-            <button>Inloggen</button>
-        </div>`;
-    }
+  private renderRegister(): TemplateResult {
+      return html`<register-page .switchPage="${this.switchPage.bind(this)}"></register-page>`;
+  }
 
-    /**
-     * Renders the register button in the navigation
-     */
-    private renderRegisterInNav(): TemplateResult {
-        if (this._isLoggedIn) {
-            return html``;
-        }
+  private async fetchProducts(): Promise<void> {
+      try {
+          const response = await fetch('http://localhost:3001/products');
+          if (!response.ok) {
+              throw new Error('Network response was not ok ' + response.statusText);
+          }
+          const data: OrderItem[] = await response.json();
+          console.log('Fetched products:', data);
+          
+          const merchandise = data.filter(item => item.categoryName === "Merchandise");
+          const games = data.filter(item => item.categoryName === "Games");
+          
+          const topgames = games.sort((a, b) => parseFloat(b.price) - parseFloat(a.price)).slice(0, 4);
+          const topMerchandise = merchandise.sort((a, b) => parseFloat(b.price) - parseFloat(a.price)).slice(0, 4);
 
-        return html` <div
-            @click=${(): void => {
-                this.switchPage(RouterPage.Register);
-            }}
-        >
-            <button>Registreren</button>
-        </div>`;
-    }
+          this._merchItems = topMerchandise;
+          this._orderItems = topgames;
+          this.requestUpdate();
+      } catch (error) {
+          console.error('Error fetching products:', error);
+      }
+  }
 
-    /**
-     * Renders the cart button in the navigation
-     */
-    private renderCartInNav(): TemplateResult {
-        if (!this._isLoggedIn) {
-            return html``;
-        }
+  private renderHome(): TemplateResult {
+      const storedImageIds: string | null = localStorage.getItem("selectedImageIds");
+      if (storedImageIds) {
+          this._selectedImageIds = JSON.parse(storedImageIds);
+      }
 
-        return html`<div @click=${this.clickCartButton}>
-            <button>Winkelmandje (${this._cartItemsCount} producten)</button>
-        </div>`;
-    }
+      const selectedOrderItems: OrderItem[] = this._orderItems.filter(item => this._selectedImageIds.includes(item.id));
+      const orderItems: TemplateResult[] = selectedOrderItems.map((e) => this.renderOrderItem(e));
 
-    /**
-     * Renders the logout button in the navigation
-     */
-    private renderLogoutInNav(): TemplateResult {
-        if (!this._isLoggedIn) {
-            return html``;
-        }
+      const selectedMerchItems: MerchItem[] = this._merchItems.filter(item => this._selectedImageIds.includes(item.id));
+      const merchItems: TemplateResult[] = selectedMerchItems.map((e) => this.renderOrderItem(e));
 
-        return html`
-            <div @click=${this.clickLogoutButton}>
-                <button>Logout</button>
-            </div>
-        `;
-    }
+      return html`
+          <div>
+              <header>
+                  ${this._isLoggedIn ? nothing : html``}
+                  <div class="headerImage">
+                      <img class="imageBackground" src="https://lucastars.hbo-ict.cloud/media/028a6097ac954df188cea4cd66bbde3f/00000006000000000000000000000000.png"/>
+                  </div>
+                  <div class="item-container">
+                      <h1>Top Selling Games</h1>
+                      <div class="order-items">${orderItems}</div>
+                      <button class="shop-button" @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
+                          View all
+                      </button>
+                  </div>
+                  <div class="item-container">
+                      <h1>Top Selling Merchandise</h1>
+                      <div class="order-items">${merchItems}</div>
+                      <button class="shop-button" @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
+                          View all
+                      </button>
+                  </div>
+                  ${this._isAdmin ? html`
+                      <button @click="${this.openImageSelectionModal}">Select Images for Home Page</button>
+                  ` : nothing}
+              </header>
+          </div>
+      `;
+  }
 
-    /**
-     * Renders the e-mail input field with change-tracking
-     */
-    private renderEmail(): TemplateResult {
-        return html`<div>
-            <label for="email">E-mail</label>
-            <input
-                type="text"
-                name="email"
-                placeholder="test@test.nl"
-                value=${this._email}
-                @change=${this.onChangeEmail}
-            />
-        </div>`;
-    }
+  private renderOrderItem(orderItem: OrderItem): TemplateResult {
+      const imgSrc: string = `/public/assets/productPhotos/${orderItem.id}.png`;
 
-    /**
-     * Renders the password input field with change-tracking
-     */
-    private renderPassword(): TemplateResult {
-        return html`<div>
-            <label for="password">Wachtwoord</label>
-            <input type="password" value=${this._password} @change=${this.onChangePassword} />
-        </div>`;
-    }
+      return html`
+          <div
+              @click="${(): void => {
+                  this.handleProductClick(orderItem.id);
+              }}"
+              class="order-item"
+          >
+              <div class="item-image"><img src="${imgSrc}" alt="${orderItem.name}" /></div>
+              <div class="item-details">
+                  <h2>${orderItem.name}</h2>
+                  <p class="price">€${orderItem.price}</p>
+                  ${this._isLoggedIn
+                      ? html`<button
+                           @click=${(): void => this.addItemToCart(orderItem)}
+                        >
+                            Add to Cart
+                        </button>`
+                      : nothing}
+              </div>
+          </div>
+      `;
+  }
 
-    /**
-     * Handles changes to the e-mail input field
-     */
-    private onChangeEmail(event: InputEvent): void {
-        this._email = (event.target as HTMLInputElement).value;
-    }
+  private handleProductClick(id: number): void {
+      this._currentProductId = id;
+      this.switchPage(RouterPage.ProductPage);
+  }
 
-    /**
-     * Handles changes to the password input field
-     */
-    private onChangePassword(event: InputEvent): void {
-        this._password = (event.target as HTMLInputElement).value;
-    }
+  private _getUserLoggedInStatus(): void {
+      // Dummy method to avoid the TypeError
+      console.log("Getting user logged in status");
+  }
 
-    /**
-     * Handles changes to the name input field
-     */
-    private onChangeName(event: InputEvent): void {
-        this._name = (event.target as HTMLInputElement).value;
-    }
+  private renderLoginInNav(): TemplateResult {
+      if (this._isLoggedIn) {
+          return html``;
+      }
+
+      return html`<div
+          @click=${(): void => {
+              this.switchPage(RouterPage.Login);
+          }}
+      >
+          <button>Login</button>
+      </div>`;
+  }
+
+  private renderRegisterInNav(): TemplateResult {
+      if (this._isLoggedIn) {
+          return html``;
+      }
+
+      return html` <div
+          @click=${(): void => {
+              this.switchPage(RouterPage.Register);
+          }}
+      >
+          <button>Register</button>
+      </div>`;
+  }
+
+  private renderCartInNav(): TemplateResult {
+      if (!this._isLoggedIn) {
+          return html``;
+      }
+
+      return html`<div @click=${this.clickCartButton}>
+          <button>Cart (${this._cartItemsCount} items)</button>
+      </div>`;
+  }
+
+  private renderLogoutInNav(): TemplateResult {
+      if (!this._isLoggedIn) {
+          return html``;
+      }
+
+      return html`
+          <div @click=${this.clickLogoutButton}>
+              <button>Logout</button>
+          </div>
+      `;
+  }
+
+  private renderEmail(): TemplateResult {
+      return html`<div>
+          <label for="email">Email</label>
+          <input
+              type="text"
+              name="email"
+              placeholder="test@test.nl"
+              value=${this._email}
+              @change=${this.onChangeEmail}
+          />
+      </div>`;
+  }
+
+  private renderPassword(): TemplateResult {
+      return html`<div>
+          <label for="password">Password</label>
+          <input type="password" value=${this._password} @change=${this.onChangePassword} />
+      </div>`;
+  }
+
+  private onChangeEmail(event: InputEvent): void {
+      this._email = (event.target as HTMLInputElement).value;
+  }
+
+  private onChangePassword(event: InputEvent): void {
+      this._password = (event.target as HTMLInputElement).value;
+  }
+
+  private onChangeName(event: InputEvent): void {
+      this._name = (event.target as HTMLInputElement).value;
+  }
 }
