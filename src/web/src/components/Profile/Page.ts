@@ -64,6 +64,16 @@ export class ProfilePage extends LitElement {
             border-radius: 10px;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
+        .heading {
+      font-size: 28px;
+      font-weight: 600;
+      color: #373e98;
+      border-bottom: 1px solid #f0eeed;
+      padding: 20px 60px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
 
         .profile-info {
             text-align: center;
@@ -83,16 +93,33 @@ export class ProfilePage extends LitElement {
             font-weight: bold;
             color: #007bff;
         }
+        .profile-image {
+    width: 40px;
+    height: 40px;
+        }
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px 60px;
+            gap: 20px;
+        }
     `;
 
     protected render(): TemplateResult {
         return html`
-            <div class="profile-container">
-
-                        <div class="profile-info">
+          <div class="navlinks">
+                <a href="./" id="navlink">Home</a> <ion-icon name="chevron-forward-outline"></ion-icon>Profile
+            </div>
+        <h1 class="heading">
+        <img src="/assets/img/profile-logo.png" alt="Profile" class="profile-image" />
+        Profile
+        </h1>  <div class="profile-container">
+                        
+                        <div class="main-content">
                             <h2>${this.name}</h2>
                             <p>${this.email}</p>
                             <p class="authorization">Authorization Level: ${this.authorizationLevel}</p>
+                            
                         </div>
                     
             </div>

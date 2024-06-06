@@ -727,6 +727,14 @@ footer {
 
     @state()
     private _selectedImagePaths: string[] = [];
+     // State to hold the list of order items
+    @state()
+    private orderItems: OrderItem[] = [];
+
+    // State to track the selected category
+    @state()
+    private selectedCategory?: 1 | 2;
+
 
     @state()
     private isModalOpen: boolean = false;
@@ -1044,6 +1052,18 @@ footer {
     }
     
 
+    // Event handler for category selection
+    private async handleCategoryClick(categoryId: number): Promise<void> {
+        await this.loadOrderItems(categoryId);
+        console.log(categoryId);
+    }
+
+    
+     private handleViewAllClick(): void {
+            this.switchPage(RouterPage.ProductCataloguePage);
+            void this.handleCategoryClick(2);
+        }
+
     private renderHome(): TemplateResult {
         // Load selected images from local storage
         const storedImageIds: string | null = localStorage.getItem("selectedImageIds");
@@ -1060,11 +1080,12 @@ footer {
             .filter((item) => this._selectedImageIds.includes(item.id))
             .slice(0, 3); // Ensure only top 3 items are selected
         const merchItems: TemplateResult[] = selectedMerchItems.map((e) => this.renderOrderItem(e));
+       
 
         return html`
-            <div>
-                ${this._isLoggedIn ? nothing : html``}
-                <div class="wrapper2">
+        <div>
+            ${this._isLoggedIn ? nothing : html``}
+            <div class="wrapper2">
                 <div class="slideshows">
                     <div class="slideshow slideshow--hero">
                         <div class="slides">
@@ -1105,7 +1126,7 @@ footer {
             <div class="item-container">
                 <h1>Top Selling Merchandise</h1>
                 <div class="order-items">${merchItems}</div>
-                <button @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
+                <button @click=${this.handleViewAllClick}>
                     View all
                 </button>
             </div>
@@ -1116,10 +1137,11 @@ footer {
                               change the products for Home Page
                           </button>
                       </div>
-                      `
-                    : nothing}
-            </div>
-        `;
+                  `
+                : nothing}
+        </div>
+    `;
+
     }
 
     private renderOrderItem(orderItem: OrderItem): TemplateResult {
