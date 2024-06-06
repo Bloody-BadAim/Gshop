@@ -6,6 +6,7 @@ export enum RouterPage {
     CartPage = "cartPage",
     ProductCataloguePage = "productCataloguePage",
     AdminPage = "AdminPage",
+    ProfilePage ="profile-page",
     Modal = "modal",
     CheckoutPage = "checkout",
 

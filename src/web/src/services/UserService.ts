@@ -113,4 +113,27 @@ export class UserService {
 
         return true;
     }
+
+    public async getUserData(): Promise<UserDataResponse | undefined> {
+        const token: string | undefined = this._tokenService.getToken();
+
+        if (!token) {
+            console.error("Token is not available");
+            return undefined;
+        }
+
+        console.log("Retrieved token:", token);
+
+        const response: Response = await fetch(`${viteConfiguration.API_URL}user`, {
+            method: "GET",
+            headers: { ...headers, Authorization: `Bearer ${token}` },
+        });
+
+        if (!response.ok) {
+            console.error(response);
+            return undefined;
+        }
+
+        return (await response.json()) as UserHelloResponse;
+    }
 }

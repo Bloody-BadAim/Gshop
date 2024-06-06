@@ -6,6 +6,7 @@ import { OrderItem } from "@shared/types/OrderItem";
 import { TokenService } from "../services/TokenService";
 import { UserHelloResponse } from "@shared/responses/UserHelloResponse";
 import { ProductService } from "../services/ProductService";
+//import "./Profile/Page";
 import "./Product/Page";
 import "./Login/Page";
 import "./Register/Page";
@@ -20,83 +21,92 @@ import { MerchItem } from "@shared/types/merchItem";
 export class Root extends LitElement {
     [x: string]: any;
     public static styles = css`
-        .service {
-            background-color: rgb(54, 62, 152);
-            color: white;
-            text-align: center;
-        }
-        .headerImage {
-            background-color: white;
-            display: flex;
-            justify-content: center;
-            padding: 20px 0;
-        }
-        .selectbtn {
-            display: flex;
-            justify-content: center;
-            padding: 20px 0;
-        }
-        .imageBackground {
-            width: 70%;
-            height: auto;
-            overflow: auto;
-            justify-content: center;
-            align-items: center;
-            margin: 0 auto;
-        }
+       .profile-image {
+    width: 40px;
+    height: 40px;
+}
 
-        button {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 10px 20px;
-            background-color: #373e98;
-            color: #ffffff;
-            font-family: "Arial", sans-serif;
-            font-size: 14px;
-            font-weight: 700;
-            border-radius: 30px;
-            border: none;
-            cursor: pointer;
-            text-decoration: none;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
-            margin-top: 20px;
-            transition: background-color 0.3s, transform 0.3s;
-        }
-        button:hover {
-            background-color: #4a4fbf;
-        }
-        .footer-section {
-            display: inline-block;
-            margin: 70px;
-        }
-        .footer {
-        }
-        .order-items {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-          
-        }
+.shopping-cart-image {
+    width: 40px;
+    height: 40px;
+}
 
-        .order-item {
-            padding: 16px;
-            text-align: center;
-            border-radius: 20px;
-            box-shadow: 1px 2px 3px 0 rgba(0, 0, 0, 0.46);
-            word-wrap: break-word;
-        }
+.headerImage {
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
 
-        .order-item img {
-            width: 100%;
-            height: auto;
-            object-fit: cover;
-            border-radius: 10px;
-            margin-bottom: 10px;
-        }
+.selectbtn {
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
 
-        .item-details h2, .item-details p {
+.imageBackground {
+    width: 70%;
+    height: auto;
+    overflow: auto;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+
+button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    background-color: #373e98;
+    color: #ffffff;
+    font-family: "Arial", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    margin-top: 20px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+button:hover {
+    background-color: #4a4fbf;
+}
+
+.footer-section {
+    display: inline-block;
+    margin: 70px;
+}
+
+.footer {}
+
+.order-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.order-item {
+    padding: 16px;
+    text-align: center;
+    border-radius: 20px;
+    box-shadow: 1px 2px 3px 0 rgba(0, 0, 0, 0.46);
+    word-wrap: break-word;
+}
+
+.order-item img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.item-details h2, .item-details p {
     word-wrap: break-word; /* Ensures text wraps within the container */
 }
 
@@ -113,195 +123,226 @@ export class Root extends LitElement {
     background-position: center center;
 }
 
-        .shop-button {
-            display: inline-block; /* Dit zorgt ervoor dat de knop zijn width behoudt en gecentreerd kan worden met 'text-align' */
-            padding: 15px 30px;
-            background-color: rgb(54, 62, 152);
-            color: rgb(236, 174, 31);
-            font-size: 1.5em;
-            margin-top: 20px;
-            border: none;
-            cursor: pointer;
-            text-transform: uppercase;
-            border-radius: 15px;
-        }
-        .search {
-            display: flex; /* Zorgt ervoor dat de input en de knop naast elkaar worden weergegeven */
-        }
+.shop-button {
+    display: inline-block; /* Dit zorgt ervoor dat de knop zijn width behoudt en gecentreerd kan worden met 'text-align' */
+    padding: 15px 30px;
+    background-color: rgb(54, 62, 152);
+    color: rgb(236, 174, 31);
+    font-size: 1.5em;
+    margin-top: 20px;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    border-radius: 15px;
+}
 
-        .button-container {
-            display: flex;
-            justify-content: center; /* Horizontaal centreren */
-            margin: 20px 0; /* Voeg wat verticale marge toe */
-        }
+.search {
+    display: flex; /* Zorgt ervoor dat de input en de knop naast elkaar worden weergegeven */
+}
 
-        .search input[type="text"] {
-            margin-right: 20px; /* Voeg wat ruimte toe tussen de input en de knop */
-            padding: 15px;
-            width: 280px;
-        }
+.button-container {
+    display: flex;
+    justify-content: center; /* Horizontaal centreren */
+    margin: 20px 0; /* Voeg wat verticale marge toe */
+}
 
-        header {
-            background-color: #fbfbfa;
-            padding: 10px;
-            justify-content: center; /* Horizontaal centreren */
-            align-items: center;
-        }
+.search input[type="text"] {
+    margin-right: 20px; /* Voeg wat ruimte toe tussen de input en de knop */
+    padding: 10005px;
+    width: 280px;
+}
 
-        main {
-            padding: 10px;
-        }
+header {
+    background-color: #fbfbfa;
+    padding: 10px;
+    justify-content: center; /* Horizontaal centreren */
+    align-items: center;
+}
 
-        .copyright {
-            background-color: #ecae20;
-            padding: 10px;
-            text-align: center;
-        }
+main {
+    padding: 10px;
+}
 
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+.copyright {
+    background-color: #ecae20;
+    padding: 10px;
+    text-align: center;
+}
 
-        nav .logo img {
-            width: auto;
-            height: 100px;
-            cursor: pointer;
-        }
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 
-        .shoppingCart {
-            height: 50px;
-            width: auto;
-            float: right;
-        }
+nav .logo img {
+    width: auto;
+    height: 100px;
+    cursor: pointer;
+}
 
-        .form {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+.shoppingCart {
+    height: 40px;
+    width: auto;
+    float: right;
+}
 
-        .form label {
-            display: block;
-            margin-bottom: 5px;
-        }
-        .navbar {
-            background-color: white; /* Blauwe achtergrondkleur */
-            overflow: hidden; /* Om ervoor te zorgen dat de inhoud niet uitsteekt */
-            border-radius: 8px;
-            margin-right: 40px;
-            padding: 4px 10px;
-        }
-        .navbar a {
-            float: left; /* Laat de links naast elkaar uitlijnen */
-            display: flex; /* Maakt de links een blok element */
-            color: black; /* Tekstkleur wit */
-            text-align: center; /* Centreer de tekst */
-            padding: 14px 20px; /* Ruimte binnen de links */
-            text-decoration: none; /* Geen onderstreping onder de links */
-            justify-content: space-between;
-        }
-        .items-container {
-            background-color: rgb(54, 62, 152);
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 
-            .items-container {
-                background-color: rgb(54, 62, 152);
-            }
-        }
-        .navbar-links {
-            display: flex;
-            gap: 14px;
-            margin: 0;
-        }
+.form label {
+    display: block;
+    margin-bottom: 5px;
+}
 
-        ul .navbar-links a {
-            color: #fff;
-            text-decoration: none;
-        }
+.navbar {
+    background-color: white; /* Blauwe achtergrondkleur */
+    overflow: hidden; /* Om ervoor te zorgen dat de inhoud niet uitsteekt */
+    border-radius: 8px;
+    margin-right: 40px;
+    padding: 4px 10px;
+    display: flex;
+    align-items: center; /* Vertically align items in the center */
+    width:100%;
+}
 
-        .nav-shop {
-            margin: 20px;
-            flex-grow: 1;
-        }
+.navbar a {
+    float: left; /* Laat de links naast elkaar uitlijnen */
+    display: flex; /* Maakt de links een blok element */
+    color: black; /* Tekstkleur wit */
+    text-align: center; /* Centreer de tekst */
+    padding: 14px 20px; /* Ruimte binnen de links */
+    text-decoration: none; /* Geen onderstreping onder de links */
+    justify-content: space-between;
+}
 
-        .search-bar {
-            width: 60vw;
-            margin-bottom: 30px;
-            align-items: center;
-            height: 36px;
-            padding: 0px;
-            border-color: #373e98;
-            border-width: 2px;
-            border-radius: 15px;
-            color: #000000;
-            text-indent: 5px;
-            font-size: larger;
-        }
-        footer {
-            color: #ecae20;
-            bottom: 0;
-            background-color: #373e98;
-            min-height: fit-content;
-            height: auto;
-        }
+.items-container {
+    background-color: rgb(54, 62, 152);
+}
 
-        .footer-content {
-            color: #ecae20;
-            display: flex;
-            justify-content: left;
-            margin-left: 1px;
-            flex-direction: row;
-            min-height: fit-content;
-        }
+.navbar-links {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding:0px;
+    font-size: medium;
+}
 
-        .footer-column {
-            margin-top: 14px;
-            padding: 0px 10px;
-            border-right: 2px solid #ffffff;
-            border-radius: 1px;
-            min-width: 0;
-            flex-grow: 1;
-        }
+ul .navbar-links a {
+    color: #fff;
+    text-decoration: none;
+}
 
-        .footer-column ul {
-            list-style-type: none;
-            padding: 0;
-        }
+.nav-shop {
+    margin: 20px;
+    flex-grow: 1;
+}
 
-        .footer-column ul li {
-            margin-bottom: 5px;
-        }
+.search-bar {
+    width: 70vw;
+    margin-bottom: 30px;
+    align-items: center;
+    height: 36px;
+    padding: 0px;
+    border-width: 2px;
+    border-radius: 15px;
+    color: #000000;
+    background-color: lightgrey;
+    text-indent: 40px; /* Zorg ervoor dat de tekst voorbij het zoeklogo begint */
+    font-size: larger;
+    margin-right: 20px;
+    background-image: url("/public/assets/img/search-logo.png");
+    background-repeat: no-repeat;
+    background-position: 15px center; /* Plaats het zoeklogo in het midden links */
+    background-size: 30px; /* Pas de grootte van het zoeklogo aan */
+    
+    /* Gebruik dezelfde border als in Figma */
+    border-color:white; /* Pas dit aan naar de border kleur van Figma */
+}
 
-        .footer-column h3 {
-            text-transform: uppercase;
-            color: #ecae20;
-            font-family: Inter;
-            font-size: 16px;
-            font-style: normal;
-            font-weight: 700;
-            line-height: 150%;
-            /* 36px */
-        }
 
-        .footer-column:last-child {
-            border: none;
-        }
+footer {
+    color: #ecae20;
+    bottom: 0;
+    background-color: #373e98;
+    min-height: fit-content;
+    height: auto;
+}
 
-        .footer-column:first-child {
-            padding-left: 0;
-        }
+.footer-content {
+    color: #ecae20;
+    display: flex;
+    justify-content: left;
+    margin-left: 1px;
+    flex-direction: row;
+    min-height: fit-content;
+}
 
-        .footer-link {
-            color: #ecae20;
-            font-family: Inter;
-            font-size: 13px;
-            font-style: normal;
-            font-weight: 500;
-            line-height: 150%;
-            /* 36px */
-            text-transform: capitalize;
-        }
+.footer-column {
+    margin-top: 14px;
+    padding: 0px 10px;
+    border-right: 2px solid #ffffff;
+    border-radius: 1px;
+    min-width: 0;
+    flex-grow: 1;
+}
+
+.footer-column ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 5px;
+}
+
+.footer-column h3 {
+    text-transform: uppercase;
+    color: #ecae20;
+    font-family: Inter;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 150%;
+}
+
+.footer-column:last-child {
+    border: none;
+}
+
+.footer-column:first-child {
+    padding-left: 0;
+}
+
+.footer-link {
+    color: #ecae20;
+    font-family: Inter;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 150%;
+    text-transform: capitalize;
+}
+
+.nav-search {
+    display: flex;
+    align-items: center; /* Vertically align items in the center */
+}
+
+.navbar-logo {
+    margin-right: auto; /* Push the search bar and icons to the right */
+}
+
+.wrapper {
+    display: flex;
+    justify-content: space-between; /* Horizontally align items with space in between */
+    align-items: center; /* Vertically align items in the center */
+}
+
+        
 
         /* Responsive styles*/
 
@@ -456,6 +497,8 @@ export class Root extends LitElement {
                 return this.renderCartPage();
             case RouterPage.AdminPage:
                 return this.renderAdminPage();
+            case RouterPage.ProfilePage:
+                return this.renderProfilePage();
             default:
                 return this.renderHome();
         }
@@ -482,6 +525,9 @@ export class Root extends LitElement {
 
     private renderAdminPage(): TemplateResult {
         return html`<admin-page .switchPage="${this.switchPage.bind(this)}"></admin-page>`;
+    }
+    private renderProfilePage(): TemplateResult {
+        return html`<profile-page .switchPage="${this.switchPage.bind(this)}"></profile-page>`;
     }
 
     private renderCartPage(): TemplateResult {
@@ -517,8 +563,21 @@ export class Root extends LitElement {
                                 @click=${(): void => {
                                     this._currentPage = RouterPage.Home;
                                 }}
-                            >
+                            > 
                                 <input type="text" placeholder="Search for products.." class="search-bar" />
+                                <a href="#" @click=${(): void => {
+                                    this.switchPage(RouterPage.CartPage);
+                                }}><img src="/assets/img/shoppingcartlogo.png" alt="Logo" class="shopping-cart-image" /></a>
+
+                                
+                                <a 
+                                href="#" 
+                                @click=${(): void =>
+                                 {this.switchPage(RouterPage.ProfilePage);
+                                }}> 
+                                    
+                                 <img src="/assets/img/profile-logo.png" alt="Logo" class="profile-image" />
+                                 </a>
                             </form>
                             <ul class="navbar-links">
                                 <a
@@ -535,13 +594,7 @@ export class Root extends LitElement {
                                     }}
                                     >Catalogue</a
                                 >
-                                <a
-                                    href="#"
-                                    @click=${(): void => {
-                                        this.switchPage(RouterPage.CartPage);
-                                    }}
-                                    >Shopping Cart</a
-                                >
+                            
                                 ${this._isLoggedIn
                                     ? nothing
                                     : html`<a href="#" @click=${(): void => this.switchPage(RouterPage.Login)}
@@ -568,8 +621,7 @@ export class Root extends LitElement {
                                           >Admin</a
                                       >`
                                     : nothing}
-                                <a href="#" @click=${(): void => this.switchPage(RouterPage.CartPage)}></a>
-                                <img src="/assets/img/shoppingcartlogo.png" alt="Logo" class="shoppingCart" />
+                               
                             </ul>
                         </div>
                     </nav>
@@ -618,6 +670,7 @@ export class Root extends LitElement {
                 : nothing}
         `;
     }
+    
 
     private renderHome(): TemplateResult {
         // Load selected images from local storage

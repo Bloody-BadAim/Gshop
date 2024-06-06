@@ -130,7 +130,57 @@ export class UserController {
             message: "You are logged out.",
         });
     }
+
+
+    public async getUserData( 
+        req: Request,
+        res: Response,
+    ): Promise<void> {
+        const authHeader: string | undefined = req.headers["authorization"];
+        const token: string | undefined = authHeader && authHeader.split(" ")[1];
+    
+        if (!token) {
+            console.log("No token provided");
+            res.status(401).send("Unauthorized");
+            return;
+        }
+        console.log("Retrieved token:", token);
+    
+        try {
+            const decodedToken: CustomJwtPayload = jwt.verify(token, process.env.JWT_SECRET_KEY) as CustomJwtPayload;
+            const userId: number = decodedToken.userId;
+    
+
+     
+
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+            
+            const getUserDataQuery: string = `
+            SELECT name, email,authorizationLevel
+            FROM user WHERE id = ?
+            `;
+            const UserData: any[] = await queryDatabase<any[]>(connection, getUserDataQuery, [userId]);
+            console.log("data is sorted", UserData);
+
+            
+
+           
+
+            res.json(UserData);
+        }  finally {
+            if (connection) {
+                await connection.release();
+            }
+        }
+    }catch (error) {
+            console.error("Failed to fetch user data:", getErrorMessage(error));
+            res.status(500).json({ message: "Internal server error", error: getErrorMessage(error) });
+        }
 }
+}
+    
 
 // // Add utility function for error messages
 // function getErrorMessage(error: unknown): string {

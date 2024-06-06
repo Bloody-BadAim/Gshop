@@ -23,6 +23,7 @@ router.post("/users/register", userController.register.bind(userController));
 router.post("/users/login", userController.login.bind(userController));
 router.get("/users/hello", handleTokenBasedAuthentication, userController.hello.bind(userController));
 router.get("/users/logout", userController.logout.bind(userController));
+router.get("/user",userController.getUserData.bind(userController));
 
 // Product routes
 router.post("/products", (req, res, next) => {
