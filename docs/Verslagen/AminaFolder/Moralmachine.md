@@ -12,7 +12,14 @@ https://www.moralmachine.net/results/1658593603
 
 **Reflectie:** Tijdens het maken van de test heb ik, zoals eerder vermeld, weinig aandacht besteed aan de specifieke kenmerken van personen. Het is daarom opmerkelijk dat ik toch op bepaalde punten een hogere voorkeur had. Ik ga er daarom vanuit dat bepaalde resultaten voornamelijk op toeval berustten. Ik nam alle beslissingen met het principe in gedachten dat elk mensenleven evenveel waard is en dat bijv. sociale status geen rol mag spelen bij dergelijke beslissingen. In gevallen waarbij de dilemma's even zwaar wogen, koos ik ervoor om niet in te grijpen en de situatie te laten verlopen zoals gepland. Hoewel mijn ideale situatie zou zijn dat geen enkel leven verloren gaat, zou ik achter deze principes staan als er geen andere optie is. Desondanks blijf ik mijn keuzes discutabel vinden, puur omdat ik van mening ben dat ik het recht nidet heb om te beslissen over leven en dood (daarom koos ik er in bepaalde dilemma's voor om niet in te grijpen).
 
+Een ander belangrijk aspect was mijn neiging om de passagiers te redden, zelfs als dit betekende dat er meer voetgangers in gevaar zouden komen. Dit komt voort uit mijn overtuiging dat als ik (als software engineer) een zelfrijdende auto had ontworpen, ik niet zou willen dat mijn consument aan de hand van mijn producten, om het leven zou komen.
+Ik ben van mening dat je als ontwikkelaar een bepaalde verantwoordelijkheid hebt, tegenover de mensen die gebruik maken van je diensten en/of producten.
+Het waarborgen van de veiligheid en welzijn van mijn klanten zou daarom altijd mijn eerste prioriteit zijn, ongeacht de situatie en zijn ernst.
+
+Het redden van passagiers, die bewust hebben gekozen om in een zelfrijdende auto te rijden (en daarmee blindelings hun vertrouwen in jouw handen leggen), zou eveneens mijn toewijding aan het beschermen van “mijn klanten” kunnen weerspiegelen.
 
 
 
-Dit proces van het maken van de opdracht heeft me erg geholpen, als het gaat om het beter herkennen van ethische aspecten. Ik merk dat ik nu veel meer bewust ben van de impact van mijn beslissingen. Het was een waardevolle ervaring die mijn inzicht in ethiek en maatschappelijke gevolgen aanzienlijk heeft vergroot.
+
+Door het doen van de test en het schrijven van deze STARR, heb ik kunnen reflecteren op mijn standpunten, oftewel mijn normen en waarden.
+Dit proces heeft me in staat gesteld om diepgaand na te denken over de ethische overwegingen die bij het zijn van een ontwikkelaar horen.
