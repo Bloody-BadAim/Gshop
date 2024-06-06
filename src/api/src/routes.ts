@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/require-await */
 /* eslint-disable @typescript-eslint/no-misused-promises */
 import { Router } from "express";
 import { UserController } from "./controllers/UserController";
@@ -51,6 +52,13 @@ router.put("/products/:id", (req, res, next) => {
 // CSV Import route
 router.post("/products/import-csv", upload.single("file"), (req, res, next) => {
     productController.importCsv(req, res).catch(next);
+});
+router.post("/selected-images", (req, res, next) => {
+    productController.saveSelectedImages(req, res).catch(next);
+});
+
+router.get("/selected-images", (req, res, next) => {
+    productController.getSelectedImages(req, res).catch(next);
 });
 
 export default router;

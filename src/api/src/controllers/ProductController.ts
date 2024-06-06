@@ -8,7 +8,6 @@ export type ProductFormResult = {
     description?: string;
     price: number;
     categoryId: number;
-    imagePath:string|null;
 };
 
 export class ProductController {
@@ -19,7 +18,7 @@ export class ProductController {
      * @returns {Promise<void>}
      */
     public async addProduct(req: Request, res: Response): Promise<void> {
-        const { name, description, price, categoryId, imagePath }: ProductFormResult = req.body;
+        const { name, description, price, categoryId }: ProductFormResult = req.body;
 
         let connection: any = null;
         try {
@@ -27,13 +26,12 @@ export class ProductController {
             await connection.beginTransaction();
 
             const productInsertSql: string =
-                "INSERT INTO product (name, description, price, categoryId, imagePath) VALUES (?, ?, ?, ?, ?)";
+                "INSERT INTO product (name, description, price, categoryId) VALUES (?, ?, ?, ?)";
             const [productInsertResult]: any = await connection.execute(productInsertSql, [
                 name,
                 description,
                 price,
                 categoryId,
-                imagePath,
             ]);
             const productId: number = productInsertResult.insertId;
 
@@ -51,7 +49,12 @@ export class ProductController {
             }
         }
     }
-
+    /**
+     * Fetches all products from the database.
+     * @param req {Request} - The request object.
+     * @param res {Response} - The response object.
+     * @returns {Promise<void>}
+     */
     public async fetchAllProducts(req: Request, res: Response, categoryId?: "1" | "2"): Promise<void> {
         let connection: any = null;
 
@@ -66,18 +69,22 @@ export class ProductController {
                 }
             }
 
-        const products: any = await queryDatabase(connection, fetchAllSql);
-        res.status(200).json(products);
-    } catch (error) {
-        console.error("Failed to fetch products:", error);
-        res.status(500).send("Failed to fetch products.");
-    } finally {
-        if (connection) {
-            await connection.release();
+            const products: any = await queryDatabase(
+                connection,
+                fetchAllSql,
+                categoryId ? [categoryId] : []
+            );
+
+            res.status(200).json(products);
+        } catch (error) {
+            console.error("Failed to fetch products:", error);
+            res.status(500).send("Failed to fetch products.");
+        } finally {
+            if (connection) {
+                await connection.release();
+            }
         }
     }
-}
-
     /**
      * Fetches a specific product by ID from the database.
      * @param id {string} - The ID of the product to fetch.
@@ -238,5 +245,55 @@ export class ProductController {
                 console.error("Error reading CSV file:", error);
                 res.status(500).send("Error reading CSV file.");
             });
+    }
+
+    public async saveSelectedImages(req: Request, res: Response): Promise<void> {
+        const { selectedImages } = req.body;
+
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+            await connection.beginTransaction();
+
+            // Clear the existing selected images
+            await connection.execute("DELETE FROM selected_images");
+
+            // Insert the new selected images
+            const insertQuery:string = "INSERT INTO selected_images (image_id) VALUES (?)";
+            for (const imageId of selectedImages) {
+                await connection.execute(insertQuery, [imageId]);
+            }
+
+            await connection.commit();
+            res.status(200).send("Selected images saved successfully.");
+        } catch (error) {
+            console.error("Failed to save selected images:", error);
+            if (connection) {
+                await connection.rollback();
+            }
+            res.status(500).send("Failed to save selected images.");
+        } finally {
+            if (connection) {
+                await connection.release();
+            }
+        }
+    }
+
+    public async getSelectedImages(req: Request, res: Response): Promise<void> {
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+            const [results] = await connection.query("SELECT image_id FROM selected_images");
+            const selectedImages: any = results.map((row: any) => row.image_id);
+
+            res.status(200).json(selectedImages);
+        } catch (error) {
+            console.error("Failed to fetch selected images:", error);
+            res.status(500).send("Failed to fetch selected images.");
+        } finally {
+            if (connection) {
+                await connection.release();
+            }
+        }
     }
 }

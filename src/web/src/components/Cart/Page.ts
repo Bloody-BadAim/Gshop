@@ -2,7 +2,10 @@ import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { ProductService } from "../../services/ProductService";
 import { CartService } from "../../services/CartService";
+import { RouterPage } from "../../utils/RouterPage";
 import "./Checkout";
+
+type SwitchPageFunction = (route: RouterPage) => void;
 
 interface CartItem {
     productId: string;
@@ -27,6 +30,9 @@ export class CartPage extends LitElement {
     @property({ type: Number })
     private shipping: number = 3.95;
 
+    @property({ type: Function })
+    public switchPage!: SwitchPageFunction;
+
     private productService: ProductService = new ProductService();
 
     public async connectedCallback(): Promise<void> {
@@ -38,11 +44,16 @@ export class CartPage extends LitElement {
         this.isLoading = true;
         const items: { productId: string; quantity: number }[] = CartService.getCartItems();
         const productPromises: Promise<CartItem>[] = items.map(async (item) => {
-            const product: any = await this.productService.getProduct(Number(item.productId));
-            product.imageUrl = product.external_product_image_url
-                ? product.external_product_image_url
-                : `../../public/assets/productPhotos/${product.id}.png`;
-            return { ...item, product };
+            try {
+                const product: any = await this.productService.getProduct(Number(item.productId));
+                product.imageUrl = product.external_product_image_url
+                    ? product.external_product_image_url
+                    : `../../public/assets/productPhotos/${product.id}.png`;
+                return { ...item, product };
+            } catch (error) {
+                console.error(`Error fetching product ${item.productId}:`, error);
+                return { ...item, product: null };
+            }
         });
 
         this.cartItems = await Promise.all(productPromises);
@@ -51,7 +62,7 @@ export class CartPage extends LitElement {
     }
 
     private calculateSubtotal(): void {
-        this.subtotal = this.cartItems.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
+        this.subtotal = this.cartItems.reduce((acc, item) => acc + (item.product?.price || 0) * item.quantity, 0);
     }
 
     private handleApplyDiscount(): void {
@@ -308,37 +319,39 @@ export class CartPage extends LitElement {
                         ${this.isLoading
                             ? html`<p>Loading...</p>`
                             : html`
-                                ${this.cartItems.map(
-                                    (item) => html`
-                                        <div class="product-card">
-                                            <div class="card">
-                                                <div class="img-box">
-                                                    <img src="${item.product.imageUrl}" alt="${item.product.name}" width="80px" class="product-img">
-                                                </div>
-                                                <div class="detail">
-                                                    <h4 class="product-name">${item.product.name}</h4>
-                                                    <div class="price">€${(item.product.price * item.quantity).toFixed(2)}</div>
-                                                    <div class="wrapper">
-                                                        <div class="product-qty">
-                                                            <div class="big-btn">
-                                                                <button id="decrement" @click="${(): void => this.handleQuantityChange(item.productId, item.quantity - 1)}">
-                                                                    <ion-icon name="remove-outline"></ion-icon>
-                                                                </button>
-                                                                <span id="quantity">${item.quantity}</span>
-                                                                <button id="increment" @click="${(): void => this.handleQuantityChange(item.productId, item.quantity + 1)}">
-                                                                    <ion-icon name="add-outline"></ion-icon>
-                                                                </button>
+                                ${this.cartItems.length === 0
+                                    ? html`<p>Your cart is empty.</p>`
+                                    : this.cartItems.map(
+                                        (item) => html`
+                                            <div class="product-card">
+                                                <div class="card">
+                                                    <div class="img-box">
+                                                        <img src="${item.product.imageUrl}" alt="${item.product.name}" width="80px" class="product-img">
+                                                    </div>
+                                                    <div class="detail">
+                                                        <h4 class="product-name">${item.product.name}</h4>
+                                                        <div class="price">€${(item.product.price * item.quantity).toFixed(2)}</div>
+                                                        <div class="wrapper">
+                                                            <div class="product-qty">
+                                                                <div class="big-btn">
+                                                                    <button id="decrement" @click="${(): void => this.handleQuantityChange(item.productId, item.quantity - 1)}">
+                                                                        <ion-icon name="remove-outline"></ion-icon>
+                                                                    </button>
+                                                                    <span id="quantity">${item.quantity}</span>
+                                                                    <button id="increment" @click="${(): void => this.handleQuantityChange(item.productId, item.quantity + 1)}">
+                                                                        <ion-icon name="add-outline"></ion-icon>
+                                                                    </button>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
+                                                    <button id="product-delete-btn" @click="${(): void => this.handleDelete(item.productId)}">
+                                                        <ion-icon name="trash-outline"></ion-icon>
+                                                    </button>
                                                 </div>
-                                                <button id="product-delete-btn" @click="${(): void => this.handleDelete(item.productId)}">
-                                                    <ion-icon name="trash-outline"></ion-icon>
-                                                </button>
                                             </div>
-                                        </div>
-                                    `
-                                )}
+                                        `
+                                    )}
                             `}
                     </section>
                     <section class="order-summary">
@@ -370,4 +383,4 @@ export class CartPage extends LitElement {
             </div>
         `;
     }
-}
+}    

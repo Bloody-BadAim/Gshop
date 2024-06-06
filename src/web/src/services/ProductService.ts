@@ -44,7 +44,38 @@ export class ProductService {
 
         return (await response.json()) as OrderItem[];
     }
+    public async getSelectedImages(): Promise<number[] | undefined> {
+        const response: Response = await fetch(`${viteConfiguration.API_URL}selected-images`, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: tokenService.getToken() ? `Bearer ${tokenService.getToken()}` : "",
+            },
+        });
 
+        if (!response.ok) {
+            console.error(response);
+            return undefined;
+        }
+
+        return (await response.json()) as number[];
+    }
+
+    public async saveSelectedImages(selectedImages: number[]): Promise<void> {
+        const response: Response = await fetch(`${viteConfiguration.API_URL}selected-images`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: tokenService.getToken() ? `Bearer ${tokenService.getToken()}` : "",
+            },
+            body: JSON.stringify({ selectedImages }),
+        });
+
+        if (!response.ok) {
+            console.error("Failed to save selected images", response);
+            throw new Error("Failed to save selected images");
+        }
+    }
     public async addProduct(product: OrderItem): Promise<OrderItem | undefined> {
         const token: string | undefined = tokenService.getToken();
         const response: Response = await fetch(`${viteConfiguration.API_URL}products`, {

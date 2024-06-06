@@ -53,6 +53,38 @@ export class Root extends LitElement {
     margin: 0 auto;
 }
 
+        button {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            background-color: #373e98;
+            color: #ffffff;
+            font-family: "Arial", sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+            margin-top: 20px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        button:hover {
+            background-color: #4a4fbf;
+        }
+        .footer-section {
+            display: inline-block;
+            margin: 70px;
+        }
+        .order-items {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            max-width: 100%;
+        }
 button {
     position: relative;
     display: inline-flex;
@@ -90,38 +122,46 @@ button:hover {
     gap: 16px;
 }
 
-.order-item {
-    padding: 16px;
-    text-align: center;
-    border-radius: 20px;
-    box-shadow: 1px 2px 3px 0 rgba(0, 0, 0, 0.46);
-    word-wrap: break-word;
-}
+        .order-item {
+            padding: 15px;
+            text-align: center;
+            max-width: 90%;
+            height: auto;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            /* background-color:#dddff3; */
+            border-radius: 25px;
+        }
 
-.order-item img {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 10px;
-}
+        .order-item img {
+            object-fit: cover;
+            max-width: 70%;
+            height: 310px;
+            margin-bottom: 5px;
+            border-radius: 25px;
+        }
 
-.item-details h2, .item-details p {
-    word-wrap: break-word; /* Ensures text wraps within the container */
-}
+        .item-details h2,
+        .item-details p {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
 
-.item-container {
-    display: block; /* Verander dit in 'block' als '.order-item' de container is voor individuele items */
-    text-align: center; /* Dit zal de 'Shop Now' knop centreren */
-    background-color: white;
-    border-radius: 20px;
-    padding: 70px;
-    margin: 70px auto; /* Dit zorgt ervoor dat '.order-item' gecentreerd wordt als het een block-level element is */
-    background-image: url("/public/assets/img/homepageAchtergrond.png");
-    background-repeat: no-repeat;
-    background-size: cover; /* Gebruik 'contain' als je wilt dat de hele afbeelding zichtbaar is */
-    background-position: center center;
-}
+        .item-container {
+            display: block;
+            text-align: center;
+            background-color: white;
+            border-radius: 20px;
+            padding: 70px;
+            margin: 0 auto;
+            background-image: url("/public/assets/img/homepageAchtergrond.png");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center center;
+        }
 
 .shop-button {
     display: inline-block; /* Dit zorgt ervoor dat de knop zijn width behoudt en gecentreerd kan worden met 'text-align' */
@@ -139,6 +179,21 @@ button:hover {
 .search {
     display: flex; /* Zorgt ervoor dat de input en de knop naast elkaar worden weergegeven */
 }
+        .shop-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: rgb(54, 62, 152);
+            color: rgb(236, 174, 31);
+            font-size: 1.5em;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            border-radius: 15px;
+        }
+        .search {
+            display: flex;
+        }
 
 .button-container {
     display: flex;
@@ -357,6 +412,310 @@ footer {
                 max-width: 15vw;
             }
         }
+        .wrapper2 {
+            position: relative;
+            height: 60vh;
+            width: 95vw;
+            overflow: hidden;
+            justify-content: center;
+            margin-left: 20px;
+        }
+
+        .slideshow {
+            position: absolute;
+            top: 0;
+
+            width: 100%;
+            height: 100%;
+            transform: translateX(-50%);
+        }
+        .slide-title {
+    position: relative;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    text-align: center;
+    width: 30%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    visibility: visible; 
+    background-color:rgba(0, 0, 0, 0.4);
+    border-radius:21px;
+}
+        .slideshow--hero {
+            z-index: 3;
+            left: 50%;
+            top: 0px;
+            width: 69%;
+            height: 100%;
+            transform: translateY(-50%) skewY(-10deg);
+            transform-origin: center;
+            overflow: hidden;
+            box-shadow: 0 0 1rem rgba(0, 0, 0, 0.25);
+        }
+
+        .slideshow--hero .slides {
+            position: absolute;
+            left: 0;
+            top: -10%;
+            width: 100vw;
+            height: 100vh;
+            animation: 11s slideshow-hero-mobile -3s infinite;
+        }
+
+        .slideshow--hero .slide1 {
+            background-image: url(/assets/productPhotos/20.png);
+            animation: 20s slides-set-1 -0.1s infinite;
+        }
+        .slideshow--hero .slide2 {
+            background-image: url(/assets/productPhotos/4.png);
+            animation: 20s slides-set-2 -0.1s infinite;
+        }
+        .slideshow--hero .slide3 {
+            background-image: url(/assets/productPhotos/15.png);
+            animation: 20s slides-set-3 -0.1s infinite;
+        }
+
+        @media (min-width: 600px) {
+            .slideshow--hero {
+                left: 50%;
+                top: 0;
+                width: 67%;
+                height: 100%;
+                transform: translateX(-50%) skewX(-10deg);
+            }
+
+            .slideshow--hero .slides {
+                top: 0;
+                left: -25%;
+                height: 100%;
+                animation: 11s slideshow-hero -3s infinite;
+            }
+        }
+
+        .slideshow--contrast {
+            z-index: 1;
+            width: 100%;
+            height: 50%;
+            transform: none;
+        }
+
+        .slideshow--contrast .slide {
+            filter: blur(3px);
+        }
+
+        .slideshow--contrast--before {
+            left: 0;
+        }
+
+        .slideshow--contrast--before .slides {
+            width: 100vw;
+        }
+
+        .slideshow--contrast--after {
+            z-index: 2;
+            left: auto;
+            right: 0;
+        }
+
+        .slideshow--contrast--after .slides {
+            width: 100vw;
+            left: auto;
+            right: 0;
+        }
+
+        .slideshow--contrast .slides {
+            animation: 14s slideshow-contrast -5s infinite;
+        }
+
+        .slideshow--contrast .slide1 {
+            background-image: linear-gradient(
+                    to bottom,
+                    rgba(200, 200, 75, 0.25) 0,
+                    rgba(200, 75, 75, 0.5) 100%
+                ),
+                url(/assets/productPhotos/20.png);
+            animation: 20s slides-set-1 -0.2s infinite;
+        }
+        .slideshow--contrast .slide2 {
+            background-image: linear-gradient(
+                    to bottom,
+                    rgba(200, 200, 75, 0.25) 0,
+                    rgba(200, 75, 75, 0.5) 100%
+                ),
+                url(/assets/productPhotos/4.png);
+            animation: 20s slides-set-2 -0.2s infinite;
+        }
+        .slideshow--contrast .slide3 {
+            background-image: linear-gradient(
+                    to bottom,
+                    rgba(200, 200, 75, 0.25) 0,
+                    rgba(200, 75, 75, 0.5) 100%
+                ),
+                url(/assets/productPhotos/15.png);
+            animation: 20s slides-set-3 -0.2s infinite;
+        }
+
+        .slideshow--contrast--after {
+            top: auto;
+            bottom: 0;
+        }
+
+        .slideshow--contrast--after .slides {
+            animation: 13s slideshow-contrast -13s infinite;
+        }
+        .slideshow--contrast--after .slide {
+            background-position: right;
+        }
+        .slideshow--contrast--after .slide1 {
+            animation: 20s slides-set-1 infinite;
+        }
+        .slideshow--contrast--after .slide2 {
+            animation: 20s slides-set-2 infinite;
+        }
+        .slideshow--contrast--after .slide3 {
+            animation: 20s slides-set-3 infinite;
+        }
+
+        @media (min-width: 600px) {
+            .slideshow--contrast {
+                width: 50%;
+                height: 100%;
+            }
+
+            .slideshow--contrast--after {
+                top: 0;
+                bottom: auto;
+            }
+
+            .slideshow--contrast--after .slides {
+                width: 50vw;
+            }
+        }
+
+        .slides,
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        @keyframes slideshow-hero-mobile {
+            0% {
+                transform: scale(1) skewY(10deg);
+            }
+            50% {
+                transform: scale(1.05) skewY(10deg);
+            }
+            100% {
+                transform: scale(1) skewY(10deg);
+            }
+        }
+
+        @keyframes slideshow-hero {
+            0% {
+                transform: scale(1) skewX(10deg);
+            }
+            50% {
+                transform: scale(1.05) skewX(10deg);
+            }
+            100% {
+                transform: scale(1) skewX(10deg);
+            }
+        }
+
+        @keyframes slideshow-contrast {
+            0% {
+                transform: scale(1.05);
+            }
+            50% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes slides-set-1 {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            31% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            34% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            97% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slides-set-2 {
+            0% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            31% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            34% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            64% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            67% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes slides-set-3 {
+            0% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            64% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            67% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            97% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+        }
     `;
     @state()
     private _orderItems: OrderItem[] = [];
@@ -400,6 +759,7 @@ footer {
         this.loadCartFromSession();
         await this.getWelcome();
         await this.loadProducts();
+        await this.loadSelectedImages();
         this._getUserLoggedInStatus();
     }
 
@@ -468,11 +828,30 @@ footer {
         this.isModalOpen = false;
     }
 
-    private handleSaveSelection(event: CustomEvent): void {
-        this._selectedImagePaths = event.detail;
-        localStorage.setItem("selectedImageIds", JSON.stringify(this._selectedImagePaths));
+    private async saveSelectedImagesToServer(selectedImageIds: number[]): Promise<void> {
+        try {
+            await this._productService.saveSelectedImages(selectedImageIds);
+        } catch (error) {
+            console.error("Error saving selected images to server:", error);
+        }
+    }
+
+    private async loadSelectedImages(): Promise<void> {
+        try {
+            const selectedImages: number[] | undefined = await this._productService.getSelectedImages();
+            if (selectedImages) {
+                this._selectedImageIds = selectedImages;
+                this.requestUpdate();
+            }
+        } catch (error) {
+            console.error("Error fetching selected images from server:", error);
+        }
+    }
+
+    private async handleSaveSelection(event: CustomEvent): Promise<void> {
+        this._selectedImageIds = event.detail;
+        await this.saveSelectedImagesToServer(this._selectedImageIds);
         this.closeImageSelectionModal();
-        // Reload the component to reflect changes
         this.requestUpdate();
     }
 
@@ -670,7 +1049,6 @@ footer {
                 : nothing}
         `;
     }
-    
 
     private renderHome(): TemplateResult {
         // Load selected images from local storage
@@ -684,45 +1062,68 @@ footer {
         );
         const orderItems: TemplateResult[] = selectedOrderItems.map((e) => this.renderOrderItem(e));
 
-        const selectedMerchItems: OrderItem[] = this._merchItems.filter((item) =>
-            this._selectedImageIds.includes(item.id)
-        );
+        const selectedMerchItems: OrderItem[] = this._merchItems
+            .filter((item) => this._selectedImageIds.includes(item.id))
+            .slice(0, 3); // Ensure only top 3 items are selected
         const merchItems: TemplateResult[] = selectedMerchItems.map((e) => this.renderOrderItem(e));
 
         return html`
             <div>
-                <header>
-                    ${this._isLoggedIn ? nothing : html``}
-                    <div class="headerImage">
-                        <img
-                            class="imageBackground"
-                            src="https://lucastars.hbo-ict.cloud/media/028a6097ac954df188cea4cd66bbde3f/00000006000000000000000000000000.png"
-                        />
+                ${this._isLoggedIn ? nothing : html``}
+                <div class="wrapper2">
+                <div class="slideshows">
+                    <div class="slideshow slideshow--hero">
+                        <div class="slides">
+                            <div class="slide slide1">
+                                <div class="slide-title">Elden Ring</div>
+                            </div>
+                            <div class="slide slide2">
+                                <div class="slide-title">Helldivers</div>
+                            </div>
+                            <div class="slide slide3">
+                                <div class="slide-title">Tanner The Virus Scanner</div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="item-container">
-                        <h1>Top Selling Games</h1>
-                        <div class="order-items">${orderItems}</div>
-                        <button @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
-                            View all
-                        </button>
+                    <div class="slideshow slideshow--contrast slideshow--contrast--before">
+                        <div class="slides">
+                            <div class="slide slide1"></div>
+                            <div class="slide slide2"></div>
+                            <div class="slide slide3"></div>
+                        </div>
                     </div>
-                    <div class="item-container">
-                        <h1>Top Selling Merchandise</h1>
-                        <div class="order-items">${merchItems}</div>
-                        <button @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
-                            View all
-                        </button>
+                    <div class="slideshow slideshow--contrast slideshow--contrast--after">
+                        <div class="slides">
+                            <div class="slide slide1"></div>
+                            <div class="slide slide2"></div>
+                            <div class="slide slide3"></div>
+                        </div>
                     </div>
-                    ${this._isAdmin
-                        ? html`
-                              <div class="selectbtn">
-                                  <button @click="${this.openImageSelectionModal}">
-                                      Select Images for Home Page
-                                  </button>
-                              </div>
-                          `
-                        : nothing}
-                </header>
+                </div>
+            </div>
+            <div class="item-container">
+                <h1>Top Selling Games</h1>
+                <div class="order-items">${orderItems}</div>
+                <button @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
+                    View all
+                </button>
+            </div>
+            <div class="item-container">
+                <h1>Top Selling Merchandise</h1>
+                <div class="order-items">${merchItems}</div>
+                <button @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
+                    View all
+                </button>
+            </div>
+            ${this._isAdmin
+                ? html`
+                      <div class="selectbtn">
+                          <button @click="${this.openImageSelectionModal}">
+                              change the products for Home Page
+                          </button>
+                      </div>
+                      `
+                    : nothing}
             </div>
         `;
     }
@@ -744,8 +1145,7 @@ footer {
                 <div class="item-image"><img src="${imagePath}" alt="${orderItem.name}" /></div>
                 <div class="item-details">
                     <h2>${orderItem.name}</h2>
-                    <p>${orderItem.description}</p>
-                    <p class="price">€${orderItem.price}</p>
+                    <p>€${orderItem.price}</p>
                     ${this._isLoggedIn
                         ? html`<button @click=${(): void => this.addItemToCart(orderItem)}>
                               Toevoegen aan winkelmandje
