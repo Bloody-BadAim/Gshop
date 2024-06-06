@@ -2,6 +2,7 @@ import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { ProductService } from "../../services/ProductService";
 import { CartService } from "../../services/CartService";
+import "./Checkout";
 
 interface CartItem {
     productId: string;
@@ -84,6 +85,10 @@ export class CartPage extends LitElement {
         this.calculateSubtotal();
     }
 
+    private handleCheckout(): void {
+        const checkoutPage: HTMLElement = document.createElement("checkout-page");
+        this.replaceWith(checkoutPage);
+    }
     public static styles = css`
         :host {
             display: block;
@@ -358,7 +363,7 @@ export class CartPage extends LitElement {
                                 </div>
                             </div>
                             <br>
-                            <button class="btn-checkout">Go to Checkout <ion-icon id="arrow-btn" name="arrow-forward-outline"></ion-icon></button>
+                            <button class="btn-checkout" @click="${this.handleCheckout}">Go to Checkout <ion-icon id="arrow-btn" name="arrow-forward-outline"></ion-icon></button>
                         </div>
                     </section>
                 </div>
