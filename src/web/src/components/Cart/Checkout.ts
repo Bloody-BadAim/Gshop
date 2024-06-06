@@ -11,17 +11,24 @@ export class CheckoutPage extends LitElement {
   @query(".billing-section") private billingSection!: HTMLElement;
 
   public static styles = css`
-    /* Global styles */
     a {
-      color: inherit;
-      text-decoration: none;
+        color: inherit;
+        text-decoration: none;
     }
+
     .navlinks {
-      color: #666666;
-      cursor: pointer;
+        color: #666666;
+        cursor: pointer;
     }
+
+    .navlinks ion-icon {
+        font-size: large;
+        margin-left: 1px;
+        vertical-align: middle;
+    }
+
     #navlink {
-      color: #9e9e9e;
+        color: #9e9e9e;
     }
     .container {
       max-width: 1440px;
@@ -162,9 +169,9 @@ export class CheckoutPage extends LitElement {
 
   protected render(): TemplateResult {
     return html`
-      <div class="navlinks">
-        <a href="#" id="navlink">Home</a> > <a href="#" id="navlink">Shopping Cart</a> > Checkout
-      </div>
+    <div class="navlinks">
+    <a href="./" id="navlink">Home</a> <ion-icon name="chevron-forward-outline"></ion-icon> <a href="./" id="navlink">Cart</a> <ion-icon name="chevron-forward-outline"></ion-icon> Checkout
+</div>
       <main class="container" id="main-container">
         <h1 class="heading">
           <ion-icon name="cart-outline"></ion-icon>
