@@ -11,27 +11,27 @@ export class ProfilePage extends LitElement {
 
     @property({ type: Function })
     public switchPage!: SwitchPageFunction;
-    
-    @property({ type: String })
-    public Name: string = "";
 
     @property({ type: String })
-    public Email: string = "";
+    public name: string = "";
+
+    @property({ type: String })
+    public email: string = "";
 
     @property({ type: String })
     public authorizationLevel: string = "";
 
-    
+    @property({ type: Boolean })
+    public isLoading: boolean | undefined = false;
 
-    isLoading: boolean | undefined;
-    imageUrl: any;
-    userdata: UserData[] = [];
+    @property({ type: Array })
+    public userdata: UserData[] = [];
 
     private _UserService: UserService = new UserService();
 
     public connectedCallback(): void {
         super.connectedCallback();
-        this.fetchDataUser();
+       void this.fetchDataUser();
     }
 
     private async fetchDataUser(): Promise<void> {
@@ -43,10 +43,9 @@ export class ProfilePage extends LitElement {
 
             this.isLoading = false;
 
-            this.Name = data.Name;
-            this.Email = data.Email;
+            this.name = data.name;
+            this.email = data.email;
             this.authorizationLevel = data.authorizationLevel;
-            this.imageUrl = data.imageUrl;
 
             console.log(data);
         } catch (error) {
@@ -64,14 +63,6 @@ export class ProfilePage extends LitElement {
             background-color: #f5f5f5;
             border-radius: 10px;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        .profile-image {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            margin-bottom: 20px;
-            object-fit: cover;
         }
 
         .profile-info {
@@ -97,16 +88,13 @@ export class ProfilePage extends LitElement {
     protected render(): TemplateResult {
         return html`
             <div class="profile-container">
-                ${this.isLoading
-                    ? html`<p>Loading...</p>`
-                    : html`
-                        <img src="${this.imageUrl}" alt="Profile Image" class="profile-image" />
+
                         <div class="profile-info">
-                            <h2>${this.Name}</h2>
-                            <p>${this.Email}</p>
+                            <h2>${this.name}</h2>
+                            <p>${this.email}</p>
                             <p class="authorization">Authorization Level: ${this.authorizationLevel}</p>
                         </div>
-                    `}
+                    
             </div>
         `;
     }

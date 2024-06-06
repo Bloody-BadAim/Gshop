@@ -6,7 +6,7 @@ import { OrderItem } from "@shared/types/OrderItem";
 import { TokenService } from "../services/TokenService";
 import { UserHelloResponse } from "@shared/responses/UserHelloResponse";
 import { ProductService } from "../services/ProductService";
-//import "./Profile/Page";
+import "./Profile/Page";
 import "./Product/Page";
 import "./Login/Page";
 import "./Register/Page";
@@ -157,7 +157,6 @@ button:hover {
             border-radius: 20px;
             padding: 70px;
             margin: 0 auto;
-            background-image: url("/public/assets/img/homepageAchtergrond.png");
             background-repeat: no-repeat;
             background-size: cover;
             background-position: center center;
@@ -920,12 +919,11 @@ footer {
     private renderRegister(): TemplateResult {
         return html`<register-page .switchPage="${this.switchPage.bind(this)}"></register-page>`;
     }
-
     protected render(): TemplateResult {
         return html`
             <header>
                 <div class="wrapper">
-                    <nav class="navbar">
+                    <nav class="navbar"> 
                         <div
                             class="navbar-logo"
                             @click=${(): void => {
@@ -939,25 +937,22 @@ footer {
                         <div class="navigation">
                             <form
                                 class="nav-search"
-                                @click=${(): void => {
-                                    this._currentPage = RouterPage.Home;
-                                }}
+                                @submit=${(e: Event) => e.preventDefault()}
                             > 
                                 <input type="text" placeholder="Search for products.." class="search-bar" />
-                                <a href="#" @click=${(): void => {
-                                    this.switchPage(RouterPage.CartPage);
-                                }}><img src="/assets/img/shoppingcartlogo.png" alt="Logo" class="shopping-cart-image" /></a>
-
-                                
-                                <a 
-                                href="#" 
-                                @click=${(): void =>
-                                 {this.switchPage(RouterPage.ProfilePage);
-                                }}> 
-                                    
-                                 <img src="/assets/img/profile-logo.png" alt="Logo" class="profile-image" />
-                                 </a>
-                            </form>
+                                <div class="icons">
+                                    <a href="#" @click=${(e: Event) => {
+                                        e.stopPropagation();
+                                        this.switchPage(RouterPage.CartPage);
+                                    }}><img src="/assets/img/shoppingcartlogo.png" alt="Cart" class="shopping-cart-image" /></a>
+                                    <a href="#" @click=${(e: Event) => {
+                                        e.stopPropagation();
+                                        this.switchPage(RouterPage.ProfilePage);
+                                    }}>
+                                        <img src="/assets/img/profile-logo.png" alt="Profile" class="profile-image" />
+                                    </a>
+                                </div>
+                            </form>   
                             <ul class="navbar-links">
                                 <a
                                     href="#"
@@ -973,7 +968,6 @@ footer {
                                     }}
                                     >Catalogue</a
                                 >
-                            
                                 ${this._isLoggedIn
                                     ? nothing
                                     : html`<a href="#" @click=${(): void => this.switchPage(RouterPage.Login)}
@@ -1000,7 +994,6 @@ footer {
                                           >Admin</a
                                       >`
                                     : nothing}
-                               
                             </ul>
                         </div>
                     </nav>
@@ -1049,6 +1042,7 @@ footer {
                 : nothing}
         `;
     }
+    
 
     private renderHome(): TemplateResult {
         // Load selected images from local storage
