@@ -142,7 +142,7 @@ export class Root extends LitElement {
         }
 
         .search input[type="text"] {
-            margin-right: 20px; /* Voeg wat ruimte toe tussen de input en de knop */
+            margin-right: 20px;
             padding: 15px;
             width: 280px;
         }
@@ -150,7 +150,7 @@ export class Root extends LitElement {
         header {
             background-color: #fbfbfa;
             padding: 10px;
-            justify-content: center; /* Horizontaal centreren */
+            justify-content: center;
             align-items: center;
         }
 
@@ -193,19 +193,19 @@ export class Root extends LitElement {
             margin-bottom: 5px;
         }
         .navbar {
-            background-color: white; /* Blauwe achtergrondkleur */
-            overflow: hidden; /* Om ervoor te zorgen dat de inhoud niet uitsteekt */
+            background-color: white;
+            overflow: hidden; 
             border-radius: 8px;
             margin-right: 40px;
             padding: 4px 10px;
         }
         .navbar a {
-            float: left; /* Laat de links naast elkaar uitlijnen */
-            display: flex; /* Maakt de links een blok element */
-            color: black; /* Tekstkleur wit */
-            text-align: center; /* Centreer de tekst */
-            padding: 14px 20px; /* Ruimte binnen de links */
-            text-decoration: none; /* Geen onderstreping onder de links */
+            float: left;
+            display: flex;
+            color: black;
+            text-align: center; 
+            padding: 14px 20px;
+            text-decoration: none;
             justify-content: space-between;
         }
         .items-container {
@@ -287,7 +287,7 @@ export class Root extends LitElement {
             font-style: normal;
             font-weight: 700;
             line-height: 150%;
-            /* 36px */
+        
         }
 
         .footer-column:last-child {
@@ -305,13 +305,11 @@ export class Root extends LitElement {
             font-style: normal;
             font-weight: 500;
             line-height: 150%;
-            /* 36px */
+
             text-transform: capitalize;
         }
 
-        /* Responsive styles*/
-
-        /* Styles for screens between 576px and 767.98px (e.g., tablets in portrait mode) */
+    
         @media (min-width: 576px) {
             .footer-column {
                 border-width: 2px;
@@ -635,9 +633,6 @@ export class Root extends LitElement {
 
     @state()
     private _isAdmin: boolean = false;
-
-    @state()
-    private _selectedImagePaths: string[] = [];
 
     @state()
     private isModalOpen: boolean = false;

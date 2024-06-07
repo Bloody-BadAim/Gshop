@@ -32,23 +32,38 @@ export class AdminPage extends LitElement {
         }
 
         .product-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            display: flex;
+            flex-wrap: wrap;
             gap: 16px;
+            justify-content: center;
+            max-width: 100%;
         }
 
         .product-card {
-            padding: 16px;
+            padding: 20px;
             text-align: center;
-            border-radius: 20px;
-            box-shadow: 1px 2px 3px 0 rgba(0, 0, 0, 0.46);
+            width: 300px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background-color: #dddff3;
+            border-radius: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+            margin: 0;
+        }
+
+        .product-card:hover {
+            transform: scale(1.1);
         }
 
         .product-image {
-            object-fit: contain;
-            width: 100%;
-            height: 300px;
             margin-bottom: 10px;
+            border-radius: 10px;
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            position: relative;
         }
 
         .addbutton,
@@ -80,6 +95,7 @@ export class AdminPage extends LitElement {
         .editButton:focus {
             background-color: #bfbd4a;
         }
+
         .deleteButton {
             display: inline-flex;
             align-items: center;
@@ -98,6 +114,7 @@ export class AdminPage extends LitElement {
             margin-top: 20px;
             transition: background-color 0.3s, transform 0.3s;
         }
+
         .deleteButton:hover,
         .deleteButton:focus {
             background-color: #bf4a4a;
@@ -112,8 +129,19 @@ export class AdminPage extends LitElement {
             margin-top: 20px;
             margin-bottom: 10px;
         }
-        h1 {
+
+        h1,
+        h3,
+        p {
             text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        h3,
+        p {
+            margin: 0;
         }
     `;
 
