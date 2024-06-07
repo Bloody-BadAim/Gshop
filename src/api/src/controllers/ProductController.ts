@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-var-requires */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Request, Response } from "express";
 import { getConnection, queryDatabase } from "../services/databaseService";
@@ -194,13 +195,12 @@ export class ProductController {
             res.status(400).send("No file uploaded.");
             return;
         }
-
+    
         const products: any[] = [];
-        // eslint-disable-next-line @typescript-eslint/no-var-requires
         const stream: any = require("stream");
         const bufferStream: any = new stream.PassThrough();
         bufferStream.end(req.file.buffer);
-
+    
         bufferStream
             .pipe(csv())
             .on("data", (row: any) => {
@@ -211,31 +211,25 @@ export class ProductController {
                 try {
                     connection = await getConnection();
                     await connection.beginTransaction();
-
+    
                     for (const product of products) {
-                        const {
-                            Title,
-                            Thumbnail,
-                            DescriptionMarkdown,
-                            DescriptionHtml,
-                            Url,
-                            Images,
-                            Authors,
-                            Tags,
-                        } = product;
-
+                        const { name, description, price, categoryId, learn, type, demo_link, external_product_image_url, imagePath } = product;
+                        
                         const productInsertSql: string =
-                            "INSERT INTO product (name, description, price, categoryId, demo_link, external_product_image_url) VALUES (?, ?, ?, ?, ?, ?)";
+                            "INSERT INTO product (name, description, price, categoryId, learn, type, demo_link, imagePath, external_product_image_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
                         await connection.execute(productInsertSql, [
-                            Title,
-                            DescriptionMarkdown,
-                            49,
-                            1,
-                            Url,
-                            Thumbnail,
+                            name,
+                            description,
+                            price,
+                            categoryId,
+                            learn,
+                            type,
+                            demo_link,
+                            imagePath,
+                            external_product_image_url,
                         ]);
                     }
-
+    
                     await connection.commit();
                     res.status(201).send("CSV import successful.");
                 } catch (error) {
@@ -255,7 +249,7 @@ export class ProductController {
                 res.status(500).send("Error reading CSV file.");
             });
     }
-
+    
     public async saveSelectedImages(req: Request, res: Response): Promise<void> {
         const { selectedImages } = req.body;
 
