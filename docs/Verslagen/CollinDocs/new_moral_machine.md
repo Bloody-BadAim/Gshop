@@ -1,3 +1,5 @@
+# STARR Reflectie Moral Machine
+
 Situatie: Ik wilde mijn begrip van ethische besluitvorming verbeteren binnen de context van ICT en technologie. Zowel nieuwe technologieën als de wereld van ICT hebben steeds vaker grote gevolgen voor individuen en de maatschappij. Daarom heb ik de Moral Machine gebruikt. Dit is een website waar gebruikers beslissingen moeten nemen over welke keuzes een auto zou moeten maken in situaties waar levens gered of opgeofferd moeten worden. Dit helpt de gebruikers van dit spel nadenken over de gevolgen van hun keuzes.
 
 Taak: Mijn doel was om deel te nemen aan de verschillende scenario's en mijn morele keuzes te reflecteren. Ik wilde zien hoe mijn keuzes zich verhouden tot die van andere gebruikers wereldwijd en inzicht krijgen in de complexiteit van ethische beslissingen, zoals de normen en waarden die hierbij een rol spelen (1. Normen en waarden).
