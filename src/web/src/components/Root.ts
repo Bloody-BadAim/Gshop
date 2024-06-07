@@ -340,21 +340,21 @@ export class Root extends LitElement {
             transform: translateX(-50%);
         }
         .slide-title {
-    position: relative;
-    color: white;
-    font-size: 2rem;
-    font-weight: bold;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    z-index: 10;
-    text-align: center;
-    width: 30%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    visibility: visible; 
-    background-color:rgba(0, 0, 0, 0.4);
-    border-radius:21px;
-}
+            position: relative;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            text-align: center;
+            width: 30%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            visibility: visible;
+            background-color: rgba(0, 0, 0, 0.4);
+            border-radius: 21px;
+        }
         .slideshow--hero {
             z-index: 3;
             left: 50%;
@@ -791,6 +791,9 @@ export class Root extends LitElement {
         }
     }
 
+    @state()
+    private selectedCategory?: 1 | 2;
+
     private renderProductPage(): TemplateResult {
         return html`<product-page
             .currentProductId="${this._currentProductId}"
@@ -798,9 +801,14 @@ export class Root extends LitElement {
         ></product-page>`;
     }
 
+    private setCategory(category: 1 | 2): void {
+        this.selectedCategory = category;
+    }
+
     private renderProductCataloguePage(): TemplateResult {
         return html`<product-catalogue-page
             .switchPage="${this.switchPage.bind(this)}"
+            .selectedCategory="${this.selectedCategory}"
             .setCurrentProductId="${this.setCurrentProductId.bind(this)}"
         ></product-catalogue-page>`;
     }
@@ -964,57 +972,69 @@ export class Root extends LitElement {
             <div>
                 ${this._isLoggedIn ? nothing : html``}
                 <div class="wrapper2">
-                <div class="slideshows">
-                    <div class="slideshow slideshow--hero">
-                        <div class="slides">
-                            <div class="slide slide1">
-                                <div class="slide-title">Elden Ring</div>
-                            </div>
-                            <div class="slide slide2">
-                                <div class="slide-title">Helldivers</div>
-                            </div>
-                            <div class="slide slide3">
-                                <div class="slide-title">Tanner The Virus Scanner</div>
+                    <div class="slideshows">
+                        <div class="slideshow slideshow--hero">
+                            <div class="slides">
+                                <div class="slide slide1">
+                                    <div class="slide-title">Elden Ring</div>
+                                </div>
+                                <div class="slide slide2">
+                                    <div class="slide-title">Helldivers</div>
+                                </div>
+                                <div class="slide slide3">
+                                    <div class="slide-title">Tanner The Virus Scanner</div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="slideshow slideshow--contrast slideshow--contrast--before">
-                        <div class="slides">
-                            <div class="slide slide1"></div>
-                            <div class="slide slide2"></div>
-                            <div class="slide slide3"></div>
+                        <div class="slideshow slideshow--contrast slideshow--contrast--before">
+                            <div class="slides">
+                                <div class="slide slide1"></div>
+                                <div class="slide slide2"></div>
+                                <div class="slide slide3"></div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="slideshow slideshow--contrast slideshow--contrast--after">
-                        <div class="slides">
-                            <div class="slide slide1"></div>
-                            <div class="slide slide2"></div>
-                            <div class="slide slide3"></div>
+                        <div class="slideshow slideshow--contrast slideshow--contrast--after">
+                            <div class="slides">
+                                <div class="slide slide1"></div>
+                                <div class="slide slide2"></div>
+                                <div class="slide slide3"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="item-container">
-                <h1>Top Selling Games</h1>
-                <div class="order-items">${orderItems}</div>
-                <button @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
-                    View all
-                </button>
-            </div>
-            <div class="item-container">
-                <h1>Top Selling Merchandise</h1>
-                <div class="order-items">${merchItems}</div>
-                <button @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
-                    View all
-                </button>
-            </div>
-            ${this._isAdmin
-                ? html`
-                      <div class="selectbtn">
-                          <button @click="${this.openImageSelectionModal}">
-                              change the products for Home Page
-                          </button>
-                      </div>
+                <div class="item-container">
+                    <h1>Top Selling Games</h1>
+                    <div class="order-items">${orderItems}</div>
+                    <button
+                        @click=${(): void => {
+                            this.setCategory(1);
+                            console.log(this.selectedCategory);
+                            this.switchPage(RouterPage.ProductCataloguePage);
+                        }}
+                    >
+                        View all
+                    </button>
+                </div>
+                <div class="item-container">
+                    <h1>Top Selling Merchandise</h1>
+                    <div class="order-items">${merchItems}</div>
+                    <button
+                        @click=${(): void => {
+                            this.setCategory(2);
+                            console.log(this.selectedCategory);
+                            this.switchPage(RouterPage.ProductCataloguePage);
+                        }}
+                    >
+                        View all
+                    </button>
+                </div>
+                ${this._isAdmin
+                    ? html`
+                          <div class="selectbtn">
+                              <button @click="${this.openImageSelectionModal}">
+                                  change the products for Home Page
+                              </button>
+                          </div>
                       `
                     : nothing}
             </div>
@@ -1023,9 +1043,7 @@ export class Root extends LitElement {
 
     private renderOrderItem(orderItem: OrderItem): TemplateResult {
         const imagePath: any =
-            orderItem.categoryId === 2
-                ? `/${orderItem.imagePath}`
-                : orderItem.external_product_image_url;
+            orderItem.categoryId === 2 ? `/${orderItem.imagePath}` : orderItem.external_product_image_url;
 
         return html`
             <div
