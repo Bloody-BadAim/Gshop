@@ -43,9 +43,9 @@ export class ProfilePage extends LitElement {
 
             this.isLoading = false;
 
-            this.name = data.name;
-            this.email = data.email;
-            this.authorizationLevel = data.authorizationLevel;
+            this.name = data[0].name;
+            this.email = data[0].email;
+            this.authorizationLevel = data[0].authorizationLevel;
 
             console.log(data);
         } catch (error) {
@@ -55,25 +55,29 @@ export class ProfilePage extends LitElement {
     }
 
     public static styles = css`
-        .profile-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-            background-color: #f5f5f5;
-            border-radius: 10px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
+       
         .heading {
-      font-size: 28px;
-      font-weight: 600;
-      color: #373e98;
-      border-bottom: 1px solid #f0eeed;
-      padding: 20px 60px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
+        font-size: 28px;
+        font-weight: 600;
+        color: #373e98;
+        border-bottom: 1px solid #f0eeed;
+        padding: 20px 60px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        }
+        .profile-container {
+            background-color: #ffffff;
+            padding: 90px;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            margin: auto; 
+            margin-bottom: 5em;
+            margin-top: 5em;
+        }
 
         .profile-info {
             text-align: center;
@@ -94,14 +98,18 @@ export class ProfilePage extends LitElement {
             color: #007bff;
         }
         .profile-image {
-    width: 40px;
-    height: 40px;
+        width: 40px;
+        height: 40px;
         }
         .main-content {
             display: flex;
             flex-wrap: wrap;
             padding: 20px 60px;
             gap: 20px;
+        }
+        .login-container h2 {
+            margin-bottom: 20px;
+            color: #333;
         }
     `;
 
@@ -115,12 +123,12 @@ export class ProfilePage extends LitElement {
         Profile
         </h1>  <div class="profile-container">
                         
-                        <div class="main-content">
-                            <h2>${this.name}</h2>
-                            <p>${this.email}</p>
+                            <h2>Gegevens</h2>
+                            <p>Name: ${this.name}</p>
+                           <p> Email: ${this.email}</p>
                             <p class="authorization">Authorization Level: ${this.authorizationLevel}</p>
                             
-                        </div>
+                        
                     
             </div>
         `;

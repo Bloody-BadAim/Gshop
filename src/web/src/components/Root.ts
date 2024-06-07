@@ -429,21 +429,21 @@ footer {
             transform: translateX(-50%);
         }
         .slide-title {
-    position: relative;
-    color: white;
-    font-size: 2rem;
-    font-weight: bold;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    z-index: 10;
-    text-align: center;
-    width: 30%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    visibility: visible; 
-    background-color:rgba(0, 0, 0, 0.4);
-    border-radius:21px;
-}
+        position: relative;
+        color: white;
+        font-size: 2rem;
+        font-weight: bold;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        z-index: 10;
+        text-align: center;
+        width: 30%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        visibility: visible; 
+        background-color:rgba(0, 0, 0, 0.4);
+        border-radius:21px;
+    }
         .slideshow--hero {
             z-index: 3;
             left: 50%;
@@ -735,6 +735,9 @@ footer {
     @state()
     private selectedCategory?: 1 | 2;
 
+    @state()
+    private _filteredOrderItems: OrderItem[] = [];
+
 
     @state()
     private isModalOpen: boolean = false;
@@ -775,12 +778,26 @@ footer {
             const allItems: OrderItem[] | undefined = await this._productService.getAll();
             if (allItems) {
                 this._orderItems = allItems.filter((item) => item.categoryId === 1);
+                this._filteredOrderItems = this._orderItems;
                 this._merchItems = allItems.filter((item) => item.categoryId === 2);
             }
         } catch (error) {
             console.error("Error loading products:", error);
         }
     }
+    private handleSearchInput(event: Event): void {
+        const searchTerm : string = (event.target as HTMLInputElement).value.toLowerCase();
+        this._filteredOrderItems  = this._orderItems.filter((item) =>
+            item.name.toLowerCase().includes(searchTerm)
+        );
+    
+        // Check for an exact match and navigate to the product page if found
+        const exactMatch: any = this._orderItems.find((item) => item.name.toLowerCase() === searchTerm);
+        if (exactMatch) {
+            this._currentProductId = exactMatch.id;
+            this.switchPage(RouterPage.ProductPage);
+        }
+    }   
 
     private async getWelcome(): Promise<void> {
         const result: UserHelloResponse | undefined = await this._userService.getWelcome();
@@ -947,18 +964,22 @@ footer {
                                 class="nav-search"
                                 @submit=${(e: Event) => e.preventDefault()}
                             > 
-                                <input type="text" placeholder="Search for products.." class="search-bar" />
+                                <input type="text" placeholder="Search for products.." class="search-bar" @input=${this.handleSearchInput} />
                                 <div class="icons">
                                     <a href="#" @click=${(e: Event) => {
                                         e.stopPropagation();
                                         this.switchPage(RouterPage.CartPage);
                                     }}><img src="/assets/img/shoppingcartlogo.png" alt="Cart" class="shopping-cart-image" /></a>
-                                    <a href="#" @click=${(e: Event) => {
+                                   ${this._isLoggedIn
+                                    ? html`
+                                   <a href="#" @click=${(e: Event) => {
                                         e.stopPropagation();
                                         this.switchPage(RouterPage.ProfilePage);
                                     }}>
                                         <img src="/assets/img/profile-logo.png" alt="Profile" class="profile-image" />
                                     </a>
+                                    .`
+                                    : nothing}
                                 </div>
                             </form>   
                             <ul class="navbar-links">
@@ -1050,6 +1071,7 @@ footer {
                 : nothing}
         `;
     }
+    
     
 
     // Event handler for category selection
