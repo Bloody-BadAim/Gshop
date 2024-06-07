@@ -21,9 +21,15 @@ export class ProductCataloguePage extends LitElement {
     @state()
     private orderItems: OrderItem[] = [];
 
-    // State to track the selected category
-    @state()
-    private selectedCategory?: 1 | 2;
+    @property({ type: Number })
+    public selectedCategory?: 1 | 2;
+
+    @property({ type: Function })
+    public setCategory!: (category: 1 | 2) => void;
+
+    private async handleCategoryClick(categoryId?: 1 | 2): Promise<void> {
+        await this.loadOrderItems(categoryId);
+    }
 
     private _productService: ProductService = new ProductService();
 
@@ -159,7 +165,8 @@ export class ProductCataloguePage extends LitElement {
 
     // method called after the component is first rendered
     protected firstUpdated(): Promise<void> {
-        return this.loadOrderItems();
+        console.log(this.selectedCategory);
+        return this.loadOrderItems(this.selectedCategory);
     }
 
     // Method to load order items from the service
@@ -171,11 +178,6 @@ export class ProductCataloguePage extends LitElement {
         } else {
             console.error("Failed to fetch order items");
         }
-    }
-
-    // Event handler for category selection
-    private async handleCategoryClick(categoryId?: 1 | 2): Promise<void> {
-        await this.loadOrderItems(categoryId);
     }
 
     private handleProductClick(id: number): void {
@@ -217,7 +219,6 @@ export class ProductCataloguePage extends LitElement {
                         <div
                             @click="${(): void => {
                                 this.handleProductClick(item.id);
-                                console.log("joo");
                             }}"
                             onC
                             class="product-card"
