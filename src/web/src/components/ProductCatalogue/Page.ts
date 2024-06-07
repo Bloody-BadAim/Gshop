@@ -25,7 +25,7 @@ export class ProductCataloguePage extends LitElement {
 
     private _productService: ProductService = new ProductService();
 
-     @property({ type: Function })
+    @property({ type: Function })
     public setCurrentProductId!: (id: number) => void;
 
     // Define CSS styles for the component
@@ -203,6 +203,27 @@ export class ProductCataloguePage extends LitElement {
             font-weight: bold;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
             border: 2px solid #3f51b5;
+        }
+
+        .dropdown-content li {
+            position: relative;
+            padding: 5px;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .dropdown-content li.all {
+            color: #3f51b5;
+        }
+
+        .dropdown-content li.selected {
+            color: #0264cc;
+            font-weight: bold;
+        }
+
+        .dropdown-content li:hover {
+            color: #0264cc;
         }
     `;
 
