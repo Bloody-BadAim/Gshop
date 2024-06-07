@@ -1022,11 +1022,10 @@ export class Root extends LitElement {
     }
 
     private renderOrderItem(orderItem: OrderItem): TemplateResult {
-        // Determine the image source based on the category
         const imagePath: any =
             orderItem.categoryId === 2
-                ? `/${orderItem.imagePath}` // For merch, use the imagePath column
-                : orderItem.external_product_image_url; // For games, use the external image URL
+                ? `/${orderItem.imagePath}`
+                : orderItem.external_product_image_url;
 
         return html`
             <div
