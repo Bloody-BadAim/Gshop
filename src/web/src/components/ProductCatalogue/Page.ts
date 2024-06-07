@@ -25,6 +25,9 @@ export class ProductCataloguePage extends LitElement {
 
     private _productService: ProductService = new ProductService();
 
+     @property({ type: Function })
+    public setCurrentProductId!: (id: number) => void;
+
     // Define CSS styles for the component
     public static styles = css`
         .category-filter {
@@ -203,19 +206,18 @@ export class ProductCataloguePage extends LitElement {
         }
     `;
 
-protected async firstUpdated(): Promise<void> {
-    await this.loadOrderItems();
-    this.shadowRoot?.querySelectorAll(".dropdown-button").forEach(button => {
-      button.addEventListener("click", this.toggleDropdown.bind(this));
-    });
-  }
+    protected async firstUpdated(): Promise<void> {
+        await this.loadOrderItems();
+        this.shadowRoot?.querySelectorAll(".dropdown-button").forEach((button) => {
+            button.addEventListener("click", this.toggleDropdown.bind(this));
+        });
+    }
 
-  private toggleDropdown(event: Event): void {
-    const button: HTMLButtonElement = event.currentTarget as HTMLButtonElement;
-    const dropdownContent: HTMLElement = button.nextElementSibling as HTMLElement;
-    dropdownContent.style.display = dropdownContent.style.display === "block" ? "none" : "block";
-  }
-  
+    private toggleDropdown(event: Event): void {
+        const button: HTMLButtonElement = event.currentTarget as HTMLButtonElement;
+        const dropdownContent: HTMLElement = button.nextElementSibling as HTMLElement;
+        dropdownContent.style.display = dropdownContent.style.display === "block" ? "none" : "block";
+    }
 
     // Method to load order items from the service
     private async loadOrderItems(categoryId?: 1 | 2): Promise<void> {
@@ -228,6 +230,15 @@ protected async firstUpdated(): Promise<void> {
         }
     }
 
+    private async handleCategoryClick(categoryId?: 1 | 2): Promise<void> {
+        await this.loadOrderItems(categoryId);
+    }
+
+    private handleProductClick(id: number): void {
+        console.log(id);
+        this.setCurrentProductId(id);
+        this.switchPage(RouterPage.ProductPage);
+    }
 
     // Render method to define the component's HTML structure
     protected render(): TemplateResult {
@@ -235,8 +246,16 @@ protected async firstUpdated(): Promise<void> {
             <div class="category-filter">
                 <h3>Filters</h3>
                 <ul class="categories">
-                    <li class="category-item all">All <button class="dropdown-button">▼</button></li>
-                    <li class="category-item games">
+                    <li
+                        class="category-item all ${this.selectedCategory === undefined ? "selected" : ""}"
+                        @click=${(): Promise<void> => this.handleCategoryClick()}
+                    >
+                        All <button class="dropdown-button">▼</button>
+                    </li>
+                    <li
+                        class="category-item games ${this.selectedCategory === 1 ? "selected" : ""}"
+                        @click=${(): Promise<void> => this.handleCategoryClick(1)}
+                    >
                         Games <button class="dropdown-button">▼</button>
                         <ul class="dropdown-content">
                             <li>Adventure</li>
@@ -244,7 +263,19 @@ protected async firstUpdated(): Promise<void> {
                             <li>Horror</li>
                         </ul>
                     </li>
-                    <li class="category-item">Merchandise <button class="dropdown-button">▼</button></li>
+                    <li
+                        class="category-item ${this.selectedCategory === 2 ? "selected" : ""}"
+                        @click=${(): Promise<void> => this.handleCategoryClick(2)}
+                    >
+                        Merchandise <button class="dropdown-button">▼</button>
+                        <ul class="dropdown-content">
+                            <li>Shirts</li>
+                            <li>Sweatshirts</li>
+                            <li>Hats</li>
+                            <li>Pants</li>
+                            <li>Shoes</li>
+                        </ul>
+                    </li>
                 </ul>
             </div>
 
@@ -269,7 +300,6 @@ protected async firstUpdated(): Promise<void> {
                             <h3>${item.name}</h3>
                             <p>${item.description}</p>
                             <p><strong>€${item.price}</strong></p>
-                            <button class ="button_card">Add to cart</button>
                         </div>
                     `
                 )}
