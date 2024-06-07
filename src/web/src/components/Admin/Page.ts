@@ -22,6 +22,7 @@ export class AdminPage extends LitElement {
     private productService: ProductService = new ProductService();
 
     public static styles: CSSResultGroup = css`
+        /* Existing styles */
         :host {
             display: block;
             padding: 24px;
@@ -46,11 +47,24 @@ export class AdminPage extends LitElement {
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            background-color: #dddff3;
+            background-color: white;
             border-radius: 25px;
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
             transition: transform 0.3s ease-in-out;
             margin: 0;
+        }
+
+        .product-card strong{
+            font-size: 1em;
+            color: #ffffff;
+            background-color: #3f51b5;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #3f51b5;
+            text-align:center;
         }
 
         .product-card:hover {
@@ -137,12 +151,14 @@ export class AdminPage extends LitElement {
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            padding:10px;
         }
 
         h3,
         p {
             margin: 0;
         }
+
     `;
 
     protected firstUpdated(): Promise<void> {

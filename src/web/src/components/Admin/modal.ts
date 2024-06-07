@@ -75,72 +75,86 @@ export class ProductModal extends LitElement {
         }
     `;
 
-    private handleSubmit(e: Event): void {
-        e.preventDefault();
-        const formData: FormData = new FormData(e.target as HTMLFormElement);
-        const product: OrderItem = {
-            id: this.product?.id || 0, // Keep id if editing an existing product
-            name: formData.get("name") as string,
-            price: parseFloat(formData.get("price") as string),
-            categoryId: parseInt(formData.get("category") as string, 10),
-            description: formData.get("description") as string,
-            external_product_image_url: null,
-            imagePath:""
-        };
+private handleSubmit(e: Event): void {
+    e.preventDefault();
+    const formData: FormData = new FormData(e.target as HTMLFormElement);
+    const product: OrderItem = {
+        id: this.product?.id || 0,
+        name: formData.get("name") as string,
+        price: parseFloat(formData.get("price") as string),
+        categoryId: parseInt(formData.get("category") as string, 10),
+        description: formData.get("description") as string,
+        learn: formData.get("learn") as string,
+        type: formData.get("type") as string,
+        external_product_image_url: null,
+        imagePath:""
+    };
 
-        this.dispatchEvent(
-            new CustomEvent("save-product", { detail: product, bubbles: true, composed: true })
-        );
-        this.closeModal();
-    }
+    this.dispatchEvent(
+        new CustomEvent("save-product", { detail: product, bubbles: true, composed: true })
+    );
+    this.closeModal();
+}
 
-    private closeModal(): void {
-        this.dispatchEvent(new CustomEvent("modal-closed", { bubbles: true, composed: true }));
-    }
+private closeModal(): void {
+    this.dispatchEvent(new CustomEvent("modal-closed", { bubbles: true, composed: true }));
+}
 
-    public render(): TemplateResult {
-        return html`
-            <div class="modal">
-                <div class="modal-content">
-                    <span class="close" @click="${this.closeModal}">&times;</span>
-                    <h2>${this.product ? "Edit Product" : "Add New Product"}</h2>
-                    <form @submit="${this.handleSubmit}">
-                        <label for="name">Name:</label>
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            .value="${this.product?.name || ""}"
-                            required
-                        />
+public render(): TemplateResult {
+    return html`
+        <div class="modal">
+            <div class="modal-content">
+                <span class="close" @click="${this.closeModal}">&times;</span>
+                <h2>${this.product ? "Edit Product" : "Add New Product"}</h2>
+                <form @submit="${this.handleSubmit}">
+                    <label for="name">Name:</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        .value="${this.product?.name || ""}"
+                        required
+                    />
 
-                        <label for="price">Price:</label>
-                        <input
-                            type="number"
-                            step="0.01"
-                            id="price"
-                            name="price"
-                            .value="${this.product?.price || ""}"
-                            required
-                        />
+                    <label for="price">Price:</label>
+                    <input
+                        type="number"
+                        step="0.01"
+                        id="price"
+                        name="price"
+                        .value="${this.product?.price || ""}"
+                        required
+                    />
 
-                        <label for="category">Category:</label>
-                        <select id="category" name="category">
-                            <option value="1" ?selected="${this.product?.categoryId === 1}">Game</option>
-                            <option value="2" ?selected="${this.product?.categoryId === 2}">
-                                Merchandise
-                            </option>
-                        </select>
+                    <label for="category">Category:</label>
+                    <select id="category" name="category">
+                        <option value="1" ?selected="${this.product?.categoryId === 1}">Game</option>
+                        <option value="2" ?selected="${this.product?.categoryId === 2}">Merchandise</option>
+                    </select>
 
-                        <label for="description">Description:</label>
-                        <textarea id="description" name="description">
-${this.product?.description || ""}</textarea
-                        >
+                    <label for="description">Description:</label>
+                    <textarea id="description" name="description">${this.product?.description || ""}</textarea>
 
-                        <button type="submit">Save</button>
-                    </form>
-                </div>
+                    <label for="learn">Learn:</label>
+                    <input
+                        type="text"
+                        id="learn"
+                        name="learn"
+                        .value="${this.product?.learn || ""}"
+                    />
+
+                    <label for="type">Type:</label>
+                    <input
+                        type="text"
+                        id="type"
+                        name="type"
+                        .value="${this.product?.type || ""}"
+                    />
+
+                    <button type="submit">Save</button>
+                </form>
             </div>
-        `;
-    }
+        </div>
+    `;
+}
 }

@@ -114,7 +114,7 @@ export class ProductCataloguePage extends LitElement {
             flex-direction: column;
             align-items: center;
             text-align: center;
-            background: #fff;
+            background-color: white;
             border-radius: 20px;
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
             padding: 2em; /* Padding inside the card */

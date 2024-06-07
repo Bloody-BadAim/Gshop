@@ -8,47 +8,12 @@ export type ProductFormResult = {
     description?: string;
     price: number;
     categoryId: number;
+    learn?: string;
+    type?: string;
+    
 };
 
 export class ProductController {
-    /**
-     * Adds a new product to the database.
-     * @param req {Request} - The request object, containing the product details in the body.
-     * @param res {Response} - The response object.
-     * @returns {Promise<void>}
-     */
-    public async addProduct(req: Request, res: Response): Promise<void> {
-        const { name, description, price, categoryId }: ProductFormResult = req.body;
-
-        let connection: any = null;
-        try {
-            connection = await getConnection();
-            await connection.beginTransaction();
-
-            const productInsertSql: string =
-                "INSERT INTO product (name, description, price, categoryId) VALUES (?, ?, ?, ?)";
-            const [productInsertResult]: any = await connection.execute(productInsertSql, [
-                name,
-                description,
-                price,
-                categoryId,
-            ]);
-            const productId: number = productInsertResult.insertId;
-
-            await connection.commit();
-            res.status(201).json({ message: "Product added successfully", productId });
-        } catch (error) {
-            console.error("Failed to add product:", error);
-            if (connection) {
-                await connection.rollback();
-            }
-            res.status(500).send("Failed to add product.");
-        } finally {
-            if (connection) {
-                await connection.release();
-            }
-        }
-    }
     /**
      * Fetches all products from the database.
      * @param req {Request} - The request object.
@@ -152,26 +117,61 @@ export class ProductController {
      * @param res {Response} - The response object.
      * @returns {Promise<void>}
      */
-    public async updateProductDetails(req: Request, res: Response): Promise<void> {
-        const { id, name, description, price, categoryId } = req.body;
-        const parameters: any[] = [name, description, parseFloat(price), parseInt(categoryId, 10), id];
-
-        let connection: any = null;
-        try {
-            connection = await getConnection();
-            const updateSql: string =
-                "UPDATE product SET name = ?, description = ?, price = ?, categoryId = ? WHERE id = ?";
-            await connection.execute(updateSql, parameters);
-            res.status(200).send({ message: "Product updated successfully" });
-        } catch (error) {
-            console.error("Failed to update product:", error);
-            res.status(500).send("Failed to update product.");
-        } finally {
-            if (connection) {
-                await connection.release();
+        public async addProduct(req: Request, res: Response): Promise<void> {
+            const { name, description, price, categoryId, learn, type }: ProductFormResult = req.body;
+    
+            let connection: any = null;
+            try {
+                connection = await getConnection();
+                await connection.beginTransaction();
+    
+                const productInsertSql: string =
+                    "INSERT INTO product (name, description, price, categoryId, learn, type) VALUES (?, ?, ?, ?, ?, ?)";
+                const [productInsertResult]: any = await connection.execute(productInsertSql, [
+                    name,
+                    description,
+                    price,
+                    categoryId,
+                    learn,
+                    type
+                ]);
+                const productId: number = productInsertResult.insertId;
+    
+                await connection.commit();
+                res.status(201).json({ message: "Product added successfully", productId });
+            } catch (error) {
+                console.error("Failed to add product:", error);
+                if (connection) {
+                    await connection.rollback();
+                }
+                res.status(500).send("Failed to add product.");
+            } finally {
+                if (connection) {
+                    await connection.release();
+                }
             }
         }
-    }
+    
+        public async updateProductDetails(req: Request, res: Response): Promise<void> {
+            const { id, name, description, price, categoryId, learn, type } = req.body;
+            const parameters: any[] = [name, description, parseFloat(price), parseInt(categoryId, 10), learn, type, id];
+    
+            let connection: any = null;
+            try {
+                connection = await getConnection();
+                const updateSql: string =
+                    "UPDATE product SET name = ?, description = ?, price = ?, categoryId = ?, learn = ?, type = ? WHERE id = ?";
+                await connection.execute(updateSql, parameters);
+                res.status(200).send({ message: "Product updated successfully" });
+            } catch (error) {
+                console.error("Failed to update product:", error);
+                res.status(500).send("Failed to update product.");
+            } finally {
+                if (connection) {
+                    await connection.release();
+                }
+            }
+        }
 
     /**
      * Imports products from a CSV file.
