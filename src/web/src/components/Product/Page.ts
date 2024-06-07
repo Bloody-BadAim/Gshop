@@ -29,6 +29,9 @@ export class ProductPage extends LitElement {
     @property({ type: String })
     private productType: string = "";
 
+    @property({ type: String })
+    private learn: string = "";
+
     public connectedCallback(): void {
         super.connectedCallback();
         void this.fetchData();
@@ -38,30 +41,31 @@ export class ProductPage extends LitElement {
 
     private async fetchData(): Promise<void> {
         try {
-            // Set loading state True
             this.isLoading = true;
-
-            // Get product data by product ID
             const data: any = await this._productService.getProduct(this.currentProductId);
-
-            // Set loading state false
             this.isLoading = false;
-
-            // Set state properties in component using fetched data
             this.price = Number(data.price);
             this.description = data.description;
             this.title = data.name;
-            this.imageUrl = data.external_product_image_url
-                ? data.external_product_image_url
-                : `../../public/assets/productPhotos/${data.id}.png`;
-            this.productType = data.categoryName;
+            this.imageUrl = this.getImageUrl(data);
+            this.productType = data.type;
+            this.learn = data.learn || "Nothing";
             this.demoLink = data.demo_link;
 
             console.log(data);
         } catch (error) {
-            // Handle error
             console.error("Fetch error:", error);
             this.isLoading = false;
+        }
+    }
+
+    private getImageUrl(data: any): string {
+        if (data.external_product_image_url) {
+            return data.external_product_image_url;
+        } else if (data.imagePath) {
+            return `../../public/${data.imagePath}`;
+        } else {
+            return "../../public/assets/productPhotos/default.png";
         }
     }
 
@@ -333,6 +337,10 @@ export class ProductPage extends LitElement {
                             <h1>${this.title}</h1>
                             <div class="price">€${this.price.toFixed(2)}</div>
                             <p>${this.description}</p>
+                            ${this.learn ? html`<p><strong>What can you learn:</strong> ${this.learn}</p>` : html``}
+                            ${this.productType
+                                ? html`<p><strong>Type:</strong> ${this.productType}</p>`
+                                : html``}
                             <div id="order-container">
                                 <div class="quantity-container">
                                     <button @click="${this.decreaseQuantity}">-</button>

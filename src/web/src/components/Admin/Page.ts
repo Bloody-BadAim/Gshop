@@ -22,7 +22,6 @@ export class AdminPage extends LitElement {
     private productService: ProductService = new ProductService();
 
     public static styles: CSSResultGroup = css`
-        /* Existing styles */
         :host {
             display: block;
             padding: 24px;
@@ -54,7 +53,7 @@ export class AdminPage extends LitElement {
             margin: 0;
         }
 
-        .product-card strong{
+        .product-card strong {
             font-size: 1em;
             color: #ffffff;
             background-color: #3f51b5;
@@ -64,20 +63,28 @@ export class AdminPage extends LitElement {
             font-weight: bold;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
             border: 2px solid #3f51b5;
-            text-align:center;
+            text-align: center;
         }
 
         .product-card:hover {
             transform: scale(1.1);
         }
 
-        .product-image {
+        .product-image-container {
+            position: relative;
             margin-bottom: 10px;
             border-radius: 10px;
             width: 100%;
-            height: 150px;
+            height: 250px;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            position: relative;
         }
 
         .addbutton,
@@ -151,14 +158,13 @@ export class AdminPage extends LitElement {
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            padding:10px;
+            padding: 10px;
         }
 
         h3,
         p {
             margin: 0;
         }
-
     `;
 
     protected firstUpdated(): Promise<void> {
@@ -190,6 +196,12 @@ export class AdminPage extends LitElement {
 
     private async handleSaveProduct(event: CustomEvent): Promise<void> {
         const product: OrderItem = event.detail as OrderItem;
+        if (product.categoryId === 1) {
+            product.imagePath = ""; // Clear imagePath if category is Game
+        } else if (product.categoryId === 2) {
+            product.external_product_image_url = null; // Clear external_product_image_url if category is Merchandise
+        }
+    
         if (product.id) {
             await this.productService.updateProductDetails(product);
         } else {
@@ -198,6 +210,7 @@ export class AdminPage extends LitElement {
         this.isModalOpen = false;
         void this.loadOrderItems();
     }
+    
 
     private async handleDeleteProduct(productId: number): Promise<void> {
         const confirmed: boolean = window.confirm("Are you sure you want to delete this product?");
@@ -223,13 +236,8 @@ export class AdminPage extends LitElement {
                 ${this.orderItems.map(
                     (item) => html`
                         <div class="product-card">
-                            <img
-                                class="product-image"
-                                src="${item.external_product_image_url
-                                    ? item.external_product_image_url
-                                    : `../../public/assets/productPhotos/${item.id}.png`}"
-                                alt="${item.name}"
-                            />
+                            <div class="product-image-container" style="background-image: url('${this.getImageUrl(item)}');">
+                            </div>
                             <h3>${item.name}</h3>
                             <p>${item.description}</p>
                             <p><strong>€${item.price}</strong></p>
@@ -270,5 +278,15 @@ export class AdminPage extends LitElement {
                   `
                 : nothing}
         `;
+    }
+
+    private getImageUrl(item: OrderItem): string {
+        if (item.external_product_image_url) {
+            return item.external_product_image_url;
+        } else if (item.imagePath) {
+            return `../../public/${item.imagePath}`;
+        } else {
+            return "../../public/assets/productPhotos/default.png";
+        }
     }
 }

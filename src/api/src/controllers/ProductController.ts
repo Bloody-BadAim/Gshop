@@ -10,6 +10,8 @@ export type ProductFormResult = {
     categoryId: number;
     learn?: string;
     type?: string;
+    external_product_image_url: any;
+    imagePath: any;
     
 };
 
@@ -117,40 +119,47 @@ export class ProductController {
      * @param res {Response} - The response object.
      * @returns {Promise<void>}
      */
-        public async addProduct(req: Request, res: Response): Promise<void> {
-            const { name, description, price, categoryId, learn, type }: ProductFormResult = req.body;
-    
-            let connection: any = null;
-            try {
-                connection = await getConnection();
-                await connection.beginTransaction();
-    
-                const productInsertSql: string =
-                    "INSERT INTO product (name, description, price, categoryId, learn, type) VALUES (?, ?, ?, ?, ?, ?)";
-                const [productInsertResult]: any = await connection.execute(productInsertSql, [
-                    name,
-                    description,
-                    price,
-                    categoryId,
-                    learn,
-                    type
-                ]);
-                const productId: number = productInsertResult.insertId;
-    
-                await connection.commit();
-                res.status(201).json({ message: "Product added successfully", productId });
-            } catch (error) {
-                console.error("Failed to add product:", error);
-                if (connection) {
-                    await connection.rollback();
-                }
-                res.status(500).send("Failed to add product.");
-            } finally {
-                if (connection) {
-                    await connection.release();
-                }
+    public async addProduct(req: Request, res: Response): Promise<void> {
+        const { name, description, price, categoryId, learn, type, imagePath, external_product_image_url }: ProductFormResult = req.body;
+
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+            await connection.beginTransaction();
+
+            // Set default image path if not provided
+            const defaultImagePath: any = imagePath || "assets/productPhotos/default.png";
+            const defaultExternalImageUrl : any = external_product_image_url || "";
+
+            const productInsertSql: string =
+                "INSERT INTO product (name, description, price, categoryId, learn, type, imagePath, external_product_image_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+            const [productInsertResult]: any = await connection.execute(productInsertSql, [
+                name,
+                description,
+                price,
+                categoryId,
+                learn,
+                type,
+                defaultImagePath,
+                defaultExternalImageUrl,
+            ]);
+            const productId: number = productInsertResult.insertId;
+
+            await connection.commit();
+            res.status(201).json({ message: "Product added successfully", productId });
+        } catch (error) {
+            console.error("Failed to add product:", error);
+            if (connection) {
+                await connection.rollback();
+            }
+            res.status(500).send("Failed to add product.");
+        } finally {
+            if (connection) {
+                await connection.release();
             }
         }
+    }
+    
     
         public async updateProductDetails(req: Request, res: Response): Promise<void> {
             const { id, name, description, price, categoryId, learn, type } = req.body;

@@ -225,9 +225,7 @@ export class ProductCataloguePage extends LitElement {
                         >
                             <img
                                 class="product-image"
-                                src="${item.external_product_image_url
-                                    ? item.external_product_image_url
-                                    : `../../public/assets/productPhotos/${item.id}.png`}"
+                                src="${this.getImageUrl(item)}"
                                 alt="${item.name}"
                             />
                             <h3>${item.name}</h3>
@@ -238,5 +236,15 @@ export class ProductCataloguePage extends LitElement {
                 )}
             </div>
         `;
+    }
+
+    private getImageUrl(item: OrderItem): string {
+        if (item.external_product_image_url) {
+            return item.external_product_image_url;
+        } else if (item.imagePath) {
+            return `../../public/${item.imagePath}`;
+        } else {
+            return "../../public/assets/productPhotos/default.png";
+        }
     }
 }

@@ -18,7 +18,6 @@ import { MerchItem } from "@shared/types/merchItem";
 
 @customElement("webshop-root")
 export class Root extends LitElement {
-    [x: string]: any;
     public static styles = css`
         .service {
             background-color: rgb(54, 62, 152);
@@ -113,7 +112,7 @@ export class Root extends LitElement {
             border-radius: 20px;
             padding: 70px;
             margin: 0 auto;
-            background-image: url("/public/assets/img/homepageAchtergrond.png");
+            /* background-image: url("/public/assets/img/homepageAchtergrond.png"); */
             background-repeat: no-repeat;
             background-size: cover;
             background-position: center center;
@@ -665,7 +664,7 @@ export class Root extends LitElement {
         await this.getWelcome();
         await this.loadProducts();
         await this.loadSelectedImages();
-        this._getUserLoggedInStatus();
+        // this._getUserLoggedInStatus();
     }
 
     private async loadProducts(): Promise<void> {
@@ -723,6 +722,7 @@ export class Root extends LitElement {
 
         this._isLoggedIn = false;
         this._cartItemsCount = 0;
+        window.location.reload();
     }
 
     private openImageSelectionModal(): void {
@@ -1064,87 +1064,5 @@ export class Root extends LitElement {
     private handleProductClick(id: number): void {
         this._currentProductId = id;
         this.switchPage(RouterPage.ProductPage);
-    }
-
-    private renderLoginInNav(): TemplateResult {
-        if (this._isLoggedIn) {
-            return html``;
-        }
-
-        return html`<div
-            @click=${(): void => {
-                this.switchPage(RouterPage.Login);
-            }}
-        >
-            <button>Inloggen</button>
-        </div>`;
-    }
-
-    private renderRegisterInNav(): TemplateResult {
-        if (this._isLoggedIn) {
-            return html``;
-        }
-
-        return html` <div
-            @click=${(): void => {
-                this.switchPage(RouterPage.Register);
-            }}
-        >
-            <button>Registreren</button>
-        </div>`;
-    }
-
-    private renderCartInNav(): TemplateResult {
-        if (!this._isLoggedIn) {
-            return html``;
-        }
-
-        return html`<div @click=${this.clickCartButton}>
-            <button>Winkelmandje (${this._cartItemsCount} producten)</button>
-        </div>`;
-    }
-
-    private renderLogoutInNav(): TemplateResult {
-        if (!this._isLoggedIn) {
-            return html``;
-        }
-
-        return html`
-            <div @click=${this.clickLogoutButton}>
-                <button>Logout</button>
-            </div>
-        `;
-    }
-
-    private renderEmail(): TemplateResult {
-        return html`<div>
-            <label for="email">E-mail</label>
-            <input
-                type="text"
-                name="email"
-                placeholder="test@test.nl"
-                value=${this._email}
-                @change=${this.onChangeEmail}
-            />
-        </div>`;
-    }
-
-    private renderPassword(): TemplateResult {
-        return html`<div>
-            <label for="password">Wachtwoord</label>
-            <input type="password" value=${this._password} @change=${this.onChangePassword} />
-        </div>`;
-    }
-
-    private onChangeEmail(event: InputEvent): void {
-        this._email = (event.target as HTMLInputElement).value;
-    }
-
-    private onChangePassword(event: InputEvent): void {
-        this._password = (event.target as HTMLInputElement).value;
-    }
-
-    private onChangeName(event: InputEvent): void {
-        this._name = (event.target as HTMLInputElement).value;
     }
 }
