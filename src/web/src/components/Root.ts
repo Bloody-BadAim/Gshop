@@ -478,7 +478,7 @@ export class Root extends LitElement {
      */
 
     private renderContent(): TemplateResult {
-        switch (this._currentPage) {
+        switch (this.activePage) { 
             case RouterPage.Login:
                 return this.renderLogin();
             case RouterPage.Register:
@@ -495,7 +495,7 @@ export class Root extends LitElement {
                 return this.renderHome();
         }
     }
-
+    
     private renderProductPage(): TemplateResult {
         return html`<product-page
             .currentProductId="${this._currentProductId}"
@@ -534,28 +534,33 @@ export class Root extends LitElement {
      * Renders the home page, which contains a list of all order items.
      */
     protected renderBreadcrumb(): TemplateResult {
-        const breadcrumbPages: { page: RouterPage; label: string }[] = [
+        const breadcrumbPages: { page: RouterPage, label: string }[] = [
             { page: RouterPage.Home, label: "Home" },
             { page: RouterPage.ProductPage, label: "Product" },
             { page: RouterPage.ProductCataloguePage, label: "Catalogue" },
             { page: RouterPage.CartPage, label: "Shopping Cart" },
             { page: RouterPage.Login, label: "Login" },
-            { page: RouterPage.Register, label: "Register" },
+            { page: RouterPage.Register, label: "Register" }
         ];
-
-        // Filter alleen de gekozen pagina's
-        const breadcrumbItems: TemplateResult[] = breadcrumbPages
-            .filter(({ page }) => page === this.activePage)
-            .map(({ label }) => {
-                // Voeg een separator toe tussen de items, behalve voor het eerste item
-                const separator: TemplateResult =
-                    breadcrumbItems.length > 0 ? html` <span class="separator">></span> ` : nothing;
-                return html`${separator}${label}`;
-            });
-
-        return html` <nav class="breadcrumb">${breadcrumbItems}</nav> `;
+    
+        // Zoek de index van de actieve pagina in de lijst
+        const activePageIndex: number = breadcrumbPages.findIndex(page => page.page === this.activePage);
+    
+        // Filter de pagina's die voor de actieve pagina komen en alleen de huidige pagina toevoegen
+        const breadcrumbItems: TemplateResult[] = breadcrumbPages.slice(0, activePageIndex + 1).map(({ page, label }, index) => {
+            // Voeg een separator toe tussen de items, behalve voor het laatste item
+            const separator: TemplateResult = index > 0 ? html` <span class="separator">></span> ` : nothing;
+            // Maak de link
+            return html`${separator}<a href="#" @click=${(): void => this.switchPage(page)}>${label}</a>`;
+        });
+    
+        return html`
+            <nav class="breadcrumb">
+                ${breadcrumbItems}
+            </nav>
+        `;
     }
-
+    
     protected render(): TemplateResult {
         return html`
             <header>
