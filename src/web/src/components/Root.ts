@@ -34,9 +34,7 @@ export class Root extends LitElement {
             display: block;
             margin-left: auto;
             margin-right: auto;
-            width:100%;
-           
-            
+            width: 100%;
         }
 
         .footer-section {
@@ -49,7 +47,7 @@ export class Root extends LitElement {
             width: 250px;
             height: 250px;
             object-fit: cover; /* This keeps the aspect ratio and fills the frame */
-            border-radius:15px;
+            border-radius: 15px;
         }
 
         .order-item {
@@ -78,8 +76,8 @@ export class Root extends LitElement {
         .shop-button {
             display: inline-block; /* Dit zorgt ervoor dat de knop zijn width behoudt en gecentreerd kan worden met 'text-align' */
             padding: 15px 30px;
-            background-color:rgb(54, 62, 152) ;
-            color:rgb(236,174,31);
+            background-color: rgb(54, 62, 152);
+            color: rgb(236, 174, 31);
             font-size: 1.5em;
             margin-top: 20px;
             border: none;
@@ -91,51 +89,51 @@ export class Root extends LitElement {
             display: flex; /* Zorgt ervoor dat de input en de knop naast elkaar worden weergegeven */
         }
 
-.home-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 20px;
-    width: 100%;
-}
+        .home-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+        }
 
-.home-section p {
-    font-weight: bold;
-    letter-spacing: 1px;
-}
+        .home-section p {
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
 
-.items-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-    margin: 20px 0;
-}
+        .items-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
 
-.item-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 20px 0;
-}
+        .item-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+        }
 
-.order-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 20px;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    background-color: white;
-    max-width: 300px;
-    width: 100%;
-}
+        .order-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: white;
+            max-width: 300px;
+            width: 100%;
+        }
 
-.order-item:hover {
-    transform: scale(1.1); /* Scale effect on hover */
-}
+        .order-item:hover {
+            transform: scale(1.1); /* Scale effect on hover */
+        }
 
         nav .logo img {
             width: auto;
@@ -276,6 +274,34 @@ export class Root extends LitElement {
             text-transform: capitalize;
         }
 
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+
+        .breadcrumb a {
+            text-decoration: none;
+            color: black; /* Tekstkleur aanpassen */
+            margin-right: 5px;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Huidige pagina stijl */
+        .breadcrumb .current-page {
+            font-weight: bold;
+        }
+
+        /* Actieve pagina stijl */
+        .breadcrumb .active-page {
+            color: #ecae20; /* Kleur aanpassen voor de actieve pagina */
+            font-weight: bold;
+        }
+
         /* Responsive styles*/
 
         /* Styles for screens between 576px and 767.98px (e.g., tablets in portrait mode) */
@@ -290,57 +316,47 @@ export class Root extends LitElement {
             }
         }
     `;
-  
-@state()
-private _merchItems: MerchItem[] = [
-    {
-        id: 5,
-        name: "Luca hat",
-       
-        price: 5.50,
-        categoryId: 2,
-        
-       
-    }, 
-     {
-        id: 6,
-        name: "Luca shirt",
-        
-        price: 12,
-        categoryId: 2,
-        
-       
-    }, 
-     {
-        id: 7,
-        name: "Fitted Joggers",
-        
-        price:35.50,
-        categoryId: 2,
-       
-    } ,
-     {
-        id: 8,
-        name: "Oversized hoodie",
-        
-        price: 65.00,
-        categoryId: 2,
-        
-    }
 
-   
-];
     @state()
-    private _currentPage: RouterPage = RouterPage.ProductCataloguePage;
+    private _merchItems: MerchItem[] = [
+        {
+            id: 5,
+            name: "Luca hat",
+
+            price: 5.5,
+            categoryId: 2,
+        },
+        {
+            id: 6,
+            name: "Luca shirt",
+
+            price: 12,
+            categoryId: 2,
+        },
+        {
+            id: 7,
+            name: "Fitted Joggers",
+
+            price: 35.5,
+            categoryId: 2,
+        },
+        {
+            id: 8,
+            name: "Oversized hoodie",
+
+            price: 65.0,
+            categoryId: 2,
+        },
+    ];
 
     @state()
     private _isLoggedIn: boolean = false;
 
     @state()
-    private _orderItems: OrderItem[] = [
-     
-       
-    ];
+    private _orderItems: OrderItem[] = [];
+
+    @state()
+    private activePage: RouterPage = RouterPage.Home; // Standaard startpagina is Home
 
     @state()
     public _cartItemsCount: number = 0;
@@ -348,7 +364,6 @@ private _merchItems: MerchItem[] = [
     @state()
     public _currentProductId: number = 3;
 
-    
     @state()
     private _isAdmin: boolean = false;
 
@@ -357,7 +372,6 @@ private _merchItems: MerchItem[] = [
 
     @state()
     private isModalOpen: boolean = false;
-
 
     public setCurrentProductId(id: number): void {
         this._currentProductId = id;
@@ -386,19 +400,19 @@ private _merchItems: MerchItem[] = [
         }
     }
 
-        /**
+    /**
      * Load cart items from session storage
      */
-        private loadCartFromSession(): void {
-            const cart: string | null = sessionStorage.getItem("cart");
-            if (cart) {
-                this._cartItemsCount = JSON.parse(cart).length;
-            } else {
-                this._cartItemsCount = 0;
-            }
+    private loadCartFromSession(): void {
+        const cart: string | null = sessionStorage.getItem("cart");
+        if (cart) {
+            this._cartItemsCount = JSON.parse(cart).length;
+        } else {
+            this._cartItemsCount = 0;
         }
+    }
 
-         /**
+    /**
      * Save cart items to session storage
      */
     private saveCartToSession(cart: OrderItem[]): void {
@@ -411,7 +425,7 @@ private _merchItems: MerchItem[] = [
      */
     private clickCartButton(): void {
         const cart: string | null = sessionStorage.getItem("cart");
-        const cartItems:any = cart ? JSON.parse(cart) : [];
+        const cartItems: any = cart ? JSON.parse(cart) : [];
 
         alert(
             `You have the following products in your cart:\r\n- ${
@@ -427,7 +441,7 @@ private _merchItems: MerchItem[] = [
         await this._userService.logout();
 
         this._tokenService.removeToken();
-        sessionStorage.removeItem("cart"); 
+        sessionStorage.removeItem("cart");
 
         this._isLoggedIn = false;
         this._cartItemsCount = 0;
@@ -462,16 +476,23 @@ private _merchItems: MerchItem[] = [
     /**
      * Renders the components
      */
-  
+
     private renderContent(): TemplateResult {
         switch (this._currentPage) {
-            case RouterPage.Login: return this.renderLogin();
-            case RouterPage.Register: return this.renderRegister();
-            case RouterPage.ProductPage: return this.renderProductPage();
-            case RouterPage.ProductCataloguePage: return this.renderProductCataloguePage();
-            case RouterPage.CartPage: return this.renderCartPage();
-            case RouterPage.AdminPage: return this.renderAdminPage();
-            default: return this.renderHome();
+            case RouterPage.Login:
+                return this.renderLogin();
+            case RouterPage.Register:
+                return this.renderRegister();
+            case RouterPage.ProductPage:
+                return this.renderProductPage();
+            case RouterPage.ProductCataloguePage:
+                return this.renderProductCataloguePage();
+            case RouterPage.CartPage:
+                return this.renderCartPage();
+            case RouterPage.AdminPage:
+                return this.renderAdminPage();
+            default:
+                return this.renderHome();
         }
     }
 
@@ -490,6 +511,7 @@ private _merchItems: MerchItem[] = [
     }
     public switchPage(route: RouterPage): void {
         this._currentPage = route;
+        this.activePage = route;
         console.log(route);
     }
     private renderAdminPage(): TemplateResult {
@@ -511,40 +533,104 @@ private _merchItems: MerchItem[] = [
     /**
      * Renders the home page, which contains a list of all order items.
      */
+    protected renderBreadcrumb(): TemplateResult {
+        const breadcrumbPages: { page: RouterPage; label: string }[] = [
+            { page: RouterPage.Home, label: "Home" },
+            { page: RouterPage.ProductPage, label: "Product" },
+            { page: RouterPage.ProductCataloguePage, label: "Catalogue" },
+            { page: RouterPage.CartPage, label: "Shopping Cart" },
+            { page: RouterPage.Login, label: "Login" },
+            { page: RouterPage.Register, label: "Register" },
+        ];
+
+        // Filter alleen de gekozen pagina's
+        const breadcrumbItems: TemplateResult[] = breadcrumbPages
+            .filter(({ page }) => page === this.activePage)
+            .map(({ label }) => {
+                // Voeg een separator toe tussen de items, behalve voor het eerste item
+                const separator: TemplateResult =
+                    breadcrumbItems.length > 0 ? html` <span class="separator">></span> ` : nothing;
+                return html`${separator}${label}`;
+            });
+
+        return html` <nav class="breadcrumb">${breadcrumbItems}</nav> `;
+    }
+
     protected render(): TemplateResult {
         return html`
             <header>
                 <div class="wrapper">
                     <nav class="navbar">
-                        <div class="navbar-logo" @click=${(): void => {
-                            this._currentPage = RouterPage.Home;
-                        }}>
+                        <div class="navbar-logo">
                             <a href="#">
-                                <img src="/assets/img/logo.png" alt="Logo" class="logo">
+                                <img src="/assets/img/logo.png" alt="Logo" class="logo" />
                             </a>
                         </div>
+                        <div class="breadcrumb">
+                            ${this.isLoading
+                                ? html`<span class="loading">Loading...</span>`
+                                : this.renderBreadcrumb()}
+                        </div>
                         <div class="navigation">
-                            <form class="nav-search" @click=${(): void => {
-                                this._currentPage = RouterPage.Home;
-                            }}>
-                                <input type="text" placeholder="Search for products.." class="search-bar">
+                            <form
+                                class="nav-search"
+                                @click=${(): void => {
+                                    this._currentPage = RouterPage.Home;
+                                }}
+                            >
+                                <input type="text" placeholder="Search for products.." class="search-bar" />
                             </form>
+
                             <ul class="navbar-links">
-                                <a href="#" @click=${(): void => {
-                                    this.switchPage(RouterPage.ProductPage);
-                                }}>Products</a>
-                                <a href="#" @click=${(): void => {
-                                    this.switchPage(RouterPage.ProductCataloguePage);
-                                }}>Catalogue</a>
-                                <a href="#" @click=${(): void => {
-                                    this.switchPage(RouterPage.CartPage);
-                                }}>Shopping Cart</a>
-                                ${this._isLoggedIn ? nothing : html`<a href="#" @click=${(): void => this.switchPage(RouterPage.Login)}>Login</a>`}
-                                ${this._isLoggedIn ? nothing : html`<a href="#" @click=${(): void => this.switchPage(RouterPage.Register)}>Sign Up</a>`}
-                                ${this._isLoggedIn ? html`<a href="#" @click=${async (): Promise<void> => await this.clickLogoutButton()}>Log out</a>` : nothing}
-                                ${this._isLoggedIn && this._isAdmin ? html`<a href="#" @click=${(): void => this.switchPage(RouterPage.AdminPage)}>Admin</a>` : nothing}
+                                <a
+                                    href="#"
+                                    @click=${(): void => {
+                                        this.switchPage(RouterPage.ProductPage);
+                                    }}
+                                    >Products</a
+                                >
+                                <a
+                                    href="#"
+                                    @click=${(): void => {
+                                        this.switchPage(RouterPage.ProductCataloguePage);
+                                    }}
+                                    >Catalogue</a
+                                >
+                                <a
+                                    href="#"
+                                    @click=${(): void => {
+                                        this.switchPage(RouterPage.CartPage);
+                                    }}
+                                    >Shopping Cart</a
+                                >
+                                ${this._isLoggedIn
+                                    ? nothing
+                                    : html`<a href="#" @click=${(): void => this.switchPage(RouterPage.Login)}
+                                          >Login</a
+                                      >`}
+                                ${this._isLoggedIn
+                                    ? nothing
+                                    : html`<a
+                                          href="#"
+                                          @click=${(): void => this.switchPage(RouterPage.Register)}
+                                          >Sign Up</a
+                                      >`}
+                                ${this._isLoggedIn
+                                    ? html`<a
+                                          href="#"
+                                          @click=${async (): Promise<void> => await this.clickLogoutButton()}
+                                          >Log out</a
+                                      >`
+                                    : nothing}
+                                ${this._isLoggedIn && this._isAdmin
+                                    ? html`<a
+                                          href="#"
+                                          @click=${(): void => this.switchPage(RouterPage.AdminPage)}
+                                          >Admin</a
+                                      >`
+                                    : nothing}
                                 <a href="#" @click=${(): void => this.switchPage(RouterPage.CartPage)}></a>
-                                <img src="/assets/img/shoppingcartlogo.png" alt="Logo" class="shoppingCart">
+                                <img src="/assets/img/shoppingcartlogo.png" alt="Logo" class="shoppingCart" />
                             </ul>
                         </div>
                     </nav>
@@ -579,78 +665,105 @@ private _merchItems: MerchItem[] = [
                         </div>
                     </div>
                 </footer>
-                <div class="copyright"> Copyright &copy; Luca Stars 2024</div>
+                <div class="copyright">Copyright &copy; Luca Stars 2024</div>
             </footer>
-            ${this.isModalOpen ? html`
-                <root-modal
-                    .open="${this.isModalOpen}"
-                    .items="${[...this._orderItems, ...this._merchItems]}"
-                    .selectedItems="${this._selectedImageIds}"
-                    @save-selection="${this.handleSaveSelection}"
-                    @modal-closed="${this.closeImageSelectionModal}"
-                ></root-modal>
-            ` : nothing}
+            ${this.isModalOpen
+                ? html`
+                      <root-modal
+                          .open="${this.isModalOpen}"
+                          .items="${[...this._orderItems, ...this._merchItems]}"
+                          .selectedItems="${this._selectedImageIds}"
+                          @save-selection="${this.handleSaveSelection}"
+                          @modal-closed="${this.closeImageSelectionModal}"
+                      ></root-modal>
+                  `
+                : nothing}
         `;
     }
-    
+
     private renderHome(): TemplateResult {
         // Load selected images from local storage
         const storedImageIds: string | null = localStorage.getItem("selectedImageIds");
         if (storedImageIds) {
             this._selectedImageIds = JSON.parse(storedImageIds);
         }
-    
-        const selectedOrderItems: OrderItem[] = this._orderItems.filter(item => this._selectedImageIds.includes(item.id));
+
+        const selectedOrderItems: OrderItem[] = this._orderItems.filter((item) =>
+            this._selectedImageIds.includes(item.id)
+        );
         const orderItems: TemplateResult[] = selectedOrderItems.map((e) => this.renderOrderItem(e));
-    
-        const selectedMerchItems: MerchItem[] = this._merchItems.filter(item => this._selectedImageIds.includes(item.id));
+
+        const selectedMerchItems: MerchItem[] = this._merchItems.filter((item) =>
+            this._selectedImageIds.includes(item.id)
+        );
         const merchItems: TemplateResult[] = selectedMerchItems.map((e) => this.renderOrderItem(e));
-    
+
         return html`
             <div>
                 <header>
                     ${this._isLoggedIn ? nothing : html``}
                     <div class="headerImage">
-                        <img class="imageBackground" src="https://lucastars.hbo-ict.cloud/media/028a6097ac954df188cea4cd66bbde3f/00000006000000000000000000000000.png"/>
+                        <img
+                            class="imageBackground"
+                            src="https://lucastars.hbo-ict.cloud/media/028a6097ac954df188cea4cd66bbde3f/00000006000000000000000000000000.png"
+                        />
                     </div>
                     <div class="item-container">
                         <h1>Top Selling Games</h1>
                         <div class="order-items">${orderItems}</div>
-                        <button class="shop-button" @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
+                        <button
+                            class="shop-button"
+                            @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}
+                        >
                             View all
                         </button>
                     </div>
                     <div class="item-container">
                         <h1>Top Selling Merchandise</h1>
                         <div class="order-items">${merchItems}</div>
-                        <button class="shop-button" @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
+                        <button
+                            class="shop-button"
+                            @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}
+                        >
                             View all
                         </button>
                     </div>
-                    ${this._isAdmin ? html`
-                        <button @click="${this.openImageSelectionModal}">Select Images for Home Page</button>
-                    ` : nothing}
+                    ${this._isAdmin
+                        ? html`
+                              <button @click="${this.openImageSelectionModal}">
+                                  Select Images for Home Page
+                              </button>
+                          `
+                        : nothing}
                 </header>
             </div>
         `;
     }
-    
+
     private renderOrderItem(orderItem: OrderItem): TemplateResult {
         const imgSrc: string = `/public/assets/productPhotos/${orderItem.id}.png`;
-    
+
         return html`
-            <div @click="${(): void => { this.handleProductClick(orderItem.id); }}" class="order-item">
+            <div
+                @click="${(): void => {
+                    this.handleProductClick(orderItem.id);
+                }}"
+                class="order-item"
+            >
                 <div class="item-image"><img src="${imgSrc}" alt="${orderItem.name}" /></div>
                 <div class="item-details">
                     <h2>${orderItem.name}</h2>
                     <p>${orderItem.description}</p>
                     <p class="price">€${orderItem.price}</p>
-                    ${this._isLoggedIn ? html`<button @click=${(): void => this.addItemToCart(orderItem)}>Toevoegen aan winkelmandje</button>` : nothing}
+                    ${this._isLoggedIn
+                        ? html`<button @click=${(): void => this.addItemToCart(orderItem)}>
+                              Toevoegen aan winkelmandje
+                          </button>`
+                        : nothing}
                 </div>
             </div>
         `;
     }
-    
 
     private handleProductClick(id: number): void {
         this._currentProductId = id;
@@ -662,7 +775,6 @@ private _merchItems: MerchItem[] = [
      *
      * @param orderItem Order item to render
      */
-
 
     /**
      * Renders the login button in the navigation
