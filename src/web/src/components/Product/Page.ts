@@ -2,6 +2,7 @@ import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { ProductService } from "../../services/ProductService";
 import { CartService } from "../../services/CartService";
+import { OrderItem } from "@shared/types";
 
 @customElement("product-page")
 export class ProductPage extends LitElement {
@@ -51,9 +52,7 @@ export class ProductPage extends LitElement {
             this.price = Number(data.price);
             this.description = data.description;
             this.title = data.name;
-            this.imageUrl = data.external_product_image_url
-                ? data.external_product_image_url
-                : `../../public/assets/productPhotos/${data.id}.png`;
+            this.imageUrl = this.getImageUrl(data);
             this.productType = data.categoryName;
             this.demoLink = data.demo_link;
 
@@ -214,6 +213,11 @@ export class ProductPage extends LitElement {
             cursor: pointer;
         }
 
+        #demo-button.disabled {
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
         .quantity-container input {
             flex: 0 0 30%;
             text-align: center;
@@ -344,31 +348,34 @@ export class ProductPage extends LitElement {
                         </div>
                     </div>
                     ${this.productType === "Games"
-                        ? html` <div id="demo-container">
-                              <a
-                                  href=${this.demoLink}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  id="demo-button"
-                              >
-                                  <svg
-                                      xmlns="http://www.w3.org/2000/svg"
-                                      fill="none"
-                                      viewBox="0 0 24 24"
-                                      stroke-width="1.5"
-                                      stroke="currentColor"
-                                      class="w-4 h-4"
-                                  >
-                                      <path
-                                          stroke-linecap="round"
-                                          stroke-linejoin="round"
-                                          d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"
-                                      />
-                                  </svg>
-                                  Play demo
-                              </a>
-                          </div>`
-                        : html``}
+    ? html` <div id="demo-container">
+          <a
+              href=${this.demoLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              id="demo-button"
+              ?disabled=${!this.demoLink} 
+              class=${this.demoLink ? "" : "disabled"} 
+          >
+              <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="w-4 h-4"
+              >
+                  <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"
+                  />
+              </svg>
+              Play demo
+          </a>
+      </div>`
+    : html``}
+
                     <div class="description-container">
                         <h2>Product Details</h2>
                         <p>${this.description}</p>
@@ -405,5 +412,15 @@ export class ProductPage extends LitElement {
         }
 
         console.log(CartService.getCartItems());
+    }
+
+    private getImageUrl(item: OrderItem): string {
+        if (item.external_product_image_url) {
+            return item.external_product_image_url;
+        } else if (item.imagePath) {
+            return `../../public/${item.imagePath}`;
+        } else {
+            return "../../public/assets/productPhotos/default.png";
+        }
     }
 }

@@ -182,8 +182,7 @@ export class ProductController {
                 }
             }
         }
-
-    /**
+  /**
      * Imports products from a CSV file.
      * @param req {Request} - The request object, containing the CSV file.
      * @param res {Response} - The response object.
@@ -195,12 +194,12 @@ export class ProductController {
             res.status(400).send("No file uploaded.");
             return;
         }
-    
+
         const products: any[] = [];
         const stream: any = require("stream");
         const bufferStream: any = new stream.PassThrough();
         bufferStream.end(req.file.buffer);
-    
+
         bufferStream
             .pipe(csv())
             .on("data", (row: any) => {
@@ -211,10 +210,20 @@ export class ProductController {
                 try {
                     connection = await getConnection();
                     await connection.beginTransaction();
-    
+
                     for (const product of products) {
                         const { name, description, price, categoryId, learn, type, demo_link, external_product_image_url, imagePath } = product;
-                        
+
+                        // Check if external_product_image_url is provided; if not, generate it
+                        let thumbnailUrl: any = external_product_image_url;
+                        if (!thumbnailUrl && demo_link && demo_link.includes("store.steampowered.com/app/")) {
+                            const match: any = demo_link.match(/app\/(\d+)\//);
+                            if (match) {
+                                const appId: any = match[1];
+                                thumbnailUrl = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`;
+                            } 
+                        }
+
                         const productInsertSql: string =
                             "INSERT INTO product (name, description, price, categoryId, learn, type, demo_link, imagePath, external_product_image_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
                         await connection.execute(productInsertSql, [
@@ -226,10 +235,10 @@ export class ProductController {
                             type,
                             demo_link,
                             imagePath,
-                            external_product_image_url,
+                            thumbnailUrl,
                         ]);
                     }
-    
+
                     await connection.commit();
                     res.status(201).send("CSV import successful.");
                 } catch (error) {

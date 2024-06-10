@@ -667,6 +667,8 @@ export class Root extends LitElement {
         // this._getUserLoggedInStatus();
     }
 
+    
+
     private async loadProducts(): Promise<void> {
         try {
             const allItems: OrderItem[] | undefined = await this._productService.getAll();

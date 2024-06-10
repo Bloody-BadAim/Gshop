@@ -158,7 +158,7 @@ export class ProductModal extends LitElement {
                             .value="${this.product?.type || ""}"
                         />
 
-                        <label for="external_product_image_url">External Image URL:</label>
+                        <label for="external_product_image_url">Game Image URL:</label>
                         <input
                             type="text"
                             id="external_product_image_url"
@@ -167,7 +167,7 @@ export class ProductModal extends LitElement {
                             ?disabled="${this.selectedCategory !== 1}"
                         />
 
-                        <label for="imagePath">Image Path:</label>
+                        <label for="imagePath">Merch Image Path:</label>
                         <input
                             type="text"
                             id="imagePath"
