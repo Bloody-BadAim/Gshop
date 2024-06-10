@@ -31,7 +31,7 @@ export class ProfilePage extends LitElement {
 
     public connectedCallback(): void {
         super.connectedCallback();
-       void this.fetchDataUser();
+        void this.fetchDataUser();
     }
 
     private async fetchDataUser(): Promise<void> {
@@ -54,17 +54,40 @@ export class ProfilePage extends LitElement {
         }
     }
 
+    private updateName(event: Event): void {
+        const input: HTMLInputElement = event.target as HTMLInputElement;
+        this.name = input.value;
+    }
+
+    private updateEmail(event: Event): void {
+        const input: HTMLInputElement = event.target as HTMLInputElement;
+        this.email = input.value;
+    }
+
+    private async updateUserData(): Promise<void> {
+        try {
+            this.isLoading = true;
+
+            await this._UserService.updateUserData({ name: this.name, email: this.email });
+            console.log("User data updated successfully");
+
+            this.isLoading = false;
+        } catch (error) {
+            console.error("Update error:", error);
+            this.isLoading = false;
+        }
+    }
+
     public static styles = css`
-       
         .heading {
-        font-size: 28px;
-        font-weight: 600;
-        color: #373e98;
-        border-bottom: 1px solid #f0eeed;
-        padding: 20px 60px;
-        display: flex;
-        align-items: center;
-        gap: 20px;
+            font-size: 28px;
+            font-weight: 600;
+            color: #373e98;
+            border-bottom: 1px solid #f0eeed;
+            padding: 20px 60px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
         }
         .profile-container {
             background-color: #ffffff;
@@ -78,28 +101,24 @@ export class ProfilePage extends LitElement {
             margin-bottom: 5em;
             margin-top: 5em;
         }
-
         .profile-info {
             text-align: center;
         }
-
         .profile-info h2 {
             margin: 10px 0;
             color: #333;
         }
-
         .profile-info p {
             margin: 5px 0;
             color: #666;
         }
-
         .profile-info .authorization {
             font-weight: bold;
             color: #007bff;
         }
         .profile-image {
-        width: 40px;
-        height: 40px;
+            width: 40px;
+            height: 40px;
         }
         .main-content {
             display: flex;
@@ -111,6 +130,35 @@ export class ProfilePage extends LitElement {
             margin-bottom: 20px;
             color: #333;
         }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .form-group input[readonly] {
+            background-color: #f0f0f0;
+            color: #888;
+        }
+        .save-button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .save-button:hover {
+            background-color: #0056b3;
+        }
     `;
 
     protected render(): TemplateResult {
@@ -118,18 +166,25 @@ export class ProfilePage extends LitElement {
           <div class="navlinks">
                 <a href="./" id="navlink">Home</a> <ion-icon name="chevron-forward-outline"></ion-icon>Profile
             </div>
-        <h1 class="heading">
-        <img src="/assets/img/profile-logo.png" alt="Profile" class="profile-image" />
-        Profile
-        </h1>  <div class="profile-container">
-                        
-                            <h2>Gegevens</h2>
-                            <p>Name: ${this.name}</p>
-                           <p> Email: ${this.email}</p>
-                            <p class="authorization">Authorization Level: ${this.authorizationLevel}</p>
-                            
-                        
-                    
+            <h1 class="heading">
+                <img src="/assets/img/profile-logo.png" alt="Profile" class="profile-image" />
+                Profile
+            </h1>
+            <div class="profile-container">
+                <h2>Gegevens</h2>
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" .value=${this.name} @input=${this.updateName} />
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" .value=${this.email} @input=${this.updateEmail} />
+                </div>
+                <div class="form-group">
+                    <label for="authorizationLevel">Authorization Level:</label>
+                    <input type="text" id="authorizationLevel" .value=${this.authorizationLevel} readonly />
+                </div>
+                <button class="save-button" @click=${this.updateUserData}>Save</button>
             </div>
         `;
     }

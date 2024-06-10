@@ -24,7 +24,8 @@ router.post("/users/register", userController.register.bind(userController));
 router.post("/users/login", userController.login.bind(userController));
 router.get("/users/hello", handleTokenBasedAuthentication, userController.hello.bind(userController));
 router.get("/users/logout", userController.logout.bind(userController));
-router.get("/user",userController.getUserData.bind(userController));
+router.get("/user", userController.getUserData.bind(userController));
+router.put("/user/update", userController.updateUserData.bind(userController));
 
 // Product routes
 router.post("/products", (req, res, next) => {
@@ -48,6 +49,9 @@ router.delete("/products/:id", (req, res, next) => {
 router.put("/products/:id", (req, res, next) => {
     productController.updateProductDetails(req, res).catch(next);
 });
+
+
+
 
 // CSV Import route
 router.post("/products/import-csv", upload.single("file"), (req, res, next) => {
