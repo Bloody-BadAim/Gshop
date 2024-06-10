@@ -26,6 +26,8 @@ router.get("/users/hello", handleTokenBasedAuthentication, userController.hello.
 router.get("/users/logout", userController.logout.bind(userController));
 router.get("/user", userController.getUserData.bind(userController));
 router.put("/user/update", userController.updateUserData.bind(userController));
+router.delete("/user/delete", userController.deleteUser.bind(userController));
+
 
 // Product routes
 router.post("/products", (req, res, next) => {

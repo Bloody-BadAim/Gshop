@@ -3,6 +3,7 @@ import { customElement, property } from "lit/decorators.js";
 import { UserService } from "../../services/UserService";
 import { UserData } from "@shared/types";
 import { RouterPage } from "../../utils/RouterPage";
+import { TokenService } from "../../services/TokenService";
 
 type SwitchPageFunction = (route: RouterPage) => void;
 
@@ -26,8 +27,25 @@ export class ProfilePage extends LitElement {
 
     @property({ type: Array })
     public userdata: UserData[] = [];
+    
+    @property({ type: Number })
+    public _cartItemsCount: number = 0;
+
+    @property({ type: Boolean })
+    private _isLoggedIn: boolean = false;
 
     private _UserService: UserService = new UserService();
+    private _tokenService: TokenService = new TokenService();
+   
+    private async clickLogout(): Promise<void> {
+        await this._UserService.logout();
+
+        this._tokenService.removeToken();
+        sessionStorage.removeItem("cart");
+
+        this._isLoggedIn = false;
+        this._cartItemsCount = 0;
+    }
 
     public connectedCallback(): void {
         super.connectedCallback();
@@ -74,6 +92,22 @@ export class ProfilePage extends LitElement {
             this.isLoading = false;
         } catch (error) {
             console.error("Update error:", error);
+            this.isLoading = false;
+        }
+    }
+
+    private async deleteUser(): Promise<void> {
+        try {
+            this.isLoading = true;
+
+            await this._UserService.deleteUser();
+            console.log("User deleted successfully");
+
+            this.isLoading = false;
+            await this.clickLogout(); // Log out the user after deleting the account
+            window.location.reload(); // Force page reload
+        } catch (error) {
+            console.error("Delete error:", error);
             this.isLoading = false;
         }
     }
@@ -159,11 +193,23 @@ export class ProfilePage extends LitElement {
         .save-button:hover {
             background-color: #0056b3;
         }
+        .delete-button {
+            background-color: #ff0000;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .delete-button:hover {
+            background-color: #cc0000;
+        }
     `;
 
     protected render(): TemplateResult {
         return html`
-          <div class="navlinks">
+            <div class="navlinks">
                 <a href="./" id="navlink">Home</a> <ion-icon name="chevron-forward-outline"></ion-icon>Profile
             </div>
             <h1 class="heading">
@@ -185,6 +231,7 @@ export class ProfilePage extends LitElement {
                     <input type="text" id="authorizationLevel" .value=${this.authorizationLevel} readonly />
                 </div>
                 <button class="save-button" @click=${this.updateUserData}>Save</button>
+                <button class="delete-button" @click=${this.deleteUser}>Delete Account</button>
             </div>
         `;
     }

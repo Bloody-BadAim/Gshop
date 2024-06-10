@@ -10,9 +10,6 @@ const headers: { "Content-Type": string } = {
 export class UserService {
     private _tokenService: TokenService = new TokenService();
 
-   
-
-
     public async login(formData: UserLoginFormModel): Promise<boolean> {
         console.log("Sending login request with formData:", formData); // Log formData for debugging
 
@@ -117,7 +114,7 @@ export class UserService {
         return true;
     }
 
-    public async getUserData(): Promise<UserDataResponse | undefined> {
+    public async getUserData(): Promise<UserHelloResponse | undefined> {
         const token: string | undefined = this._tokenService.getToken();
 
         if (!token) {
@@ -139,7 +136,8 @@ export class UserService {
 
         return (await response.json()) as UserHelloResponse;
     }
-    public async updateUserData(userData: { name: string; email: string; }): Promise<boolean> {
+
+    public async updateUserData(userData: { name: string; email: string }): Promise<boolean> {
         const token: string | undefined = this._tokenService.getToken();
 
         if (!token) {
@@ -155,6 +153,27 @@ export class UserService {
 
         if (!response.ok) {
             console.error("Update request failed:", response);
+            return false;
+        }
+
+        return true;
+    }
+
+    public async deleteUser(): Promise<boolean> {
+        const token: string | undefined = this._tokenService.getToken();
+
+        if (!token) {
+            console.error("Token is not available");
+            return false;
+        }
+
+        const response: Response = await fetch(`${viteConfiguration.API_URL}user/delete`, {
+            method: "DELETE",
+            headers: { ...headers, Authorization: `Bearer ${token}` },
+        });
+
+        if (!response.ok) {
+            console.error("Delete request failed:", response);
             return false;
         }
 
