@@ -1,7 +1,7 @@
 import createFetchMock, { FetchMock } from "vitest-fetch-mock";
 import { vi } from "vitest";
 
-const fetchMocker: FetchMock = createFetchMock(vi);
+const fetchMocker: FetchMock = createFetchMock(vi as any);
 fetchMocker.enableMocks();
 
 // NOTE: Disable mocking fetch by default
