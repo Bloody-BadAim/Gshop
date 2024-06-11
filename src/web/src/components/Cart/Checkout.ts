@@ -225,7 +225,7 @@ export class CheckoutPage extends LitElement {
       border-radius: 4px;
       cursor: pointer;
       font-size: 16px;
-      font-weight: bold;
+      font-weight:600;
     }
     .form-group select {
       width: 100%;

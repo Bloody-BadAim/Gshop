@@ -223,6 +223,7 @@ export class OrderConfirmationPage extends LitElement {
             border: none;
             border-radius: 62px;
             cursor: pointer;
+            font-weight: 600;
         }
 
         @media only screen and (max-width: 768px) {
@@ -288,14 +289,14 @@ protected render(): TemplateResult {
                       : html`<p>No billing information available.</p>`}
                   <div class="total">
                     <br>
-                      <div class="money-amount"><strong>Total amount paid: </strong> €${this.totalAmount.toFixed(2)}</div>
+                      <div class="money-amount"><strong>Total amount paid: </strong> &#160; €${this.totalAmount.toFixed(2)}</div>
                   </div>
                   <div class="total">
                     <br>
-                      <div class="money-amount"><strong>Payment Method: </strong> ${this.paymentMethod}</div>
+                      <div class="money-amount"><strong>Payment Method:</strong> &#160; ${this.paymentMethod}</div>
                   </div>
                   <br>
-                  <button class="btn-back-to-home" @click="${this.handleBackToHome}">Back to Home</button>
+                  <button class="btn-back-to-home" @click="${this.handleBackToHome}">Back to Shopping</button>
               </section>
           </div>
       </div>

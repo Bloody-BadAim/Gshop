@@ -75,7 +75,7 @@ export class CartPage extends LitElement {
     }
 
     private calculateTotal(): number {
-        return this.subtotal + this.shipping - this.discount;
+        return this.subtotal + (this.cartItems.length > 0 ? this.shipping : 0) - this.discount;
     }
 
     private handleQuantityChange(productId: string, newQuantity: number): void {
@@ -252,9 +252,14 @@ export class CartPage extends LitElement {
             color: #666666;
         }
 
+        .shipping {
+            margin-bottom: 4px;
+        }
+
         .total {
             color: black;
             margin-bottom: 15px;
+            border-top: 1px solid #E0E0E0;
         }
 
         .money-amount {
@@ -275,6 +280,7 @@ export class CartPage extends LitElement {
             border: none;
             border-radius: 62px;
             cursor: pointer;
+            font-weight: 600;
         }
 
         .btn-checkout ion-icon {
@@ -297,10 +303,6 @@ export class CartPage extends LitElement {
             border: none;
             border-radius: 62px;
             cursor: pointer;
-        }
-
-        .shipping {
-            border-bottom: 1px solid #E0E0E0;
         }
 
         @media only screen and (max-width: 768px) {
@@ -371,9 +373,11 @@ export class CartPage extends LitElement {
                                 <div class="discount">
                                     <span>Discount</span> <span class="money-amount" id="discount">- €${this.discount.toFixed(2)}</span>
                                 </div>
-                                <div class="shipping">
-                                    <span>Shipping</span> <span class="money-amount">€${this.shipping.toFixed(2)}</span>
-                                </div>
+                                ${this.cartItems.length > 0 ? html`
+                                    <div class="shipping">
+                                        <span>Shipping</span> <span class="money-amount">€${this.shipping.toFixed(2)}</span>
+                                    </div>
+                                ` : ""}
                                 <div class="total">
                                     <span>Total</span> <span class="money-amount">€${this.calculateTotal().toFixed(2)}</span>
                                 </div>
@@ -383,7 +387,7 @@ export class CartPage extends LitElement {
                                 </div>
                             </div>
                             <br>
-                            <button class="btn-checkout" @click="${this.handleCheckout}">Go to Checkout <ion-icon id="arrow-btn" name="arrow-forward-outline"></ion-icon></button>
+                            <button class="btn-checkout" @click="${this.handleCheckout}">Go to Checkout<ion-icon id="arrow-btn" name="arrow-forward-outline"></ion-icon></button>
                         </div>
                     </section>
                 </div>
