@@ -44,6 +44,9 @@ export class OrderConfirmationPage extends LitElement {
     @property({ type: String })
     private orderNumber: string = "";
 
+    @property({ type: String })
+    private paymentMethod: string = "";
+
     private productService: ProductService = new ProductService();
 
     public async connectedCallback(): Promise<void> {
@@ -52,6 +55,7 @@ export class OrderConfirmationPage extends LitElement {
         this.fetchShippingInformation();
         this.fetchBillingInformation();
         this.fetchTotalAmount();
+        this.fetchPaymentMethod();
         this.generateOrderNumber();
     }
 
@@ -93,6 +97,13 @@ export class OrderConfirmationPage extends LitElement {
         const storedTotal: string | null = localStorage.getItem("totalAmount");
         if (storedTotal) {
             this.totalAmount = parseFloat(storedTotal);
+        }
+    }
+
+    private fetchPaymentMethod(): void {
+        const storedPaymentMethod: string | null = localStorage.getItem("paymentMethod");
+        if (storedPaymentMethod) {
+            this.paymentMethod = storedPaymentMethod;
         }
     }
 
@@ -185,6 +196,10 @@ export class OrderConfirmationPage extends LitElement {
           color: #373E98;
         }
 
+        #thankyou {
+            max-height: 500px;
+        }
+
         .Email-text {
           color: #FFC633;
         }
@@ -247,25 +262,24 @@ protected render(): TemplateResult {
                               )}
                       `}
               </section>
-              <section class="order-summary">
+              <section class="order-summary" id="thankyou">
                   <h2 class="Thankyou-text">Thank you for shopping at LucaStars!</h2>
-                  <h4 class="Email-text">You will shortly receive a confirmation email on ${this.shippingInformation?.email}</h4> 
+                  <h4 class="Email-text">You will shortly revieve a confirmation email on ${this.shippingInformation?.email}</h4> 
 
                   ${this.shippingInformation
                       ? html`
                           <div class="shipping-information">
-                        
                           <h4 class="section-heading">Shipping information</h4>
                               <div><strong>Full Name:</strong> ${this.shippingInformation.fullName}</div>
                               <div><strong>Email:</strong> ${this.shippingInformation.email}</div>
                               <div><strong>Address:</strong> ${this.shippingInformation.address}, ${this.shippingInformation.city}, ${this.shippingInformation.zipCode}, ${this.shippingInformation.country}</div>
                           </div>
-                       
+                       <br>
                         `
                       : html`<p>No shipping information available.</p>`}
                   ${this.billingInformation
                       ? typeof this.billingInformation === "string" && this.billingInformation === "same-as-shipping"
-                          ? html`<p><strong>Billing address same as Shipping address</strong></p>`
+                          ? html`<p><strong>Billing address same as shipping address</strong></p>`
                           : html`
                               <div class="billing-information">
                                   <div><strong>Billing Address:</strong> ${(this.billingInformation as BillingInformation).address}, ${(this.billingInformation as BillingInformation).city}, ${(this.billingInformation as BillingInformation).zipCode}  </div>
@@ -275,6 +289,10 @@ protected render(): TemplateResult {
                   <div class="total">
                     <br>
                       <div class="money-amount"><strong>Total amount paid: </strong> €${this.totalAmount.toFixed(2)}</div>
+                  </div>
+                  <div class="total">
+                    <br>
+                      <div class="money-amount"><strong>Payment Method: </strong> ${this.paymentMethod}</div>
                   </div>
                   <br>
                   <button class="btn-back-to-home" @click="${this.handleBackToHome}">Back to Home</button>

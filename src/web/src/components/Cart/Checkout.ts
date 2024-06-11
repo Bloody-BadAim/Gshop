@@ -25,6 +25,10 @@ export class CheckoutPage extends LitElement {
   @query("#credit-selected2") private creditSelectedButton!: HTMLElement;
   @query("#same-as-shipping") private sameAsShippingCheckbox!: HTMLInputElement;
   @query(".billing-section") private billingSection!: HTMLElement;
+  @query("#credit-selected") private creditSelectedButtonMain!: HTMLElement;
+  @query("#paypal-selected") private paypalSelectedButtonMain!: HTMLElement;
+
+  private selectedPaymentMethod: string = "Credit Card";
 
   public firstUpdated(): void {
     this.creditSelectedButton.addEventListener("click", this.showCreditPaymentOption);
@@ -35,11 +39,13 @@ export class CheckoutPage extends LitElement {
   }
 
   private showCreditPaymentOption = (): void => {
+    this.selectedPaymentMethod = "Credit Card";
     this.paypalPaymentOption.style.display = "none";
     this.creditPaymentOption.style.display = "block";
   };
 
   private showPaypalPaymentOption = (): void => {
+    this.selectedPaymentMethod = "Paypal";
     this.creditPaymentOption.style.display = "none";
     this.paypalPaymentOption.style.display = "block";
   };
@@ -88,7 +94,10 @@ export class CheckoutPage extends LitElement {
     } else {
       localStorage.setItem("billingInformation", "same-as-shipping");
     }
+
+    localStorage.setItem("paymentMethod", this.selectedPaymentMethod);
   }
+
 
   public static styles = css`
     a {
@@ -246,145 +255,144 @@ export class CheckoutPage extends LitElement {
       }
     }
   `;
-
-  protected render(): TemplateResult {
-    return html`
-    <div class="navlinks">
-      <a href="./" id="navlink">Home</a> <ion-icon name="chevron-forward-outline"></ion-icon> 
-      <a href="./" id="navlink">Cart</a> <ion-icon name="chevron-forward-outline"></ion-icon> 
-      Checkout
-    </div>
-      <main class="container" id="main-container">
-        <h1 class="heading">
-          <ion-icon name="cart-outline"></ion-icon>
-          Checkout
-        </h1>
-        <div class="main-content">
-          <section class="check-out">
-            <h2 class="section-heading">Shipping Information</h2>
-            <form>
-              <div class="form-group">
-                <label for="country">Country</label>
-                <select id="country" name="country" required>
-                  <option value="">Select Country</option>
-                  <option value="AU">Australia</option>
-                  <option value="DN">Denmark</option>
-                  <option value="LI">Lithuania</option>
-                  <option value="NL">Netherlands</option>
-                  <option value="UK">United Kingdom</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="full-name">Full Name</label>
-                <input type="text" id="full-name" name="full-name" required />
-              </div>
-              <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required />
-              </div>
-              <div class="form-group">
-                <label for="address">Address</label>
-                <input type="text" id="address" name="address" required />
-              </div>
-              <div class="form-group">
-                <label for="zip-code">Zip Code</label>
-                <input type="text" id="zip-code" name="zip-code" required />
-              </div>
-              <div class="form-group">
-                <label for="city">City</label>
-                <input type="text" id="city" name="city" required />
-              </div>
-              <div class="">
-                <input type="checkbox" id="same-as-shipping" name="same-as-shipping" />
-                <label for="same-as-shipping">Billing information same as shipping information</label>
-              </div>
- <!--------Billing section-------->
-              <section class="billing-section">
-                <h2 class="section-heading">Billing Information</h2>
-                <div class="Billing">
-                  <div class="form-group2">
-                    <label for="billing-address">Address</label>
-                    <input type="text" id="billing-address" name="billing-address" required />
-                  </div>
-                  <div class="form-group2">
-                    <label for="billing-zip-code">Zip Code</label>
-                    <input type="text" id="billing-zip-code" name="billing-zip-code" required />
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label for="billing-city">City</label>
-                  <input type="text" id="billing-city" name="billing-city" required />
-                </div>
-              </section>
-            </form>
-          </section>
- <!-----------credit selected------------>
-          <section class="payment-section" id="credit-payment-option">
-            <h2 class="section-heading">Payment Information</h2>
-            <div class="payment-method">
-              <button class="method selected" id="credit-selected">
-                <ion-icon name="card"></ion-icon>
-                <span>Credit Card</span>
-                <ion-icon class="checkmark fill" name="checkmark-circle"></ion-icon>
-              </button>
-              <button class="method" id="paypal-selected">
-                <ion-icon name="logo-paypal"></ion-icon>
-                <span>Paypal</span>
-                <ion-icon name="ellipse-outline"></ion-icon>
-              </button>
+protected render(): TemplateResult {
+  return html`
+  <div class="navlinks">
+    <a href="./" id="navlink">Home</a> <ion-icon name="chevron-forward-outline"></ion-icon> 
+    <a href="./" id="navlink">Cart</a> <ion-icon name="chevron-forward-outline"></ion-icon> 
+    Checkout
+  </div>
+    <main class="container" id="main-container">
+      <h1 class="heading">
+        <ion-icon name="cart-outline"></ion-icon>
+        Checkout
+      </h1>
+      <div class="main-content">
+        <section class="check-out">
+          <h2 class="section-heading">Shipping Information</h2>
+          <form>
+            <div class="form-group">
+              <label for="country">Country</label>
+              <select id="country" name="country" required>
+                <option value="">Select Country</option>
+                <option value="AU">Australia</option>
+                <option value="DN">Denmark</option>
+                <option value="LI">Lithuania</option>
+                <option value="NL">Netherlands</option>
+                <option value="UK">United Kingdom</option>
+              </select>
             </div>
-            <form>
-              <div class="form-group">
-                <label for="cardholder-name">Cardholder Name</label>
-                <input type="text" id="cardholder-name" name="cardholder-name" required />
-              </div>
-              <div class="form-group">
-                <label for="card-number">Card Number</label>
-                <input type="text" id="card-number" name="card-number" placeholder="1234 5678 9012 3456" required />
-              </div>
-              <div class="form-group">
-                <label for="expire-date">Expiration Date</label>
-                <div class="input-flex">
-                  <input type="text" name="expire-month" placeholder="MM" required />
-                  <input type="text" name="expire-year" placeholder="YY" required />
+            <div class="form-group">
+              <label for="full-name">Full Name</label>
+              <input type="text" id="full-name" name="full-name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="address">Address</label>
+              <input type="text" id="address" name="address" required />
+            </div>
+            <div class="form-group">
+              <label for="zip-code">Zip Code</label>
+              <input type="text" id="zip-code" name="zip-code" required />
+            </div>
+            <div class="form-group">
+              <label for="city">City</label>
+              <input type="text" id="city" name="city" required />
+            </div>
+            <div class="">
+              <input type="checkbox" id="same-as-shipping" name="same-as-shipping" />
+              <label for="same-as-shipping">Billing information same as shipping information</label>
+            </div>
+<!--------Billing section-------->
+            <section class="billing-section">
+              <h2 class="section-heading">Billing Information</h2>
+              <div class="Billing">
+                <div class="form-group2">
+                  <label for="billing-address">Address</label>
+                  <input type="text" id="billing-address" name="billing-address" required />
+                </div>
+                <div class="form-group2">
+                  <label for="billing-zip-code">Zip Code</label>
+                  <input type="text" id="billing-zip-code" name="billing-zip-code" required />
                 </div>
               </div>
               <div class="form-group">
-                <label for="ccv">CCV</label>
-                <input type="text" id="ccv" name="ccv" placeholder="123" required />
+                <label for="billing-city">City</label>
+                <input type="text" id="billing-city" name="billing-city" required />
               </div>
-              <button class="btn-place-order" @click="${this.handlePlaceOrder}">Place Order</button>
-            </form>
-          </section>
+            </section>
+          </form>
+        </section>
+<!-----------credit selected------------>
+        <section class="payment-section" id="credit-payment-option">
+          <h2 class="section-heading">Payment Information</h2>
+          <div class="payment-method">
+            <button class="method selected" id="credit-selected">
+              <ion-icon name="card"></ion-icon>
+              <span>Credit Card</span>
+              <ion-icon class="checkmark fill" name="checkmark-circle"></ion-icon>
+            </button>
+            <button class="method" id="paypal-selected">
+              <ion-icon name="logo-paypal"></ion-icon>
+              <span>Paypal</span>
+              <ion-icon name="ellipse-outline"></ion-icon>
+            </button>
+          </div>
+          <form>
+            <div class="form-group">
+              <label for="cardholder-name">Cardholder Name</label>
+              <input type="text" id="cardholder-name" name="cardholder-name" required />
+            </div>
+            <div class="form-group">
+              <label for="card-number">Card Number</label>
+              <input type="text" id="card-number" name="card-number" placeholder="1234 5678 9012 3456" required />
+            </div>
+            <div class="form-group">
+              <label for="expire-date">Expiration Date</label>
+              <div class="input-flex">
+                <input type="text" name="expire-month" placeholder="MM" required />
+                <input type="text" name="expire-year" placeholder="YY" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ccv">CCV</label>
+              <input type="text" id="ccv" name="ccv" placeholder="123" required />
+            </div>
+            <button class="btn-place-order" @click="${this.handlePlaceOrder}">Place Order</button>
+          </form>
+        </section>
 <!-------------paypal selected---------->
-          <section class="payment-section" id="paypal-payment-option">
-            <h2 class="section-heading">Payment Information</h2>
-            <div class="payment-method">
-              <button class="method" id="credit-selected2">
-                <ion-icon name="card"></ion-icon>
-                <span>Credit Card</span>
-                <ion-icon name="ellipse-outline"></ion-icon>
-              </button>
-              <button class="method selected">
-                <ion-icon name="logo-paypal"></ion-icon>
-                <span>Paypal</span>
-                <ion-icon class="checkmark fill" name="checkmark-circle"></ion-icon>
-              </button>
+        <section class="payment-section" id="paypal-payment-option">
+          <h2 class="section-heading">Payment Information</h2>
+          <div class="payment-method">
+            <button class="method" id="credit-selected2">
+              <ion-icon name="card"></ion-icon>
+              <span>Credit Card</span>
+              <ion-icon name="ellipse-outline"></ion-icon>
+            </button>
+            <button class="method selected">
+              <ion-icon name="logo-paypal"></ion-icon>
+              <span>Paypal</span>
+              <ion-icon class="checkmark fill" name="checkmark-circle"></ion-icon>
+            </button>
+          </div>
+          <form>
+            <div class="form-group">
+              <label for="paypal-email-or-number">Email or number</label>
+              <input type="text" id="paypal-email-or-number" name="paypal-email-or-number" required />
             </div>
-            <form>
-              <div class="form-group">
-                <label for="paypal-email-or-number">Email or number</label>
-                <input type="text" id="paypal-email-or-number" name="paypal-email-or-number" required />
-              </div>
-              <div class="form-group">
-                <label for="paypal-password">Password</label>
-                <input type="password" id="paypal-password" name="paypal-password" required />
-              </div>
-              <button class="btn-place-order" @click="${this.handlePlaceOrder}">Place Order</button>
-            </form>
-          </section>
-        </div>
-      </main>
-    `;
-  }
+            <div class="form-group">
+              <label for="paypal-password">Password</label>
+              <input type="password" id="paypal-password" name="paypal-password" required />
+            </div>
+            <button class="btn-place-order" @click="${this.handlePlaceOrder}">Place Order</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  `;
+}
 }
