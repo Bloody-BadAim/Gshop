@@ -1,5 +1,5 @@
 # Situatie:
-Tijdens het experiment op de website Moral Machine heb ik deelgenomen aan een beslissingen waarbij een zelfrijdende auto betrokken was. Dit experiment stelde me voor ethische dilemma's waarbij ik moest kiezen wie gered zou worden en wie zou sterven in een scenario waar een ongeluk onvermijdelijk was.
+Tijdens het experiment op de website Moral Machine heb ik deelgenomen aan beslissingen waarbij een zelfrijdende auto betrokken was. Dit experiment stelde me voor ethische dilemma's waarbij ik moest kiezen wie gered zou worden en wie zou sterven in een scenario waar een ongeluk onvermijdelijk was.
 
 # Taak:
 Mijn taak was om in verschillende scenario's te kiezen tussen het redden van diverse personen, zoals honden, oude mannen, vrouwen, jongeren en mannen. De keuzes die ik maakte, reflecteerden mijn ethische standpunten in noodsituaties met zelfrijdende auto's.
