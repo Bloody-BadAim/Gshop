@@ -1,5 +1,21 @@
 import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, query } from "lit/decorators.js";
+import "./OrderConfirmation";
+
+interface ShippingInformation {
+    country: string;
+    fullName: string;
+    email: string;
+    address: string;
+    zipCode: string;
+    city: string;
+}
+
+interface BillingInformation {
+  address: string;
+  zipCode: string;
+  city: string;
+}
 
 @customElement("checkout-page")
 export class CheckoutPage extends LitElement {
@@ -35,6 +51,44 @@ export class CheckoutPage extends LitElement {
       this.billingSection.style.display = "block";
     }
   };
+
+  private handlePlaceOrder(event: Event): void {
+    event.preventDefault();
+    this.storeShippingAndBillingInformation();
+    const orderConfirmationPage: HTMLElement = document.createElement("order-confirmation-page");
+    this.replaceWith(orderConfirmationPage);
+  }
+
+  private storeShippingAndBillingInformation(): void {
+    const country: string = (this.shadowRoot?.querySelector("#country") as HTMLInputElement).value;
+    const fullName: string = (this.shadowRoot?.querySelector("#full-name") as HTMLInputElement).value;
+    const email: string = (this.shadowRoot?.querySelector("#email") as HTMLInputElement).value;
+    const address: string = (this.shadowRoot?.querySelector("#address") as HTMLInputElement).value;
+    const zipCode: string = (this.shadowRoot?.querySelector("#zip-code") as HTMLInputElement).value;
+    const city: string = (this.shadowRoot?.querySelector("#city") as HTMLInputElement).value;
+
+    const shippingInformation: ShippingInformation = {
+      country,
+      fullName,
+      email,
+      address,
+      zipCode,
+      city,
+    };
+
+    localStorage.setItem("shippingInformation", JSON.stringify(shippingInformation));
+
+    if (!this.sameAsShippingCheckbox.checked) {
+      const billingAddress: string = (this.shadowRoot?.querySelector("#billing-address") as HTMLInputElement).value;
+      const billingZipCode: string = (this.shadowRoot?.querySelector("#billing-zip-code") as HTMLInputElement).value;
+      const billingCity: string = (this.shadowRoot?.querySelector("#billing-city") as HTMLInputElement).value;
+
+      const billingInformation: BillingInformation = { address: billingAddress, zipCode: billingZipCode, city: billingCity };
+      localStorage.setItem("billingInformation", JSON.stringify(billingInformation));
+    } else {
+      localStorage.setItem("billingInformation", "same-as-shipping");
+    }
+  }
 
   public static styles = css`
     a {
@@ -196,8 +250,10 @@ export class CheckoutPage extends LitElement {
   protected render(): TemplateResult {
     return html`
     <div class="navlinks">
-    <a href="./" id="navlink">Home</a> <ion-icon name="chevron-forward-outline"></ion-icon> <a href="./" id="navlink">Cart</a> <ion-icon name="chevron-forward-outline"></ion-icon> Checkout
-</div>
+      <a href="./" id="navlink">Home</a> <ion-icon name="chevron-forward-outline"></ion-icon> 
+      <a href="./" id="navlink">Cart</a> <ion-icon name="chevron-forward-outline"></ion-icon> 
+      Checkout
+    </div>
       <main class="container" id="main-container">
         <h1 class="heading">
           <ion-icon name="cart-outline"></ion-icon>
@@ -297,7 +353,7 @@ export class CheckoutPage extends LitElement {
                 <label for="ccv">CCV</label>
                 <input type="text" id="ccv" name="ccv" placeholder="123" required />
               </div>
-              <button class="btn-place-order">Place Order</button>
+              <button class="btn-place-order" @click="${this.handlePlaceOrder}">Place Order</button>
             </form>
           </section>
 <!-------------paypal selected---------->
@@ -324,7 +380,7 @@ export class CheckoutPage extends LitElement {
                 <label for="paypal-password">Password</label>
                 <input type="password" id="paypal-password" name="paypal-password" required />
               </div>
-              <button class="btn-place-order">Place Order</button>
+              <button class="btn-place-order" @click="${this.handlePlaceOrder}">Place Order</button>
             </form>
           </section>
         </div>

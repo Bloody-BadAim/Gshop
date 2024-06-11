@@ -96,10 +96,17 @@ export class CartPage extends LitElement {
         this.calculateSubtotal();
     }
 
+    private storeTotalAmount(): void {
+        const totalAmount: number = this.calculateTotal();
+        localStorage.setItem("totalAmount", totalAmount.toFixed(2));
+    }
+
     private handleCheckout(): void {
+        this.storeTotalAmount();
         const checkoutPage: HTMLElement = document.createElement("checkout-page");
         this.replaceWith(checkoutPage);
     }
+
     public static styles = css`
         :host {
             display: block;
@@ -303,7 +310,7 @@ export class CartPage extends LitElement {
         }
     `;
 
-    protected render(): TemplateResult {
+   protected render(): TemplateResult {
         return html`
             <div class="navlinks">
                 <a href="./" id="navlink">Home</a> <ion-icon name="chevron-forward-outline"></ion-icon> Cart
@@ -383,4 +390,4 @@ export class CartPage extends LitElement {
             </div>
         `;
     }
-}    
+}
