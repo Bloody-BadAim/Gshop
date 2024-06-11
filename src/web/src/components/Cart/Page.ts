@@ -30,6 +30,9 @@ export class CartPage extends LitElement {
     @property({ type: Number })
     private shipping: number = 3.95;
 
+    @property({ type: String })
+    private errorMessage: string = "";
+
     @property({ type: Function })
     public switchPage!: SwitchPageFunction;
 
@@ -102,6 +105,10 @@ export class CartPage extends LitElement {
     }
 
     private handleCheckout(): void {
+        if (this.cartItems.length === 0) {
+            this.errorMessage = "You have no items to check out.";
+            return;
+        }
         this.storeTotalAmount();
         const checkoutPage: HTMLElement = document.createElement("checkout-page");
         this.replaceWith(checkoutPage);
@@ -305,6 +312,12 @@ export class CartPage extends LitElement {
             cursor: pointer;
         }
 
+        .error-message {
+            color: red;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
         @media only screen and (max-width: 768px) {
             .main-content {
                 flex-direction: column;
@@ -312,7 +325,7 @@ export class CartPage extends LitElement {
         }
     `;
 
-   protected render(): TemplateResult {
+    protected render(): TemplateResult {
         return html`
             <div class="navlinks">
                 <a href="./" id="navlink">Home</a> <ion-icon name="chevron-forward-outline"></ion-icon> Cart
@@ -388,6 +401,7 @@ export class CartPage extends LitElement {
                             </div>
                             <br>
                             <button class="btn-checkout" @click="${this.handleCheckout}">Go to Checkout<ion-icon id="arrow-btn" name="arrow-forward-outline"></ion-icon></button>
+                            ${this.errorMessage ? html`<div class="error-message">${this.errorMessage}</div>` : ""}
                         </div>
                     </section>
                 </div>
