@@ -1,18 +1,17 @@
+/* eslint-disable @typescript-eslint/require-await */
 /* eslint-disable @typescript-eslint/no-misused-promises */
 import { Router } from "express";
 import { UserController } from "./controllers/UserController";
 import { ProductController } from "./controllers/ProductController";
-// import { OrderItemController } from "./controllers/OrderItemController";
 import { handleTokenBasedAuthentication } from "./middlewares/authenticationMiddleware";
 import multer from "multer";
 
-const storage = multer.memoryStorage();
-const upload = multer({ storage: storage });
+const storage: multer.StorageEngine = multer.memoryStorage();
+const upload: multer.Multer = multer({ storage: storage });
 
 export const router: Router = Router();
 
 const userController: UserController = new UserController();
-// const orderItemController: OrderItemController = new OrderItemController();
 const productController: ProductController = new ProductController();
 
 // Basic route to check if the API is running
@@ -24,27 +23,19 @@ router.get("/", (_, res) => {
 router.post("/users/register", userController.register.bind(userController));
 router.post("/users/login", userController.login.bind(userController));
 router.get("/users/hello", handleTokenBasedAuthentication, userController.hello.bind(userController));
-// router.post("/users/cart/:id", handleTokenBasedAuthentication, userController.addOrderItemToCart.bind(userController));
 router.get("/users/logout", userController.logout.bind(userController));
 
 // Product routes
 router.post("/products", (req, res, next) => {
     productController.addProduct(req, res).catch(next);
 });
-// router.get("/orderItems", orderItemController.getAllfake);
 
 router.get("/products", (req, res, next) => {
     const categoryId: any = req.query.categoryId ? req.query.categoryId : null;
-
-    if (categoryId !== null && parseInt(categoryId) !== 1 && parseInt(categoryId) !== 2) {
-        res.status(400).send("Invalid categoryId");
-    } else {
-        productController.fetchAllProducts(req, res, categoryId).catch(next);
-    }
+    productController.fetchAllProducts(req, res, categoryId).catch(next);
 });
 
-// eslint-disable-next-line @typescript-eslint/no-misused-promises, @typescript-eslint/require-await
-router.get("/product/:id", async (req, res, next): Promise<void> => {
+router.get("/product/:id", (req, res, next) => {
     const productId: string = req.params.id;
     productController.fetchProduct(productId, req, res).catch(next);
 });
@@ -60,6 +51,13 @@ router.put("/products/:id", (req, res, next) => {
 // CSV Import route
 router.post("/products/import-csv", upload.single("file"), (req, res, next) => {
     productController.importCsv(req, res).catch(next);
+});
+router.post("/selected-images", (req, res, next) => {
+    productController.saveSelectedImages(req, res).catch(next);
+});
+
+router.get("/selected-images", (req, res, next) => {
+    productController.getSelectedImages(req, res).catch(next);
 });
 
 export default router;

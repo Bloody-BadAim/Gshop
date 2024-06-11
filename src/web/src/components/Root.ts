@@ -5,6 +5,7 @@ import { UserService } from "../services/UserService";
 import { OrderItem } from "@shared/types/OrderItem";
 import { TokenService } from "../services/TokenService";
 import { UserHelloResponse } from "@shared/responses/UserHelloResponse";
+import { ProductService } from "../services/ProductService";
 import "./Product/Page";
 import "./Login/Page";
 import "./Register/Page";
@@ -14,12 +15,9 @@ import "./Admin/Page";
 import "./RootModal";
 import { RouterPage } from "../utils/RouterPage";
 import { MerchItem } from "@shared/types/merchItem";
-//import { MerchItem } from "@shared/types/merchItem";
-// Adjusted to relative import
 
 @customElement("webshop-root")
 export class Root extends LitElement {
-    [x: string]: any;
     public static styles = css`
         .service {
             background-color: rgb(54, 62, 152);
@@ -27,54 +25,101 @@ export class Root extends LitElement {
             text-align: center;
         }
         .headerImage {
-            background-color: rgb(54, 62, 152);
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+        }
+        .selectbtn {
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
         }
         .imageBackground {
-            background-size: cover;
-            display: block;
-            margin-left: auto;
-            margin-right: auto;
-            width: 100%;
+            width: 70%;
+            height: auto;
+            overflow: auto;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
         }
 
+        button {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            background-color: #373e98;
+            color: #ffffff;
+            font-family: "Arial", sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+            margin-top: 20px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        button:hover {
+            background-color: #4a4fbf;
+        }
         .footer-section {
             display: inline-block;
             margin: 70px;
         }
-        .footer {
-        }
-        .order-item img {
-            width: 250px;
-            height: 250px;
-            object-fit: cover; /* This keeps the aspect ratio and fills the frame */
-            border-radius: 15px;
+        .order-items {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            max-width: 100%;
         }
 
         .order-item {
-            display: inline-block;
-            /* Afgeronde hoeken voor de order-item */
-            /* Ruimte tussen de order-items */
-
-            background-repeat: no-repeat;
-            background-size: cover; /* Gebruik 'contain' als je wilt dat de hele afbeelding zichtbaar is */
-            background-position: center center;
+            padding: 15px;
+            text-align: center;
+            max-width: 90%;
+            height: auto;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            /* background-color:#dddff3; */
+            border-radius: 25px;
         }
-        .item-container {
-            display: block; /* Verander dit in 'block' als '.order-item' de container is voor individuele items */
-            text-align: center; /* Dit zal de 'Shop Now' knop centreren */
-            background-color: white;
 
+        .order-item img {
+            object-fit: cover;
+            max-width: 70%;
+            height: 310px;
+            margin-bottom: 5px;
+            border-radius: 25px;
+        }
+
+        .item-details h2,
+        .item-details p {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .item-container {
+            display: block;
+            text-align: center;
+            background-color: white;
             border-radius: 20px;
             padding: 70px;
-            margin: 70px auto; /* Dit zorgt ervoor dat '.order-item' gecentreerd wordt als het een block-level element is */
-            background-image: url("/public/assets/img/homepageAchtergrond.png");
+            margin: 0 auto;
+            /* background-image: url("/public/assets/img/homepageAchtergrond.png"); */
             background-repeat: no-repeat;
-            background-size: cover; /* Gebruik 'contain' als je wilt dat de hele afbeelding zichtbaar is */
+            background-size: cover;
             background-position: center center;
         }
 
         .shop-button {
-            display: inline-block; /* Dit zorgt ervoor dat de knop zijn width behoudt en gecentreerd kan worden met 'text-align' */
+            display: inline-block;
             padding: 15px 30px;
             background-color: rgb(54, 62, 152);
             color: rgb(236, 174, 31);
@@ -86,12 +131,25 @@ export class Root extends LitElement {
             border-radius: 15px;
         }
         .search {
-            display: flex; /* Zorgt ervoor dat de input en de knop naast elkaar worden weergegeven */
+            display: flex;
         }
 
         .home-section {
             display: flex;
-            flex-direction: column;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .search input[type="text"] {
+            margin-right: 20px;
+            padding: 15px;
+            width: 280px;
+        }
+
+        header {
+            background-color: #fbfbfa;
+            padding: 10px;
+            justify-content: center;
             align-items: center;
             text-align: center;
             padding: 20px;
@@ -158,19 +216,19 @@ export class Root extends LitElement {
             margin-bottom: 5px;
         }
         .navbar {
-            background-color: white; /* Blauwe achtergrondkleur */
-            overflow: hidden; /* Om ervoor te zorgen dat de inhoud niet uitsteekt */
+            background-color: white;
+            overflow: hidden; 
             border-radius: 8px;
             margin-right: 40px;
             padding: 4px 10px;
         }
         .navbar a {
-            float: left; /* Laat de links naast elkaar uitlijnen */
-            display: flex; /* Maakt de links een blok element */
-            color: black; /* Tekstkleur wit */
-            text-align: center; /* Centreer de tekst */
-            padding: 14px 20px; /* Ruimte binnen de links */
-            text-decoration: none; /* Geen onderstreping onder de links */
+            float: left;
+            display: flex;
+            color: black;
+            text-align: center; 
+            padding: 14px 20px;
+            text-decoration: none;
             justify-content: space-between;
         }
         .items-container {
@@ -252,7 +310,7 @@ export class Root extends LitElement {
             font-style: normal;
             font-weight: 700;
             line-height: 150%;
-            /* 36px */
+        
         }
 
         .footer-column:last-child {
@@ -270,7 +328,7 @@ export class Root extends LitElement {
             font-style: normal;
             font-weight: 500;
             line-height: 150%;
-            /* 36px */
+
             text-transform: capitalize;
         }
 
@@ -315,7 +373,322 @@ export class Root extends LitElement {
                 max-width: 15vw;
             }
         }
+        .wrapper2 {
+            position: relative;
+            height: 60vh;
+            width: 95vw;
+            overflow: hidden;
+            justify-content: center;
+            margin-left: 20px;
+        }
+
+        .slideshow {
+            position: absolute;
+            top: 0;
+
+            width: 100%;
+            height: 100%;
+            transform: translateX(-50%);
+        }
+        .slide-title {
+            position: relative;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            text-align: center;
+            width: 30%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            visibility: visible;
+            background-color: rgba(0, 0, 0, 0.4);
+            border-radius: 21px;
+        }
+        .slideshow--hero {
+            z-index: 3;
+            left: 50%;
+            top: 0px;
+            width: 69%;
+            height: 100%;
+            transform: translateY(-50%) skewY(-10deg);
+            transform-origin: center;
+            overflow: hidden;
+            box-shadow: 0 0 1rem rgba(0, 0, 0, 0.25);
+        }
+
+        .slideshow--hero .slides {
+            position: absolute;
+            left: 0;
+            top: -10%;
+            width: 100vw;
+            height: 100vh;
+            animation: 11s slideshow-hero-mobile -3s infinite;
+        }
+
+        .slideshow--hero .slide1 {
+            background-image: url(/assets/productPhotos/20.png);
+            animation: 20s slides-set-1 -0.1s infinite;
+        }
+        .slideshow--hero .slide2 {
+            background-image: url(/assets/productPhotos/4.png);
+            animation: 20s slides-set-2 -0.1s infinite;
+        }
+        .slideshow--hero .slide3 {
+            background-image: url(/assets/productPhotos/15.png);
+            animation: 20s slides-set-3 -0.1s infinite;
+        }
+
+        @media (min-width: 600px) {
+            .slideshow--hero {
+                left: 50%;
+                top: 0;
+                width: 67%;
+                height: 100%;
+                transform: translateX(-50%) skewX(-10deg);
+            }
+
+            .slideshow--hero .slides {
+                top: 0;
+                left: -25%;
+                height: 100%;
+                animation: 11s slideshow-hero -3s infinite;
+            }
+        }
+
+        .slideshow--contrast {
+            z-index: 1;
+            width: 100%;
+            height: 50%;
+            transform: none;
+        }
+
+        .slideshow--contrast .slide {
+            filter: blur(3px);
+        }
+
+        .slideshow--contrast--before {
+            left: 0;
+        }
+
+        .slideshow--contrast--before .slides {
+            width: 100vw;
+        }
+
+        .slideshow--contrast--after {
+            z-index: 2;
+            left: auto;
+            right: 0;
+        }
+
+        .slideshow--contrast--after .slides {
+            width: 100vw;
+            left: auto;
+            right: 0;
+        }
+
+        .slideshow--contrast .slides {
+            animation: 14s slideshow-contrast -5s infinite;
+        }
+
+        .slideshow--contrast .slide1 {
+            background-image: linear-gradient(
+                    to bottom,
+                    rgba(200, 200, 75, 0.25) 0,
+                    rgba(200, 75, 75, 0.5) 100%
+                ),
+                url(/assets/productPhotos/20.png);
+            animation: 20s slides-set-1 -0.2s infinite;
+        }
+        .slideshow--contrast .slide2 {
+            background-image: linear-gradient(
+                    to bottom,
+                    rgba(200, 200, 75, 0.25) 0,
+                    rgba(200, 75, 75, 0.5) 100%
+                ),
+                url(/assets/productPhotos/4.png);
+            animation: 20s slides-set-2 -0.2s infinite;
+        }
+        .slideshow--contrast .slide3 {
+            background-image: linear-gradient(
+                    to bottom,
+                    rgba(200, 200, 75, 0.25) 0,
+                    rgba(200, 75, 75, 0.5) 100%
+                ),
+                url(/assets/productPhotos/15.png);
+            animation: 20s slides-set-3 -0.2s infinite;
+        }
+
+        .slideshow--contrast--after {
+            top: auto;
+            bottom: 0;
+        }
+
+        .slideshow--contrast--after .slides {
+            animation: 13s slideshow-contrast -13s infinite;
+        }
+        .slideshow--contrast--after .slide {
+            background-position: right;
+        }
+        .slideshow--contrast--after .slide1 {
+            animation: 20s slides-set-1 infinite;
+        }
+        .slideshow--contrast--after .slide2 {
+            animation: 20s slides-set-2 infinite;
+        }
+        .slideshow--contrast--after .slide3 {
+            animation: 20s slides-set-3 infinite;
+        }
+
+        @media (min-width: 600px) {
+            .slideshow--contrast {
+                width: 50%;
+                height: 100%;
+            }
+
+            .slideshow--contrast--after {
+                top: 0;
+                bottom: auto;
+            }
+
+            .slideshow--contrast--after .slides {
+                width: 50vw;
+            }
+        }
+
+        .slides,
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        @keyframes slideshow-hero-mobile {
+            0% {
+                transform: scale(1) skewY(10deg);
+            }
+            50% {
+                transform: scale(1.05) skewY(10deg);
+            }
+            100% {
+                transform: scale(1) skewY(10deg);
+            }
+        }
+
+        @keyframes slideshow-hero {
+            0% {
+                transform: scale(1) skewX(10deg);
+            }
+            50% {
+                transform: scale(1.05) skewX(10deg);
+            }
+            100% {
+                transform: scale(1) skewX(10deg);
+            }
+        }
+
+        @keyframes slideshow-contrast {
+            0% {
+                transform: scale(1.05);
+            }
+            50% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes slides-set-1 {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            31% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            34% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            97% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slides-set-2 {
+            0% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            31% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            34% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            64% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            67% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes slides-set-3 {
+            0% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            64% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            67% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            97% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+        }
     `;
+    @state()
+    private _orderItems: OrderItem[] = [];
+
+    @state()
+    private _merchItems: MerchItem[] = [];
+
+    @state()
+    private _isAdmin: boolean = false;
+
+    @state()
+    private isModalOpen: boolean = false;
 
     @state()
     private _merchItems: MerchItem[] = [
@@ -376,7 +749,7 @@ export class Root extends LitElement {
     public setCurrentProductId(id: number): void {
         this._currentProductId = id;
     }
-
+    private _productService: ProductService = new ProductService();
     private _userService: UserService = new UserService();
     private _tokenService: TokenService = new TokenService();
 
@@ -384,12 +757,25 @@ export class Root extends LitElement {
         super.connectedCallback();
         this.loadCartFromSession();
         await this.getWelcome();
-        this._getUserLoggedInStatus();
+        await this.loadProducts();
+        await this.loadSelectedImages();
+        // this._getUserLoggedInStatus();
     }
 
-    /**
-     * Check if the current token is valid and update the cart item total
-     */
+    
+
+    private async loadProducts(): Promise<void> {
+        try {
+            const allItems: OrderItem[] | undefined = await this._productService.getAll();
+            if (allItems) {
+                this._orderItems = allItems.filter((item) => item.categoryId === 1);
+                this._merchItems = allItems.filter((item) => item.categoryId === 2);
+            }
+        } catch (error) {
+            console.error("Error loading products:", error);
+        }
+    }
+
     private async getWelcome(): Promise<void> {
         const result: UserHelloResponse | undefined = await this._userService.getWelcome();
 
@@ -420,9 +806,6 @@ export class Root extends LitElement {
         this._cartItemsCount = cart.length;
     }
 
-    /**
-     * Handler for the cart button
-     */
     private clickCartButton(): void {
         const cart: string | null = sessionStorage.getItem("cart");
         const cartItems: any = cart ? JSON.parse(cart) : [];
@@ -434,9 +817,6 @@ export class Root extends LitElement {
         );
     }
 
-    /**
-     * Handler for the logout button
-     */
     private async clickLogoutButton(): Promise<void> {
         await this._userService.logout();
 
@@ -445,6 +825,7 @@ export class Root extends LitElement {
 
         this._isLoggedIn = false;
         this._cartItemsCount = 0;
+        window.location.reload();
     }
 
     private openImageSelectionModal(): void {
@@ -454,18 +835,34 @@ export class Root extends LitElement {
     private closeImageSelectionModal(): void {
         this.isModalOpen = false;
     }
-    private handleSaveSelection(event: CustomEvent): void {
-        this._selectedImageIds = event.detail;
-        localStorage.setItem("selectedImageIds", JSON.stringify(this._selectedImageIds));
-        this.closeImageSelectionModal();
-        window.location.reload();
+
+    private async saveSelectedImagesToServer(selectedImageIds: number[]): Promise<void> {
+        try {
+            await this._productService.saveSelectedImages(selectedImageIds);
+        } catch (error) {
+            console.error("Error saving selected images to server:", error);
+        }
     }
 
-    /**
-     * Handler for the "Add to cart"-button
-     *
-     * @param orderItem Order item to add to the cart
-     */
+    private async loadSelectedImages(): Promise<void> {
+        try {
+            const selectedImages: number[] | undefined = await this._productService.getSelectedImages();
+            if (selectedImages) {
+                this._selectedImageIds = selectedImages;
+                this.requestUpdate();
+            }
+        } catch (error) {
+            console.error("Error fetching selected images from server:", error);
+        }
+    }
+
+    private async handleSaveSelection(event: CustomEvent): Promise<void> {
+        this._selectedImageIds = event.detail;
+        await this.saveSelectedImagesToServer(this._selectedImageIds);
+        this.closeImageSelectionModal();
+        this.requestUpdate();
+    }
+
     private addItemToCart(orderItem: OrderItem): void {
         const cart: string | null = sessionStorage.getItem("cart");
         const cartItems: any = cart ? JSON.parse(cart) : [];
@@ -495,7 +892,10 @@ export class Root extends LitElement {
                 return this.renderHome();
         }
     }
-    
+
+    @state()
+    private selectedCategory?: 1 | 2;
+
     private renderProductPage(): TemplateResult {
         return html`<product-page
             .currentProductId="${this._currentProductId}"
@@ -503,17 +903,24 @@ export class Root extends LitElement {
         ></product-page>`;
     }
 
+    private setCategory(category: 1 | 2): void {
+        this.selectedCategory = category;
+    }
+
     private renderProductCataloguePage(): TemplateResult {
         return html`<product-catalogue-page
             .switchPage="${this.switchPage.bind(this)}"
+            .selectedCategory="${this.selectedCategory}"
             .setCurrentProductId="${this.setCurrentProductId.bind(this)}"
         ></product-catalogue-page>`;
     }
+
     public switchPage(route: RouterPage): void {
         this._currentPage = route;
         this.activePage = route;
         console.log(route);
     }
+
     private renderAdminPage(): TemplateResult {
         return html`<admin-page .switchPage="${this.switchPage.bind(this)}"></admin-page>`;
     }
@@ -687,66 +1094,92 @@ export class Root extends LitElement {
     }
 
     private renderHome(): TemplateResult {
-        // Load selected images from local storage
-        const storedImageIds: string | null = localStorage.getItem("selectedImageIds");
-        if (storedImageIds) {
-            this._selectedImageIds = JSON.parse(storedImageIds);
-        }
-
-        const selectedOrderItems: OrderItem[] = this._orderItems.filter((item) =>
-            this._selectedImageIds.includes(item.id)
-        );
+        const selectedOrderItems: OrderItem[] = this._orderItems
+            .filter((item) => this._selectedImageIds.includes(item.id))
+            .slice(0, 3); // Ensure only top 3 items are selected
         const orderItems: TemplateResult[] = selectedOrderItems.map((e) => this.renderOrderItem(e));
 
-        const selectedMerchItems: MerchItem[] = this._merchItems.filter((item) =>
-            this._selectedImageIds.includes(item.id)
-        );
+        const selectedMerchItems: OrderItem[] = this._merchItems
+            .filter((item) => this._selectedImageIds.includes(item.id))
+            .slice(0, 3); // Ensure only top 3 items are selected
         const merchItems: TemplateResult[] = selectedMerchItems.map((e) => this.renderOrderItem(e));
 
         return html`
             <div>
-                <header>
-                    ${this._isLoggedIn ? nothing : html``}
-                    <div class="headerImage">
-                        <img
-                            class="imageBackground"
-                            src="https://lucastars.hbo-ict.cloud/media/028a6097ac954df188cea4cd66bbde3f/00000006000000000000000000000000.png"
-                        />
+                ${this._isLoggedIn ? nothing : html``}
+                <div class="wrapper2">
+                    <div class="slideshows">
+                        <div class="slideshow slideshow--hero">
+                            <div class="slides">
+                                <div class="slide slide1">
+                                    <div class="slide-title">Elden Ring</div>
+                                </div>
+                                <div class="slide slide2">
+                                    <div class="slide-title">Helldivers</div>
+                                </div>
+                                <div class="slide slide3">
+                                    <div class="slide-title">Tanner The Virus Scanner</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slideshow slideshow--contrast slideshow--contrast--before">
+                            <div class="slides">
+                                <div class="slide slide1"></div>
+                                <div class="slide slide2"></div>
+                                <div class="slide slide3"></div>
+                            </div>
+                        </div>
+                        <div class="slideshow slideshow--contrast slideshow--contrast--after">
+                            <div class="slides">
+                                <div class="slide slide1"></div>
+                                <div class="slide slide2"></div>
+                                <div class="slide slide3"></div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="item-container">
-                        <h1>Top Selling Games</h1>
-                        <div class="order-items">${orderItems}</div>
-                        <button
-                            class="shop-button"
-                            @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}
-                        >
-                            View all
-                        </button>
-                    </div>
-                    <div class="item-container">
-                        <h1>Top Selling Merchandise</h1>
-                        <div class="order-items">${merchItems}</div>
-                        <button
-                            class="shop-button"
-                            @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}
-                        >
-                            View all
-                        </button>
-                    </div>
-                    ${this._isAdmin
-                        ? html`
+                </div>
+                <div class="item-container">
+                    <h1>Top Selling Games</h1>
+                    <div class="order-items">${orderItems}</div>
+                    <button
+                        @click=${(): void => {
+                            this.setCategory(1);
+                            console.log(this.selectedCategory);
+                            this.switchPage(RouterPage.ProductCataloguePage);
+                        }}
+                    >
+                        View all
+                    </button>
+                </div>
+                <div class="item-container">
+                    <h1>Top Selling Merchandise</h1>
+                    <div class="order-items">${merchItems}</div>
+                    <button
+                        @click=${(): void => {
+                            this.setCategory(2);
+                            console.log(this.selectedCategory);
+                            this.switchPage(RouterPage.ProductCataloguePage);
+                        }}
+                    >
+                        View all
+                    </button>
+                </div>
+                ${this._isAdmin
+                    ? html`
+                          <div class="selectbtn">
                               <button @click="${this.openImageSelectionModal}">
-                                  Select Images for Home Page
+                                  change the products for Home Page
                               </button>
-                          `
-                        : nothing}
-                </header>
+                          </div>
+                      `
+                    : nothing}
             </div>
         `;
     }
 
     private renderOrderItem(orderItem: OrderItem): TemplateResult {
-        const imgSrc: string = `/public/assets/productPhotos/${orderItem.id}.png`;
+        const imagePath: any =
+            orderItem.categoryId === 2 ? `/${orderItem.imagePath}` : orderItem.external_product_image_url;
 
         return html`
             <div
@@ -755,11 +1188,10 @@ export class Root extends LitElement {
                 }}"
                 class="order-item"
             >
-                <div class="item-image"><img src="${imgSrc}" alt="${orderItem.name}" /></div>
+                <div class="item-image"><img src="${imagePath}" alt="${orderItem.name}" /></div>
                 <div class="item-details">
                     <h2>${orderItem.name}</h2>
-                    <p>${orderItem.description}</p>
-                    <p class="price">€${orderItem.price}</p>
+                    <p>€${orderItem.price}</p>
                     ${this._isLoggedIn
                         ? html`<button @click=${(): void => this.addItemToCart(orderItem)}>
                               Toevoegen aan winkelmandje
@@ -773,120 +1205,5 @@ export class Root extends LitElement {
     private handleProductClick(id: number): void {
         this._currentProductId = id;
         this.switchPage(RouterPage.ProductPage);
-    }
-
-    /**
-     * Renders a single order item
-     *
-     * @param orderItem Order item to render
-     */
-
-    /**
-     * Renders the login button in the navigation
-     */
-    private renderLoginInNav(): TemplateResult {
-        if (this._isLoggedIn) {
-            return html``;
-        }
-
-        return html`<div
-            @click=${(): void => {
-                this.switchPage(RouterPage.Login);
-            }}
-        >
-            <button>Inloggen</button>
-        </div>`;
-    }
-
-    /**
-     * Renders the register button in the navigation
-     */
-    private renderRegisterInNav(): TemplateResult {
-        if (this._isLoggedIn) {
-            return html``;
-        }
-
-        return html` <div
-            @click=${(): void => {
-                this.switchPage(RouterPage.Register);
-            }}
-        >
-            <button>Registreren</button>
-        </div>`;
-    }
-
-    /**
-     * Renders the cart button in the navigation
-     */
-    private renderCartInNav(): TemplateResult {
-        if (!this._isLoggedIn) {
-            return html``;
-        }
-
-        return html`<div @click=${this.clickCartButton}>
-            <button>Winkelmandje (${this._cartItemsCount} producten)</button>
-        </div>`;
-    }
-
-    /**
-     * Renders the logout button in the navigation
-     */
-    private renderLogoutInNav(): TemplateResult {
-        if (!this._isLoggedIn) {
-            return html``;
-        }
-
-        return html`
-            <div @click=${this.clickLogoutButton}>
-                <button>Logout</button>
-            </div>
-        `;
-    }
-
-    /**
-     * Renders the e-mail input field with change-tracking
-     */
-    private renderEmail(): TemplateResult {
-        return html`<div>
-            <label for="email">E-mail</label>
-            <input
-                type="text"
-                name="email"
-                placeholder="test@test.nl"
-                value=${this._email}
-                @change=${this.onChangeEmail}
-            />
-        </div>`;
-    }
-
-    /**
-     * Renders the password input field with change-tracking
-     */
-    private renderPassword(): TemplateResult {
-        return html`<div>
-            <label for="password">Wachtwoord</label>
-            <input type="password" value=${this._password} @change=${this.onChangePassword} />
-        </div>`;
-    }
-
-    /**
-     * Handles changes to the e-mail input field
-     */
-    private onChangeEmail(event: InputEvent): void {
-        this._email = (event.target as HTMLInputElement).value;
-    }
-
-    /**
-     * Handles changes to the password input field
-     */
-    private onChangePassword(event: InputEvent): void {
-        this._password = (event.target as HTMLInputElement).value;
-    }
-
-    /**
-     * Handles changes to the name input field
-     */
-    private onChangeName(event: InputEvent): void {
-        this._name = (event.target as HTMLInputElement).value;
     }
 }

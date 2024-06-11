@@ -3,6 +3,7 @@ export type MerchItem = {
     name: string;
     description?: string;
     price: number;
-    imageURLs?: string[];
     categoryId:number;
+    imagePath: any;
+    external_product_image_url: any;
 };

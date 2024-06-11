@@ -2,7 +2,7 @@ import { LitElement, html, css, TemplateResult, CSSResultGroup, nothing } from "
 import { customElement, state } from "lit/decorators.js";
 import { OrderItem } from "@shared/types/OrderItem";
 import { ProductService } from "../../services/ProductService";
-import "./modal";
+import "./Modal";
 import "./csv-import-modal";
 
 @customElement("admin-page")
@@ -32,23 +32,59 @@ export class AdminPage extends LitElement {
         }
 
         .product-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            display: flex;
+            flex-wrap: wrap;
             gap: 16px;
+            justify-content: center;
+            max-width: 100%;
         }
 
         .product-card {
-            padding: 16px;
+            padding: 20px;
             text-align: center;
-            border-radius: 20px;
-            box-shadow: 1px 2px 3px 0 rgba(0, 0, 0, 0.46);
+            width: 300px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background-color: white;
+            border-radius: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+            margin: 0;
         }
 
-        .product-image {
-            object-fit: contain;
-            width: 100%;
-            height: 300px;
+        .product-card strong {
+            font-size: 1em;
+            color: #ffffff;
+            background-color: #3f51b5;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #3f51b5;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            transform: scale(1.1);
+        }
+
+        .product-image-container {
+            position: relative;
             margin-bottom: 10px;
+            border-radius: 10px;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .addbutton,
@@ -80,6 +116,7 @@ export class AdminPage extends LitElement {
         .editButton:focus {
             background-color: #bfbd4a;
         }
+
         .deleteButton {
             display: inline-flex;
             align-items: center;
@@ -98,6 +135,7 @@ export class AdminPage extends LitElement {
             margin-top: 20px;
             transition: background-color 0.3s, transform 0.3s;
         }
+
         .deleteButton:hover,
         .deleteButton:focus {
             background-color: #bf4a4a;
@@ -112,8 +150,20 @@ export class AdminPage extends LitElement {
             margin-top: 20px;
             margin-bottom: 10px;
         }
-        h1 {
+
+        h1,
+        h3,
+        p {
             text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 10px;
+        }
+
+        h3,
+        p {
+            margin: 0;
         }
     `;
 
@@ -146,6 +196,12 @@ export class AdminPage extends LitElement {
 
     private async handleSaveProduct(event: CustomEvent): Promise<void> {
         const product: OrderItem = event.detail as OrderItem;
+        if (product.categoryId === 1) {
+            product.imagePath = ""; // Clear imagePath if category is Game
+        } else if (product.categoryId === 2) {
+            product.external_product_image_url = null; // Clear external_product_image_url if category is Merchandise
+        }
+    
         if (product.id) {
             await this.productService.updateProductDetails(product);
         } else {
@@ -154,6 +210,7 @@ export class AdminPage extends LitElement {
         this.isModalOpen = false;
         void this.loadOrderItems();
     }
+    
 
     private async handleDeleteProduct(productId: number): Promise<void> {
         const confirmed: boolean = window.confirm("Are you sure you want to delete this product?");
@@ -179,13 +236,8 @@ export class AdminPage extends LitElement {
                 ${this.orderItems.map(
                     (item) => html`
                         <div class="product-card">
-                            <img
-                                class="product-image"
-                                src="${item.external_product_image_url
-                                    ? item.external_product_image_url
-                                    : `../../public/assets/productPhotos/${item.id}.png`}"
-                                alt="${item.name}"
-                            />
+                            <div class="product-image-container" style="background-image: url('${this.getImageUrl(item)}');">
+                            </div>
                             <h3>${item.name}</h3>
                             <p>${item.description}</p>
                             <p><strong>€${item.price}</strong></p>
@@ -226,5 +278,15 @@ export class AdminPage extends LitElement {
                   `
                 : nothing}
         `;
+    }
+
+    private getImageUrl(item: OrderItem): string {
+        if (item.external_product_image_url) {
+            return item.external_product_image_url;
+        } else if (item.imagePath) {
+            return `../../public/${item.imagePath}`;
+        } else {
+            return "../../public/assets/productPhotos/default.png";
+        }
     }
 }

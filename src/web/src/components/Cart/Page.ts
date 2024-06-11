@@ -2,6 +2,10 @@ import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { ProductService } from "../../services/ProductService";
 import { CartService } from "../../services/CartService";
+import { RouterPage } from "../../utils/RouterPage";
+import "./Checkout";
+
+type SwitchPageFunction = (route: RouterPage) => void;
 
 interface CartItem {
     productId: string;
@@ -17,6 +21,18 @@ export class CartPage extends LitElement {
     @property({ type: Boolean })
     private isLoading: boolean = true;
 
+    @property({ type: Number })
+    private subtotal: number = 0;
+
+    @property({ type: Number })
+    private discount: number = 0;
+
+    @property({ type: Number })
+    private shipping: number = 3.95;
+
+    @property({ type: Function })
+    public switchPage!: SwitchPageFunction;
+
     private productService: ProductService = new ProductService();
 
     public async connectedCallback(): Promise<void> {
@@ -27,19 +43,39 @@ export class CartPage extends LitElement {
     private async fetchCartItems(): Promise<void> {
         this.isLoading = true;
         const items: { productId: string; quantity: number }[] = CartService.getCartItems();
-        const productPromises: Promise<CartItem>[] = items.map(async (item: { productId: string; quantity: number }): Promise<CartItem> => {
-            const product: any = await this.productService.getProduct(Number(item.productId));
-            product.imageUrl = `../../public/assets/productPhotos/${product.id}.png`;
-            return { ...item, product };
+        const productPromises: Promise<CartItem>[] = items.map(async (item) => {
+            try {
+                const product: any = await this.productService.getProduct(Number(item.productId));
+                product.imageUrl = product.external_product_image_url
+                    ? product.external_product_image_url
+                    : `../../public/assets/productPhotos/${product.id}.png`;
+                return { ...item, product };
+            } catch (error) {
+                console.error(`Error fetching product ${item.productId}:`, error);
+                return { ...item, product: null };
+            }
         });
 
         this.cartItems = await Promise.all(productPromises);
+        this.calculateSubtotal();
         this.isLoading = false;
     }
 
-    private handleDelete(productId: string): void {
-        CartService.removeItem(productId);
-        this.cartItems = this.cartItems.filter((item: CartItem) => item.productId !== productId);
+    private calculateSubtotal(): void {
+        this.subtotal = this.cartItems.reduce((acc, item) => acc + (item.product?.price || 0) * item.quantity, 0);
+    }
+
+    private handleApplyDiscount(): void {
+        const input: HTMLInputElement | null = this.shadowRoot?.querySelector("#discount-code");
+        if (input && input.value === "Luca20") {
+            this.discount = this.subtotal * 0.2;
+        } else {
+            this.discount = 0;
+        }
+    }
+
+    private calculateTotal(): number {
+        return this.subtotal + this.shipping - this.discount;
     }
 
     private handleQuantityChange(productId: string, newQuantity: number): void {
@@ -50,9 +86,20 @@ export class CartPage extends LitElement {
             this.cartItems = this.cartItems.map((item: CartItem) =>
                 item.productId === productId ? { ...item, quantity: newQuantity } : item
             );
+            this.calculateSubtotal();
         }
     }
 
+    private handleDelete(productId: string): void {
+        CartService.removeItem(productId);
+        this.cartItems = this.cartItems.filter((item: CartItem) => item.productId !== productId);
+        this.calculateSubtotal();
+    }
+
+    private handleCheckout(): void {
+        const checkoutPage: HTMLElement = document.createElement("checkout-page");
+        this.replaceWith(checkoutPage);
+    }
     public static styles = css`
         :host {
             display: block;
@@ -233,6 +280,7 @@ export class CartPage extends LitElement {
             padding: 10px 25%;
             border: 1px solid;
             border-radius: 62px;
+            text-align: center;
         }
 
         .btn-outline {
@@ -271,67 +319,68 @@ export class CartPage extends LitElement {
                         ${this.isLoading
                             ? html`<p>Loading...</p>`
                             : html`
-                                  ${this.cartItems.map(
-                                      (item: CartItem) => html`
-                                          <div class="product-card">
-                                              <div class="card">
-                                                  <div class="img-box">
-                                                      <img src="${item.product.imageUrl}" alt="${item.product.name}" width="80px" class="product-img">
-                                                  </div>
-                                                  <div class="detail">
-                                                      <h4 class="product-name">${item.product.name}</h4>
-                                                      <div class="price">€${(item.product.price * item.quantity).toFixed(2)}</div>
-                                                      <div class="wrapper">
-                                                          <div class="product-qty">
-                                                              <div class="big-btn">
-                                                                  <button id="decrement" @click="${(): void => this.handleQuantityChange(item.productId, item.quantity - 1)}">
-                                                                      <ion-icon name="remove-outline"></ion-icon>
-                                                                  </button>
-                                                                  <span id="quantity">${item.quantity}</span>
-                                                                  <button id="increment" @click="${(): void => this.handleQuantityChange(item.productId, item.quantity + 1)}">
-                                                                      <ion-icon name="add-outline"></ion-icon>
-                                                                  </button>
-                                                              </div>
-                                                          </div>
-                                                      </div>
-                                                  </div>
-                                                  <button id="product-delete-btn" @click="${(): void => this.handleDelete(item.productId)}">
-                                                      <ion-icon name="trash-outline"></ion-icon>
-                                                  </button>
-                                              </div>
-                                          </div>
-                                      `
-                                  )}
-                              `}
-                              </section>
-                              <section class="order-summary">
-                                  <h2 class="section-heading">Order Summary</h2>
-                                  <div class="wrapper">
-                                      <div class="amount">
-                                          <div class="subtotal">
-                                              <span>Subtotal</span> <span class="money-amount"></span>
-                                          </div>
-                                          <div class="discount">
-                                              <span>Discount</span> <span class="money-amount" id="discount"></span>
-                                          </div>
-                                          <div class="shipping">
-                                              <span>Shipping</span> <span class="money-amount"></span>
-                                          </div>
-                                          <div class="total">
-                                              <span>Total</span> <span class="money-amount"></span>
-                                          </div>
-                                          <div class="wrapper-flex">
-                                              <input type="text" class="input-default" placeholder="Add promo code">
-                                              <button class="btn-outline">Apply</button>
-                                          </div>
-                                      </div>
-                                      <br>
-                                      <button class="btn-checkout">Go to Checkout <ion-icon id="arrow-btn" name="arrow-forward-outline"></ion-icon></button>
-                                  </div>
-                              </section>
-                          </div>
-                      </div>
-                  `;
-              }
-          }
-          
+                                ${this.cartItems.length === 0
+                                    ? html`<p>Your cart is empty.</p>`
+                                    : this.cartItems.map(
+                                        (item) => html`
+                                            <div class="product-card">
+                                                <div class="card">
+                                                    <div class="img-box">
+                                                        <img src="${item.product.imageUrl}" alt="${item.product.name}" width="80px" class="product-img">
+                                                    </div>
+                                                    <div class="detail">
+                                                        <h4 class="product-name">${item.product.name}</h4>
+                                                        <div class="price">€${(item.product.price * item.quantity).toFixed(2)}</div>
+                                                        <div class="wrapper">
+                                                            <div class="product-qty">
+                                                                <div class="big-btn">
+                                                                    <button id="decrement" @click="${(): void => this.handleQuantityChange(item.productId, item.quantity - 1)}">
+                                                                        <ion-icon name="remove-outline"></ion-icon>
+                                                                    </button>
+                                                                    <span id="quantity">${item.quantity}</span>
+                                                                    <button id="increment" @click="${(): void => this.handleQuantityChange(item.productId, item.quantity + 1)}">
+                                                                        <ion-icon name="add-outline"></ion-icon>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <button id="product-delete-btn" @click="${(): void => this.handleDelete(item.productId)}">
+                                                        <ion-icon name="trash-outline"></ion-icon>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        `
+                                    )}
+                            `}
+                    </section>
+                    <section class="order-summary">
+                        <h2 class="section-heading">Order Summary</h2>
+                        <div class="wrapper">
+                            <div class="amount">
+                                <div class="subtotal">
+                                    <span>Subtotal</span> <span class="money-amount">€${this.subtotal.toFixed(2)}</span>
+                                </div>
+                                <div class="discount">
+                                    <span>Discount</span> <span class="money-amount" id="discount">- €${this.discount.toFixed(2)}</span>
+                                </div>
+                                <div class="shipping">
+                                    <span>Shipping</span> <span class="money-amount">€${this.shipping.toFixed(2)}</span>
+                                </div>
+                                <div class="total">
+                                    <span>Total</span> <span class="money-amount">€${this.calculateTotal().toFixed(2)}</span>
+                                </div>
+                                <div class="wrapper-flex">
+                                    <input type="text" id="discount-code" class="input-default" placeholder="Add promo code">
+                                    <button class="btn-outline" @click="${this.handleApplyDiscount}">Apply</button>
+                                </div>
+                            </div>
+                            <br>
+                            <button class="btn-checkout" @click="${this.handleCheckout}">Go to Checkout <ion-icon id="arrow-btn" name="arrow-forward-outline"></ion-icon></button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        `;
+    }
+}    

@@ -19,9 +19,15 @@ export class ProductCataloguePage extends LitElement {
     @state()
     private orderItems: OrderItem[] = [];
 
-    // State to track the selected category
-    @state()
-    private selectedCategory?: 1 | 2;
+    @property({ type: Number })
+    public selectedCategory?: 1 | 2;
+
+    @property({ type: Function })
+    public setCategory!: (category: 1 | 2) => void;
+
+    private async handleCategoryClick(categoryId?: 1 | 2): Promise<void> {
+        await this.loadOrderItems(categoryId);
+    }
 
     private _productService: ProductService = new ProductService();
 
@@ -109,7 +115,7 @@ export class ProductCataloguePage extends LitElement {
             flex-direction: column;
             align-items: center;
             text-align: center;
-            background: #fff;
+            background-color: white;
             border-radius: 20px;
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
             padding: 2em; /* Padding inside the card */
@@ -306,16 +312,13 @@ export class ProductCataloguePage extends LitElement {
                         <div
                             @click="${(): void => {
                                 this.handleProductClick(item.id);
-                                console.log("joo");
                             }}"
                             onC
                             class="product-card"
                         >
                             <img
                                 class="product-image"
-                                src="${item.external_product_image_url
-                                    ? item.external_product_image_url
-                                    : `../../public/assets/productPhotos/${item.id}.png`}"
+                                src="${this.getImageUrl(item)}"
                                 alt="${item.name}"
                             />
                             <h3>${item.name}</h3>
@@ -326,5 +329,15 @@ export class ProductCataloguePage extends LitElement {
                 )}
             </div>
         `;
+    }
+
+    private getImageUrl(item: OrderItem): string {
+        if (item.external_product_image_url) {
+            return item.external_product_image_url;
+        } else if (item.imagePath) {
+            return `../../public/${item.imagePath}`;
+        } else {
+            return "../../public/assets/productPhotos/default.png";
+        }
     }
 }

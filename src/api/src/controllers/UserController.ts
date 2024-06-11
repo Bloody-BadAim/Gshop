@@ -74,7 +74,7 @@ export class UserController {
 
             res.json({ token });
         } catch (error) {
-            console.error("Failed to login user:", getErrorMessage(error));
+            console.error("Failed to login user:", getErrorMessage(error), error); // Add error logging
             res.status(500).json({ message: "Internal server error", error: getErrorMessage(error) });
         } finally {
             if (connection) {
@@ -131,11 +131,3 @@ export class UserController {
         });
     }
 }
-
-// // Add utility function for error messages
-// function getErrorMessage(error: unknown): string {
-//     if (error instanceof Error) {
-//         return error.message;
-//     }
-//     return String(error);
-// }
