@@ -26,9 +26,9 @@ export class AdminPage extends LitElement {
             display: block;
             padding: 24px;
             box-sizing: border-box;
-            font-family: "Arial", sans-serif;
             align-items: center;
             justify-content: center;
+            font-family: "Poppins", sans-serif;
         }
 
         .product-grid {

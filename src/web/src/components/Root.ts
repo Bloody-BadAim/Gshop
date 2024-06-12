@@ -19,26 +19,30 @@ import { MerchItem } from "@shared/types/merchItem";
 @customElement("webshop-root")
 export class Root extends LitElement {
     public static styles = css`
+        :host {
+            font-family: "Poppins", sans-serif;
+        }
+
         .service {
             background-color: rgb(54, 62, 152);
             color: white;
             text-align: center;
         }
         .profile-image {
-        width: 40px;
-        height: 40px;
+            width: 40px;
+            height: 40px;
         }
         .profile-image:hover {
-                    transform: scale(1.1); /* Scale effect on hover */
-                }   
+            transform: scale(1.1); /* Scale effect on hover */
+        }
 
         .shopping-cart-image {
             width: 40px;
             height: 40px;
         }
         .shopping-cart-image:hover {
-                    transform: scale(1.1); /* Scale effect on hover */
-                }  
+            transform: scale(1.1); /* Scale effect on hover */
+        }
 
         .headerImage {
             background-color: white;
@@ -68,7 +72,7 @@ export class Root extends LitElement {
             padding: 10px 20px;
             background-color: #373e98;
             color: #ffffff;
-            font-family: "Arial", sans-serif;
+            font-family: "Poppins", sans-serif;
             font-size: 14px;
             font-weight: 700;
             border-radius: 30px;
@@ -241,7 +245,7 @@ export class Root extends LitElement {
         }
         .navbar {
             background-color: white;
-            overflow: hidden; 
+            overflow: hidden;
             border-radius: 8px;
             margin-right: 40px;
             padding: 4px 10px;
@@ -251,7 +255,7 @@ export class Root extends LitElement {
             float: left;
             display: flex;
             color: black;
-            text-align: center; 
+            text-align: center;
             padding: 10px 10px;
             text-decoration: none;
             justify-content: space-between;
@@ -259,19 +263,16 @@ export class Root extends LitElement {
         .items-container {
             background-color: rgb(54, 62, 152);
         }
-        
 
+        .items-container {
+            background-color: rgb(54, 62, 152);
+        }
 
-
-            .items-container {
-                background-color: rgb(54, 62, 152);
-            }
-    
         .navbar-links {
             display: flex;
             gap: 2px;
             margin: 0;
-            padding:0px;
+            padding: 0px;
             font-size: medium;
         }
 
@@ -286,36 +287,35 @@ export class Root extends LitElement {
         }
 
         .search-bar {
-        width: 70vw;
-        margin-bottom: 30px;
-        align-items: center;
-        height: 36px;
-        padding: 0px;
-        border-width: 2px;
-        border-radius: 15px;
-        color: #000000;
-        background-color: lightgrey;
-        text-indent: 40px; /* Zorg ervoor dat de tekst voorbij het zoeklogo begint */
-        font-size: larger;
-        margin-right: 20px;
-        background-image: url("/public/assets/img/search-logo.png");
-        background-repeat: no-repeat;
-        background-position: 15px center; /* Plaats het zoeklogo in het midden links */
-        background-size: 30px; /* Pas de grootte van het zoeklogo aan */
-        
-        /* Gebruik dezelfde border als in Figma */
-        border-color:white; /* Pas dit aan naar de border kleur van Figma */
-}
-       
-.footer-column h3 {
+            width: 70vw;
+            margin-bottom: 30px;
+            align-items: center;
+            height: 36px;
+            padding: 0px;
+            border-width: 2px;
+            border-radius: 15px;
+            color: #000000;
+            background-color: lightgrey;
+            text-indent: 40px; /* Zorg ervoor dat de tekst voorbij het zoeklogo begint */
+            font-size: larger;
+            margin-right: 20px;
+            background-image: url("/public/assets/img/search-logo.png");
+            background-repeat: no-repeat;
+            background-position: 15px center; /* Plaats het zoeklogo in het midden links */
+            background-size: 30px; /* Pas de grootte van het zoeklogo aan */
+
+            /* Gebruik dezelfde border als in Figma */
+            border-color: white; /* Pas dit aan naar de border kleur van Figma */
+        }
+
+        .footer-column h3 {
             text-transform: uppercase;
             color: #ecae20;
-            font-family: Inter;
+            font-family: "Poppins", sans-serif;
             font-size: 16px;
             font-style: normal;
             font-weight: 700;
             line-height: 150%;
-        
         }
 
         .footer-content {
@@ -348,12 +348,11 @@ export class Root extends LitElement {
         .footer-column h3 {
             text-transform: uppercase;
             color: #ecae20;
-            font-family: Inter;
+            font-family: "Poppins", sans-serif;
             font-size: 16px;
             font-style: normal;
             font-weight: 700;
             line-height: 150%;
-        
         }
 
         .footer-column:last-child {
@@ -366,7 +365,7 @@ export class Root extends LitElement {
 
         .footer-link {
             color: #ecae20;
-            font-family: Inter;
+            font-family: "Poppins", sans-serif;
             font-size: 13px;
             font-style: normal;
             font-weight: 500;
@@ -375,20 +374,19 @@ export class Root extends LitElement {
             text-transform: capitalize;
         }
         .nav-search {
-    display: flex;
-    align-items: center; /* Vertically align items in the center */
-}
+            display: flex;
+            align-items: center; /* Vertically align items in the center */
+        }
 
-.navbar-logo {
-    margin-right: auto; /* Push the search bar and icons to the right */
-}
+        .navbar-logo {
+            margin-right: auto; /* Push the search bar and icons to the right */
+        }
 
-.wrapper {
-    display: flex;
-    justify-content: space-between; /* Horizontally align items with space in between */
-    align-items: center; /* Vertically align items in the center */
-}
-
+        .wrapper {
+            display: flex;
+            justify-content: space-between; /* Horizontally align items with space in between */
+            align-items: center; /* Vertically align items in the center */
+        }
 
         .breadcrumb {
             display: flex;
@@ -735,7 +733,7 @@ export class Root extends LitElement {
             }
         }
     `;
-     [x: string]: any;
+    [x: string]: any;
     @state()
     private _orderItems: OrderItem[] = [];
 
@@ -748,9 +746,7 @@ export class Root extends LitElement {
     private _filteredOrderItems: OrderItem[] = [];
 
     @state()
-    private _displayName:UserService | undefined;
-    
-
+    private _displayName: UserService | undefined;
 
     @state()
     private isModalOpen: boolean = false;
@@ -771,11 +767,9 @@ export class Root extends LitElement {
 
     @state()
     private _selectedImageIds: number[] = [];
-    
+
     @state()
     public name: string = "";
-    
-   
 
     public setCurrentProductId(id: number): void {
         this._currentProductId = id;
@@ -794,8 +788,6 @@ export class Root extends LitElement {
         // this._getUserLoggedInStatus();
     }
 
-    
-
     private async loadProducts(): Promise<void> {
         try {
             const allItems: OrderItem[] | undefined = await this._productService.getAll();
@@ -809,33 +801,31 @@ export class Root extends LitElement {
         }
     }
     private handleSearchInput(event: Event): void {
-        const searchTerm : string = (event.target as HTMLInputElement).value.toLowerCase();
-        this._filteredOrderItems  = this._orderItems.filter((item) =>
+        const searchTerm: string = (event.target as HTMLInputElement).value.toLowerCase();
+        this._filteredOrderItems = this._orderItems.filter((item) =>
             item.name.toLowerCase().includes(searchTerm)
         );
-    
+
         // Check for an exact match and navigate to the product page if found
         const exactMatch: any = this._orderItems.find((item) => item.name.toLowerCase() === searchTerm);
         if (exactMatch) {
             this._currentProductId = exactMatch.id;
             this.switchPage(RouterPage.ProductPage);
         }
-    }  
+    }
     private async nameDisplay(): Promise<void> {
         try {
             this.isLoading = true;
 
             const data: any = await this._userService.getUserData();
-            
-            this.name = (data[0].name).split(" ")[0];
+
+            this.name = data[0].name.split(" ")[0];
 
             this.isLoading = false;
         } catch (error) {
-           
             this.isLoading = false;
         }
-    } 
-
+    }
 
     private async getWelcome(): Promise<void> {
         const result: UserHelloResponse | undefined = await this._userService.getWelcome();
@@ -939,14 +929,12 @@ export class Root extends LitElement {
                 return this.renderCartPage();
             case RouterPage.AdminPage:
                 return this.renderAdminPage();
-                case RouterPage.ProfilePage:
+            case RouterPage.ProfilePage:
                 return this.renderProfilePage();
             default:
                 return this.renderHome();
         }
     }
-
-
 
     private renderProductPage(): TemplateResult {
         return html`<product-page
@@ -991,35 +979,33 @@ export class Root extends LitElement {
     private renderRegister(): TemplateResult {
         return html`<register-page .switchPage="${this.switchPage.bind(this)}"></register-page>`;
     }
-      /**
+    /**
      * Renders the home page, which contains a list of all order items.
      */
-      protected renderBreadcrumb(): TemplateResult {
-        const breadcrumbPages: { page: RouterPage, label: string }[] = [
+    protected renderBreadcrumb(): TemplateResult {
+        const breadcrumbPages: { page: RouterPage; label: string }[] = [
             { page: RouterPage.Home, label: "Home" },
             { page: RouterPage.ProductPage, label: "Product" },
             { page: RouterPage.ProductCataloguePage, label: "Catalogue" },
             { page: RouterPage.CartPage, label: "Shopping Cart" },
             { page: RouterPage.Login, label: "Login" },
-            { page: RouterPage.Register, label: "Register" }
+            { page: RouterPage.Register, label: "Register" },
         ];
-    
+
         // Zoek de index van de actieve pagina in de lijst
-        const activePageIndex: number = breadcrumbPages.findIndex(page => page.page === this.activePage);
-    
+        const activePageIndex: number = breadcrumbPages.findIndex((page) => page.page === this.activePage);
+
         // Filter de pagina's die voor de actieve pagina komen en alleen de huidige pagina toevoegen
-        const breadcrumbItems: TemplateResult[] = breadcrumbPages.slice(0, activePageIndex + 1).map(({ page, label }, index) => {
-            // Voeg een separator toe tussen de items, behalve voor het laatste item
-            const separator: any = index > 0 ? html` <span class="separator">></span> ` : nothing;
-            // Maak de link
-            return html`${separator}<a href="#" @click=${(): void => this.switchPage(page)}>${label}</a>`;
-        });
-    
-        return html`
-            <nav class="breadcrumb">
-                ${breadcrumbItems}
-            </nav>
-        `;
+        const breadcrumbItems: TemplateResult[] = breadcrumbPages
+            .slice(0, activePageIndex + 1)
+            .map(({ page, label }, index) => {
+                // Voeg een separator toe tussen de items, behalve voor het laatste item
+                const separator: any = index > 0 ? html` <span class="separator">></span> ` : nothing;
+                // Maak de link
+                return html`${separator}<a href="#" @click=${(): void => this.switchPage(page)}>${label}</a>`;
+            });
+
+        return html` <nav class="breadcrumb">${breadcrumbItems}</nav> `;
     }
 
     protected render(): TemplateResult {
@@ -1027,50 +1013,64 @@ export class Root extends LitElement {
             <header>
                 <div class="wrapper">
                     <nav class="navbar">
-                    <div class="navbar-logo" >
-                           
-                    <a href="#" @click=${(e: Event):void => {
-                                        e.stopPropagation();
-                                        this.switchPage(RouterPage.Home);
-                                    }}>
+                        <div class="navbar-logo">
+                            <a
+                                href="#"
+                                @click=${(e: Event): void => {
+                                    e.stopPropagation();
+                                    this.switchPage(RouterPage.Home);
+                                }}
+                            >
                                 <img src="/assets/img/logo.png" alt="Logo" class="logo" />
-                                
                             </a>
                         </div>
                         <!-- <div class="breadcrumb">
                             ${this.isLoading
-                                ? html`<span class="loading">Loading...</span>`
-                                : this.renderBreadcrumb()}
+                            ? html`<span class="loading">Loading...</span>`
+                            : this.renderBreadcrumb()}
                         </div> -->
                         <div class="navigation">
-                            <form
-                                class="nav-search"
-                                @submit=${(e: Event):void => e.preventDefault()}
-                            >
-                                <input type="text" placeholder="Search for products.." class="search-bar" @input=${this.handleSearchInput} />
+                            <form class="nav-search" @submit=${(e: Event): void => e.preventDefault()}>
+                                <input
+                                    type="text"
+                                    placeholder="Search for products.."
+                                    class="search-bar"
+                                    @input=${this.handleSearchInput}
+                                />
                                 <div class="icons">
-                                    <a href="#" @click=${(e: Event):void => {
-                                        e.stopPropagation();
-                                        this.switchPage(RouterPage.CartPage);
-                                    }}><img src="/assets/img/shoppingcartlogo.png" alt="Cart" class="shopping-cart-image" /></a>
-                                   ${this._isLoggedIn
-                                    ? html`
-                                   <a href="#" @click=${(e: Event):void => {
-                                        e.stopPropagation();
-                                        this.switchPage(RouterPage.ProfilePage);
-                                    }}>
-                                        <img src="/assets/img/profile-logo.png" alt="Profile" class="profile-image" />
-                                    </a>
-                                    
-                                    .`
-                                    : nothing}
-                                     <h3 class="nameDisplay">${this.name}</h3>
+                                    <a
+                                        href="#"
+                                        @click=${(e: Event): void => {
+                                            e.stopPropagation();
+                                            this.switchPage(RouterPage.CartPage);
+                                        }}
+                                        ><img
+                                            src="/assets/img/shoppingcartlogo.png"
+                                            alt="Cart"
+                                            class="shopping-cart-image"
+                                    /></a>
+                                    ${this._isLoggedIn
+                                        ? html` <a
+                                                  href="#"
+                                                  @click=${(e: Event): void => {
+                                                      e.stopPropagation();
+                                                      this.switchPage(RouterPage.ProfilePage);
+                                                  }}
+                                              >
+                                                  <img
+                                                      src="/assets/img/profile-logo.png"
+                                                      alt="Profile"
+                                                      class="profile-image"
+                                                  />
+                                              </a>
+
+                                              .`
+                                        : nothing}
+                                    <h3 class="nameDisplay">${this.name}</h3>
                                 </div>
-                               
                             </form>
-                            
+
                             <ul class="navbar-links">
-                               
                                 <a
                                     href="#"
                                     @click=${(): void => {
@@ -1078,7 +1078,7 @@ export class Root extends LitElement {
                                     }}
                                     >Catalogue</a
                                 >
-                               
+
                                 ${this._isLoggedIn
                                     ? nothing
                                     : html`<a href="#" @click=${(): void => this.switchPage(RouterPage.Login)}
@@ -1153,20 +1153,17 @@ export class Root extends LitElement {
                   `
                 : nothing}
         `;
-         }
-    
-    
+    }
 
-         // Event handler for category selection
-         private async handleCategoryClick(categoryId: number): Promise<void> {
-             await this.loadOrderItems(categoryId);
-             console.log(categoryId);
-         }
-     
-         
-          private handleViewAllClick(): void {
-                 this.switchPage(RouterPage.ProductCataloguePage);
-                 void this.handleCategoryClick(2);
+    // Event handler for category selection
+    private async handleCategoryClick(categoryId: number): Promise<void> {
+        await this.loadOrderItems(categoryId);
+        console.log(categoryId);
+    }
+
+    private handleViewAllClick(): void {
+        this.switchPage(RouterPage.ProductCataloguePage);
+        void this.handleCategoryClick(2);
     }
 
     private renderHome(): TemplateResult {

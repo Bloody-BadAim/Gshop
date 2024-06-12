@@ -36,6 +36,10 @@ export class ProductCataloguePage extends LitElement {
 
     // Define CSS styles for the component
     public static styles = css`
+        :host {
+            font-family: "Poppins", sans-serif;
+        }
+
         .category-filter {
             text-align: left;
             margin-bottom: 20px;
@@ -257,7 +261,6 @@ export class ProductCataloguePage extends LitElement {
         }
     }
 
-
     private handleProductClick(id: number): void {
         console.log(id);
         this.setCurrentProductId(id);
@@ -313,11 +316,7 @@ export class ProductCataloguePage extends LitElement {
                             onC
                             class="product-card"
                         >
-                            <img
-                                class="product-image"
-                                src="${this.getImageUrl(item)}"
-                                alt="${item.name}"
-                            />
+                            <img class="product-image" src="${this.getImageUrl(item)}" alt="${item.name}" />
                             <h3>${item.name}</h3>
                             <p>${item.description}</p>
                             <p><strong>€${item.price}</strong></p>

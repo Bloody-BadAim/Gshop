@@ -231,22 +231,22 @@ export class ProductController {
                             product;
 
                         // Provide default values for missing fields
-                        const productName = name ? name : "";
-                        const productDescription = description ? description : "";
-                        const productLearn = learn ? learn : null;
-                        const productType = type ? type : "";
-                        const productDemoLink = demo_link ? demo_link : "";
-                        let thumbnailUrl = external_product_image_url ? external_product_image_url : null;
+                        const productName:any = name ? name : "";
+                        const productDescription: any = description ? description : "";
+                        const productLearn: any = learn ? learn : null;
+                        const productType: any = type ? type : "";
+                        const productDemoLink: any = demo_link ? demo_link : "";
+                        let thumbnailUrl: any = external_product_image_url ? external_product_image_url : null;
 
                         if (!thumbnailUrl && productDemoLink.includes("store.steampowered.com/app/")) {
-                            const match = productDemoLink.match(/app\/(\d+)\//);
+                            const match: any = productDemoLink.match(/app\/(\d+)\//);
                             if (match) {
-                                const appId = match[1];
+                                const appId: any = match[1];
                                 thumbnailUrl = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`;
                             }
                         }
 
-                        const productInsertSql =
+                        const productInsertSql: string =
                             "INSERT INTO product (name, description, price, categoryId, learn, type, demo_link, imagePath, external_product_image_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
                         await connection.execute(productInsertSql, [
                             productName,
@@ -289,10 +289,10 @@ export class ProductController {
             connection = await getConnection();
             await connection.beginTransaction();
 
-            // Clear the existing selected images
+        
             await connection.execute("DELETE FROM selected_images");
 
-            // Insert the new selected images
+
             const insertQuery: string = "INSERT INTO selected_images (image_id) VALUES (?)";
             for (const imageId of selectedImages) {
                 await connection.execute(insertQuery, [imageId]);
