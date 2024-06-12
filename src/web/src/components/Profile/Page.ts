@@ -30,8 +30,6 @@ export class ProfilePage extends LitElement {
     @property({ type: Number })
     public _cartItemsCount: number = 0;
 
-    @property({ type: Boolean })
-    private _isLoggedIn: boolean = false;
 
     private _UserService: UserService = new UserService();
     private _tokenService: TokenService = new TokenService();
@@ -42,7 +40,6 @@ export class ProfilePage extends LitElement {
         this._tokenService.removeToken();
         sessionStorage.removeItem("cart");
 
-        this._isLoggedIn = false;
         this._cartItemsCount = 0;
     }
 

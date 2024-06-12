@@ -25,8 +25,6 @@ export class CheckoutPage extends LitElement {
   @query("#credit-selected2") private creditSelectedButton!: HTMLElement;
   @query("#same-as-shipping") private sameAsShippingCheckbox!: HTMLInputElement;
   @query(".billing-section") private billingSection!: HTMLElement;
-  @query("#credit-selected") private creditSelectedButtonMain!: HTMLElement;
-  @query("#paypal-selected") private paypalSelectedButtonMain!: HTMLElement;
 
   @property({ type: String })
   private errorMessage: string = "";

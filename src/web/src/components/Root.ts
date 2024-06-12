@@ -751,17 +751,11 @@ export class Root extends LitElement {
 
     @state()
     private _isAdmin: boolean = false;
-    @state()
-    private _filteredOrderItems: OrderItem[] = [];
 
-    @state()
-    private _displayName: UserService | undefined;
 
     @state()
     private isModalOpen: boolean = false;
 
-    @state()
-    private _currentPage: RouterPage = RouterPage.ProductCataloguePage;
 
     @state()
     private _isLoggedIn: boolean = false;
@@ -821,7 +815,6 @@ export class Root extends LitElement {
             const allItems: OrderItem[] | undefined = await this._productService.getAll();
             if (allItems) {
                 this._orderItems = allItems.filter((item) => item.categoryId === 1);
-                this._filteredOrderItems = this._orderItems;
                 this._merchItems = allItems.filter((item) => item.categoryId === 2);
             }
         } catch (error) {
@@ -830,9 +823,6 @@ export class Root extends LitElement {
     }
     private handleSearchInput(event: Event): void {
         const searchTerm: string = (event.target as HTMLInputElement).value.toLowerCase();
-        this._filteredOrderItems = this._orderItems.filter((item) =>
-            item.name.toLowerCase().includes(searchTerm)
-        );
 
         // Check for an exact match and navigate to the product page if found
         const exactMatch: any = this._orderItems.find((item) => item.name.toLowerCase() === searchTerm);
@@ -879,16 +869,6 @@ export class Root extends LitElement {
         this._cartItemsCount = cart.length;
     }
 
-    private clickCartButton(): void {
-        const cart: string | null = sessionStorage.getItem("cart");
-        const cartItems: any = cart ? JSON.parse(cart) : [];
-
-        alert(
-            `You have the following products in your cart:\r\n- ${
-                cartItems.map((item: OrderItem) => item.name).join("\r\n- ") || "None"
-            }`
-        );
-    }
 
     private async clickLogoutButton(): Promise<void> {
         await this._userService.logout();
@@ -984,7 +964,6 @@ export class Root extends LitElement {
     }
 
     public switchPage(route: RouterPage): void {
-        this._currentPage = route;
         this.activePage = route;
         console.log(route);
     }
@@ -1189,10 +1168,6 @@ export class Root extends LitElement {
         console.log(categoryId);
     }
 
-    private handleViewAllClick(): void {
-        this.switchPage(RouterPage.ProductCataloguePage);
-        void this.handleCategoryClick(2);
-    }
 
     private renderHome(): TemplateResult {
         const selectedOrderItems: OrderItem[] = this._orderItems

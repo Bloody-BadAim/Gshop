@@ -1,5 +1,5 @@
 import { LitElement, html, css, TemplateResult } from "lit";
-import { customElement, property, query } from "lit/decorators.js";
+import { customElement, property } from "lit/decorators.js";
 import { ProductService } from "../../services/ProductService";
 import { CartService } from "../../services/CartService";
 import { OrderItem } from "@shared/types";
@@ -30,14 +30,10 @@ export class ProductPage extends LitElement {
     @property({ type: String })
     private productType: string = "";
 
-    @property({ type: Boolean })
-    private showModal: boolean = false;
 
     @property({ type: String })
     private modalMessage: string = "";
 
-    @query("#modal")
-    private modal!: HTMLDivElement;
     @property({ type: String })
     private learn: string = "";
 
@@ -498,7 +494,6 @@ export class ProductPage extends LitElement {
             const quantity: number = input.valueAsNumber;
             CartService.addItemToCart(this.currentProductId.toString(), quantity);
             this.modalMessage = `Added "${this.title}" with quantity ${quantity} to cart.`;
-            this.showModal = true;
             this.displayModal();
         }
     }
@@ -516,7 +511,6 @@ export class ProductPage extends LitElement {
         if (modal) {
             modal.classList.remove("show");
         }
-        this.showModal = false;
     }
 
     private getImageUrl(item: OrderItem): string {
