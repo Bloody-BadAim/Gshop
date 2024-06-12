@@ -1090,7 +1090,13 @@ export class Root extends LitElement {
                                           href="#"
                                           @click=${(): void => this.switchPage(RouterPage.Register)}
                                           >Sign Up</a
-                                      >`}
+                                      >`}${this._isLoggedIn && this._isAdmin
+                                    ? html`<a
+                                          href="#"
+                                          @click=${(): void => this.switchPage(RouterPage.AdminPage)}
+                                          >Admin</a
+                                      >`
+                                    : nothing}
                                 ${this._isLoggedIn
                                     ? html`<a
                                           href="#"
@@ -1098,13 +1104,7 @@ export class Root extends LitElement {
                                           >Log out</a
                                       >`
                                     : nothing}
-                                ${this._isLoggedIn && this._isAdmin
-                                    ? html`<a
-                                          href="#"
-                                          @click=${(): void => this.switchPage(RouterPage.AdminPage)}
-                                          >Admin</a
-                                      >`
-                                    : nothing}
+                                
                             </ul>
                         </div>
                     </nav>

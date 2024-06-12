@@ -87,10 +87,11 @@ export class ProfilePage extends LitElement {
             this.isLoading = true;
 
             await this._UserService.updateUserData({ name: this.name, email: this.email });
-            console.log("User data updated successfully");
+            alert("User data updated successfully");
 
             this.isLoading = false;
         } catch (error) {
+
             console.error("Update error:", error);
             this.isLoading = false;
         }
@@ -101,7 +102,7 @@ export class ProfilePage extends LitElement {
             this.isLoading = true;
 
             await this._UserService.deleteUser();
-            console.log("User deleted successfully");
+            alert("User deleted successfully");
 
             this.isLoading = false;
             await this.clickLogout(); // Log out the user after deleting the account
@@ -111,7 +112,7 @@ export class ProfilePage extends LitElement {
             this.isLoading = false;
         }
     }
-
+   
     public static styles = css`
         .heading {
             font-size: 28px;
