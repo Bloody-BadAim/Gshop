@@ -9,7 +9,7 @@ import { UserHelloResponse } from "@shared/responses/UserHelloResponse";
 import { getErrorMessage } from "../utils/errorUtiles";
 
 export class UserController {
-    public name: string | undefined;
+     public name: string | undefined;
     public async register(req: Request, res: Response): Promise<void> {
         const formModel: UserRegisterFormModel = req.body as UserRegisterFormModel;
 
