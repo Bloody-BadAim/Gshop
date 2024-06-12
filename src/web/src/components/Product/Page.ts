@@ -1,5 +1,5 @@
 import { LitElement, html, css, TemplateResult } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement, property, query } from "lit/decorators.js";
 import { ProductService } from "../../services/ProductService";
 import { CartService } from "../../services/CartService";
 import { OrderItem } from "@shared/types";
@@ -30,8 +30,14 @@ export class ProductPage extends LitElement {
     @property({ type: String })
     private productType: string = "";
 
+    @property({ type: Boolean })
+    private showModal: boolean = false;
+
     @property({ type: String })
-    private learn: string = "";
+    private modalMessage: string = "";
+
+    @query("#modal")
+    private modal!: HTMLDivElement;
 
     public connectedCallback(): void {
         super.connectedCallback();
@@ -58,7 +64,6 @@ export class ProductPage extends LitElement {
             this.imageUrl = this.getImageUrl(data);
             this.productType = data.categoryName;
             this.demoLink = data.demo_link;
-            this.learn = data.learn;
 
             console.log(data);
         } catch (error) {
@@ -287,14 +292,47 @@ export class ProductPage extends LitElement {
             fill: currentColor;
         }
 
-        .learn-label {
-            background-color: #f0f8ff;
-            border: 1px solid #d1e7dd;
-            padding: 10px;
-            border-radius: 5px;
-            font-size: 16px;
-            margin-bottom: 20px;
-            color: #0c5460;
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgb(0, 0, 0);
+            background-color: rgba(0, 0, 0, 0.4);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 300px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .show {
+            display: block;
         }
     `;
 
@@ -350,11 +388,7 @@ export class ProductPage extends LitElement {
                         <div class="details-container">
                             <h1>${this.title}</h1>
                             <div class="price">€${this.price.toFixed(2)}</div>
-                            ${this.learn
-                                ? html`<div class="learn-label">What do I learn? ${this.learn}</div>`
-                                : ""}
                             <p>${this.description}</p>
-
                             <div id="order-container">
                                 <div class="quantity-container">
                                     <button @click="${this.decreaseQuantity}">-</button>
@@ -400,6 +434,12 @@ export class ProductPage extends LitElement {
                     </div>
                 </div>
             </div>
+            <div id="myModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" @click="${this.closeModal}">&times;</span>
+                    <p>${this.modalMessage}</p>
+                </div>
+            </div>
         `;
     }
 
@@ -420,16 +460,30 @@ export class ProductPage extends LitElement {
     }
 
     private addToCart(): void {
-        console.log("ADD TO CART");
         const input: HTMLInputElement | null | undefined = this.shadowRoot?.querySelector("#quantity");
-        console.log(input);
         if (input) {
             const quantity: number = input.valueAsNumber;
             CartService.addItemToCart(this.currentProductId.toString(), quantity);
-            console.log(`Added product ${this.currentProductId} with quantity ${quantity} to cart.`);
+            this.modalMessage = `Added "${this.title}" with quantity ${quantity} to cart.`;
+            this.showModal = true;
+            this.displayModal();
         }
+    }
 
-        console.log(CartService.getCartItems());
+    private displayModal(): void {
+        const modal: HTMLDivElement | null = this.shadowRoot?.getElementById("myModal") as HTMLDivElement;
+        if (modal) {
+            modal.classList.add("show");
+            setTimeout(() => this.closeModal(), 2200);
+        }
+    }
+
+    private closeModal(): void {
+        const modal: HTMLDivElement | null = this.shadowRoot?.getElementById("myModal") as HTMLDivElement;
+        if (modal) {
+            modal.classList.remove("show");
+        }
+        this.showModal = false;
     }
 
     private getImageUrl(item: OrderItem): string {
@@ -442,3 +496,4 @@ export class ProductPage extends LitElement {
         }
     }
 }
+
