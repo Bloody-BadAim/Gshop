@@ -274,8 +274,6 @@ export class UserController {
             res.status(500).json({ message: "Internal server error", error: getErrorMessage(error) });
         }
 }
-<<<<<<< HEAD
-=======
 
     // eslint-disable-next-line @typescript-eslint/require-await
     public async logout(_: Request, res: Response): Promise<void> {
@@ -283,5 +281,4 @@ export class UserController {
             message: "You are logged out.",
         });
     }
->>>>>>> 8c5c370400ba3da0c7e8808f65e6f83c4647c582
 }
