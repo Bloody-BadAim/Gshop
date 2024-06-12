@@ -18,11 +18,11 @@ export type ProductFormResult = {
 export class ProductController {
     /**
      * Fetches all products from the database.
-     * @param req {Request} - The request object.
+     * @param _req {Request} - The request object.
      * @param res {Response} - The response object.
      * @returns {Promise<void>}
      */
-    public async fetchAllProducts(req: Request, res: Response): Promise<void> {
+    public async fetchAllProducts(_req: Request, res: Response): Promise<void> {
         let connection: any = null;
 
         try {
@@ -95,11 +95,11 @@ export class ProductController {
     /**
      * Fetches a specific product by ID from the database.
      * @param id {string} - The ID of the product to fetch.
-     * @param req {Request} - The request object.
+     * @param _req {Request} - The request object.
      * @param res {Response} - The response object.
      * @returns {Promise<void>}
      */
-    public async fetchProduct(id: string, req: Request, res: Response): Promise<void> {
+    public async fetchProduct(id: string, _req: Request, res: Response): Promise<void> {
         let connection: any = null;
         try {
             connection = await getConnection();
@@ -364,7 +364,7 @@ export class ProductController {
         }
     }
 
-    public async getSelectedImages(req: Request, res: Response): Promise<void> {
+    public async getSelectedImages(_req: Request, res: Response): Promise<void> {
         let connection: any = null;
         try {
             connection = await getConnection();

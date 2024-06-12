@@ -1162,11 +1162,6 @@ export class Root extends LitElement {
         `;
     }
 
-    // Event handler for category selection
-    private async handleCategoryClick(categoryId: number): Promise<void> {
-        await this.loadOrderItems(categoryId);
-        console.log(categoryId);
-    }
 
 
     private renderHome(): TemplateResult {
