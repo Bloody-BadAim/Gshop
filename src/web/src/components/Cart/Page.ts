@@ -49,13 +49,16 @@ export class CartPage extends LitElement {
         const productPromises: Promise<CartItem>[] = items.map(async (item) => {
             try {
                 const product: any = await this.productService.getProduct(Number(item.productId));
+                if (!product) {
+                    throw new Error("Product not found");
+                }
                 product.imageUrl = product.external_product_image_url
                     ? product.external_product_image_url
                     : `../../public/assets/productPhotos/${product.id}.png`;
                 return { ...item, product };
             } catch (error) {
                 console.error(`Error fetching product ${item.productId}:`, error);
-                return { ...item, product: null };
+                return { ...item, product: { name: "The product you added isn't available", price: 0, imageUrl: "" } };
             }
         });
 
@@ -351,53 +354,64 @@ export class CartPage extends LitElement {
                                                 <div class="product-card">
                                                     <div class="card">
                                                         <div class="img-box">
-                                                            <img
-                                                                src="${item.product.imageUrl}"
-                                                                alt="${item.product.name}"
-                                                                width="80px"
-                                                                class="product-img"
-                                                            />
+                                                            ${item.product.imageUrl
+                                                                ? html`
+                                                                      <img
+                                                                          src="${item.product.imageUrl}"
+                                                                          alt="${item.product.name}"
+                                                                          width="80px"
+                                                                          class="product-img"
+                                                                      />
+                                                                  `
+                                                                : html``}
                                                         </div>
                                                         <div class="detail">
                                                             <h4 class="product-name">${item.product.name}</h4>
                                                             <div class="price">
-                                                                €${(
-                                                                    item.product.price * item.quantity
-                                                                ).toFixed(2)}
+                                                                ${item.product.price > 0
+                                                                    ? html`€${(
+                                                                          item.product.price *
+                                                                          item.quantity
+                                                                      ).toFixed(2)}`
+                                                                    : ""}
                                                             </div>
-                                                            <div class="wrapper">
-                                                                <div class="product-qty">
-                                                                    <div class="big-btn">
-                                                                        <button
-                                                                            id="decrement"
-                                                                            @click="${(): void =>
-                                                                                this.handleQuantityChange(
-                                                                                    item.productId,
-                                                                                    item.quantity - 1
-                                                                                )}"
-                                                                        >
-                                                                            <ion-icon
-                                                                                name="remove-outline"
-                                                                            ></ion-icon>
-                                                                        </button>
-                                                                        <span id="quantity"
-                                                                            >${item.quantity}</span
-                                                                        >
-                                                                        <button
-                                                                            id="increment"
-                                                                            @click="${(): void =>
-                                                                                this.handleQuantityChange(
-                                                                                    item.productId,
-                                                                                    item.quantity + 1
-                                                                                )}"
-                                                                        >
-                                                                            <ion-icon
-                                                                                name="add-outline"
-                                                                            ></ion-icon>
-                                                                        </button>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
+                                                            ${item.product.price > 0
+                                                                ? html`
+                                                                      <div class="wrapper">
+                                                                          <div class="product-qty">
+                                                                              <div class="big-btn">
+                                                                                  <button
+                                                                                      id="decrement"
+                                                                                      @click="${(): void =>
+                                                                                          this.handleQuantityChange(
+                                                                                              item.productId,
+                                                                                              item.quantity - 1
+                                                                                          )}"
+                                                                                  >
+                                                                                      <ion-icon
+                                                                                          name="remove-outline"
+                                                                                      ></ion-icon>
+                                                                                  </button>
+                                                                                  <span id="quantity"
+                                                                                      >${item.quantity}</span
+                                                                                  >
+                                                                                  <button
+                                                                                      id="increment"
+                                                                                      @click="${(): void =>
+                                                                                          this.handleQuantityChange(
+                                                                                              item.productId,
+                                                                                              item.quantity + 1
+                                                                                          )}"
+                                                                                  >
+                                                                                      <ion-icon
+                                                                                          name="add-outline"
+                                                                                      ></ion-icon>
+                                                                                  </button>
+                                                                              </div>
+                                                                          </div>
+                                                                      </div>
+                                                                  `
+                                                                : html``}
                                                         </div>
                                                         <button
                                                             id="product-delete-btn"
