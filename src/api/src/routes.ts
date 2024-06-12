@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/require-await */
 /* eslint-disable @typescript-eslint/no-misused-promises */
 import { Router } from "express";
 import { UserController } from "./controllers/UserController";
@@ -16,12 +15,10 @@ const userController: UserController = new UserController();
 const productController: ProductController = new ProductController();
 const orderItemController: OrderItemController = new OrderItemController();
 
-// Basic route to check if the API is running
 router.get("/", (_, res) => {
     res.send("Hello, this is a simple webshop API.");
 });
 
-// User routes
 router.post("/users/register", userController.register.bind(userController));
 router.post("/users/login", userController.login.bind(userController));
 router.get("/users/hello", handleTokenBasedAuthentication, userController.hello.bind(userController));
@@ -30,15 +27,20 @@ router.get("/user", userController.getUserData.bind(userController));
 router.put("/user/update", userController.updateUserData.bind(userController));
 router.delete("/user/delete", userController.deleteUser.bind(userController));
 
-
-// Product routes
 router.post("/products", (req, res, next) => {
     productController.addProduct(req, res).catch(next);
 });
 
 router.get("/products", (req, res, next) => {
-    const categoryId: any = req.query.categoryId ? req.query.categoryId : null;
-    productController.fetchAllProducts(req, res, categoryId).catch(next);
+    productController.fetchAllProducts(req, res).catch(next);
+});
+
+router.get("/products/category", (req, res, next) => {
+    productController.fetchProductsByCategory(req, res).catch(next);
+});
+
+router.get("/products/type", (req, res, next) => {
+    productController.fetchProductsByType(req, res).catch(next);
 });
 
 router.get("/product/:id", (req, res, next) => {
@@ -54,13 +56,10 @@ router.put("/products/:id", (req, res, next) => {
     productController.updateProductDetails(req, res).catch(next);
 });
 
-
-
-
-// CSV Import route
 router.post("/products/import-csv", upload.single("file"), (req, res, next) => {
     productController.importCsv(req, res).catch(next);
 });
+
 router.post("/selected-images", (req, res, next) => {
     productController.saveSelectedImages(req, res).catch(next);
 });
@@ -69,7 +68,6 @@ router.get("/selected-images", (req, res, next) => {
     productController.getSelectedImages(req, res).catch(next);
 });
 
-// Order routes
 router.post("/confirm-order", (req, res, next) => {
     orderItemController.confirmOrder(req, res).catch(next);
 });

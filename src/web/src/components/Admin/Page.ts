@@ -2,7 +2,7 @@ import { LitElement, html, css, TemplateResult, CSSResultGroup, nothing } from "
 import { customElement, state } from "lit/decorators.js";
 import { OrderItem } from "@shared/types/OrderItem";
 import { ProductService } from "../../services/ProductService";
-import "./modal";
+import "./Modal";
 import "./csv-import-modal";
 
 @customElement("admin-page")
@@ -71,21 +71,28 @@ export class AdminPage extends LitElement {
         }
 
         .product-image-container {
-            position: relative;
-            margin-bottom: 10px;
-            border-radius: 10px;
-            width: 100%;
-            height: 250px;
-            overflow: hidden;
-            background-size: cover;
-            background-position: center;
-        }
+    position: relative;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        .product-image-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+.product-image-container .product-name-overlay {
+    color: white;
+    font-size: 1.5em;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    border-radius: 10px;
+}
+
 
         .addbutton,
         .editButton {
@@ -223,6 +230,15 @@ export class AdminPage extends LitElement {
         this.isModalOpen = false;
         this.isCsvModalOpen = false;
     }
+    private generateRandomColor(): string {
+        const letters:any = "0123456789ABCDEF";
+        let color:any = "#";
+        for (let i:number = 0; i < 6; i++) {
+            color += letters[Math.floor(Math.random() * 16)];
+        }
+        return color;
+    }
+    
 
     protected render(): TemplateResult {
         return html`
@@ -233,53 +249,41 @@ export class AdminPage extends LitElement {
             </div>
             <div class="product-grid">
                 ${this.orderItems.map(
-                    (item) => html`
-                        <div class="product-card">
-                            <div
-                                class="product-image-container"
-                                style="background-image: url('${this.getImageUrl(item)}');"
-                            ></div>
-                            <h3>${item.name}</h3>
-                            <p>${item.description}</p>
-                            <p><strong>€${item.price}</strong></p>
-                            <button
-                                class="editButton"
-                                @click="${(): void => this.openModalForEditProduct(item)}"
-                            >
-                                Edit
-                            </button>
-                            <button
-                                class="deleteButton"
-                                @click="${(): Promise<void> => this.handleDeleteProduct(item.id)}"
-                            >
-                                Delete
-                            </button>
-                        </div>
-                    `
+                    (item) => {
+                        const imageUrl: string = this.getImageUrl(item);
+                        const randomColor: string = this.generateRandomColor();
+                        return html`
+                            <div class="product-card">
+                                <div class="product-image-container" style="background-image: url('${imageUrl}'); background-color: ${imageUrl ? "transparent" : randomColor};">
+                                    ${!imageUrl ? html`<div class="product-name-overlay">${item.name}</div>` : nothing}
+                                </div>
+                                <h3>${item.name}</h3>
+                                <p>${item.description}</p>
+                                <p><strong>€${item.price}</strong></p>
+                                <button class="editButton" @click="${(): void => this.openModalForEditProduct(item)}">Edit</button>
+                                <button class="deleteButton" @click="${(): Promise<void> => this.handleDeleteProduct(item.id)}">Delete</button>
+                            </div>
+                        `;
+                    }
                 )}
             </div>
             ${this.isModalOpen
                 ? html`
-                      <modal-component ?open="${this.isModalOpen}" @modal-closed="${this.closeModal}">
-                          <product-modal
-                              .product="${this.productToEdit}"
-                              @save-product="${this.handleSaveProduct}"
-                          ></product-modal>
-                      </modal-component>
-                  `
+                    <modal-component ?open="${this.isModalOpen}" @modal-closed="${this.closeModal}">
+                        <product-modal .product="${this.productToEdit}" @save-product="${this.handleSaveProduct}"></product-modal>
+                    </modal-component>
+                `
                 : nothing}
             ${this.isCsvModalOpen
                 ? html`
-                      <modal-component ?open="${this.isCsvModalOpen}" @modal-closed="${this.closeModal}">
-                          <csv-import-modal
-                              .loadOrderItems="${this.loadOrderItems.bind(this)}"
-                              ?open="${this.isCsvModalOpen}"
-                          ></csv-import-modal>
-                      </modal-component>
-                  `
+                    <modal-component ?open="${this.isCsvModalOpen}" @modal-closed="${this.closeModal}">
+                        <csv-import-modal .loadOrderItems="${this.loadOrderItems.bind(this)}" ?open="${this.isCsvModalOpen}"></csv-import-modal>
+                    </modal-component>
+                `
                 : nothing}
         `;
     }
+    
 
     private getImageUrl(item: OrderItem): string {
         if (item.external_product_image_url) {
@@ -287,7 +291,9 @@ export class AdminPage extends LitElement {
         } else if (item.imagePath) {
             return `../../public/${item.imagePath}`;
         } else {
-            return "../../public/assets/productPhotos/default.png";
+            return "";
         }
     }
+    
+    
 }

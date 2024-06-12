@@ -99,14 +99,34 @@ export class ProductService {
         return (await response.json()) as OrderItem;
     }
 
-    public async getAll(categoryId?: 1 | 2): Promise<OrderItem[] | undefined> {
-        let url: string = `${viteConfiguration.API_URL}products`;
+    public async getAll(): Promise<OrderItem[] | undefined> {
+        const response: Response = await fetch(`${viteConfiguration.API_URL}products`, {
+            method: "GET",
+        });
 
-        if (categoryId !== undefined) {
-            url += `?categoryId=${categoryId}`;
+        if (!response.ok) {
+            console.error(response);
+            return undefined;
         }
 
-        const response: Response = await fetch(url, {
+        return (await response.json()) as OrderItem[];
+    }
+
+    public async getProductsByCategory(categoryId: number): Promise<OrderItem[] | undefined> {
+        const response: Response = await fetch(`${viteConfiguration.API_URL}products/category?categoryId=${categoryId}`, {
+            method: "GET",
+        });
+
+        if (!response.ok) {
+            console.error(response);
+            return undefined;
+        }
+
+        return (await response.json()) as OrderItem[];
+    }
+
+    public async getProductsByType(type: string): Promise<OrderItem[] | undefined> {
+        const response: Response = await fetch(`${viteConfiguration.API_URL}products/type?type=${type}`, {
             method: "GET",
         });
 

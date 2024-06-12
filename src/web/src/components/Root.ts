@@ -22,6 +22,15 @@ export class Root extends LitElement {
         :host {
             font-family: "Poppins", sans-serif;
         }
+        .order-item .product-name-overlay {
+    color: white;
+    font-size: 1.2em;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    border-radius: 10px;
+}
+
 
         .service {
             background-color: rgb(54, 62, 152);
@@ -778,6 +787,25 @@ export class Root extends LitElement {
     private _userService: UserService = new UserService();
     private _tokenService: TokenService = new TokenService();
 
+    private generateRandomColor(): string {
+        const letters:any = "0123456789ABCDEF";
+        let color:string = "#";
+        for (let i:number = 0; i < 6; i++) {
+            color += letters[Math.floor(Math.random() * 16)];
+        }
+        return color;
+    }
+    
+    private getImageUrl(item: OrderItem): string {
+        if (item.external_product_image_url) {
+            return item.external_product_image_url;
+        } else if (item.imagePath) {
+            return `../../public/${item.imagePath}`;
+        } else {
+            return "";
+        }
+    }
+
     public async connectedCallback(): Promise<void> {
         super.connectedCallback();
         this.loadCartFromSession();
@@ -1251,29 +1279,33 @@ export class Root extends LitElement {
     }
 
     private renderOrderItem(orderItem: OrderItem): TemplateResult {
-        const imagePath: any =
-            orderItem.categoryId === 2 ? `/${orderItem.imagePath}` : orderItem.external_product_image_url;
-
+        const imageUrl: string = this.getImageUrl(orderItem);
+        const randomColor: string = this.generateRandomColor();
+    
         return html`
             <div
                 @click="${(): void => {
                     this.handleProductClick(orderItem.id);
                 }}"
                 class="order-item"
+                style="background-color: ${imageUrl ? "transparent" : randomColor};"
             >
-                <div class="item-image"><img src="${imagePath}" alt="${orderItem.name}" /></div>
+                ${imageUrl
+                    ? html`<div class="item-image"><img src="${imageUrl}" alt="${orderItem.name}" /></div>`
+                    : html`<div class="product-name-overlay">${orderItem.name}</div>`}
                 <div class="item-details">
                     <h2>${orderItem.name}</h2>
                     <p>€${orderItem.price}</p>
                     ${this._isLoggedIn
                         ? html`<button @click=${(): void => this.addItemToCart(orderItem)}>
-                              Toevoegen aan winkelmandje
+                              Add to Cart
                           </button>`
                         : nothing}
                 </div>
             </div>
         `;
     }
+    
 
     private handleProductClick(id: number): void {
         this._currentProductId = id;

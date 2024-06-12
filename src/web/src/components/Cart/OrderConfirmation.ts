@@ -225,6 +225,15 @@ export class OrderConfirmationPage extends LitElement {
             cursor: pointer;
             font-weight: 600;
         }
+        .product-name-overlay {
+    color: white;
+    font-size: 1.2em;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    border-radius: 10px;
+}
+
 
         @media only screen and (max-width: 768px) {
             .main-content {
@@ -233,75 +242,111 @@ export class OrderConfirmationPage extends LitElement {
         }
     `;
 
-protected render(): TemplateResult {
-  return html`
-      <div class="container">
-          <h1 class="heading">Order Confirmation ${this.orderNumber}</h1>
-          <div class="main-content">
-              <section class="order-summary">
-                  <h2 class="section-heading">Your Items</h2>
-                  ${this.isLoading
-                      ? html`<p>Loading...</p>`
-                      : html`
-                          ${this.cartItems.length === 0
-                              ? html`<p>Your cart is empty.</p>`
-                              : this.cartItems.map(
-                                  (item) => html`
-                                      <div class="product-card">
-                                          <div class="card">
-                                              <div class="img-box">
-                                                  <img src="${item.product.imageUrl}" alt="${item.product.name}" width="80px" class="product-img">
-                                              </div>
-                                              <div class="detail">
-                                                  <h4 class="product-name">${item.product.name}</h4>
-                                                  <div class="price">€${(item.product.price * item.quantity).toFixed(2)}</div>
-                                                  <div class="quantity">Quantity: ${item.quantity}</div>
-                                              </div>
-                                          </div>
-                                      </div>
-                                  `
-                              )}
-                      `}
-              </section>
-              <section class="order-summary" id="thankyou">
-                  <h2 class="Thankyou-text">Thank you for shopping at LucaStars!</h2>
-                  <h4 class="Email-text">You will shortly revieve a confirmation email on ${this.shippingInformation?.email}</h4> 
-
-                  ${this.shippingInformation
-                      ? html`
-                          <div class="shipping-information">
-                          <h4 class="section-heading">Shipping information</h4>
-                              <div><strong>Full Name:</strong> ${this.shippingInformation.fullName}</div>
-                              <div><strong>Email:</strong> ${this.shippingInformation.email}</div>
-                              <div><strong>Address:</strong> ${this.shippingInformation.address}, ${this.shippingInformation.city}, ${this.shippingInformation.zipCode}, ${this.shippingInformation.country}</div>
-                          </div>
-                       <br>
-                        `
-                      : html`<p>No shipping information available.</p>`}
-                  ${this.billingInformation
-                      ? typeof this.billingInformation === "string" && this.billingInformation === "same-as-shipping"
-                          ? html`<p><strong>Billing address same as shipping address</strong></p>`
-                          : html`
-                              <div class="billing-information">
-                                  <div><strong>Billing Address:</strong> ${(this.billingInformation as BillingInformation).address}, ${(this.billingInformation as BillingInformation).city}, ${(this.billingInformation as BillingInformation).zipCode}  </div>
-                              </div>
-                            `
-                      : html`<p>No billing information available.</p>`}
-                  <div class="total">
-                    <br>
-                      <div class="money-amount"><strong>Total amount paid: </strong> &#160; €${this.totalAmount.toFixed(2)}</div>
-                  </div>
-                  <div class="total">
-                    <br>
-                      <div class="money-amount"><strong>Payment Method:</strong> &#160; ${this.paymentMethod}</div>
-                  </div>
-                  <br>
-                  <button class="btn-back-to-home" @click="${this.handleBackToHome}">Back to Shopping</button>
-              </section>
-          </div>
-      </div>
-  `;
+private generateRandomColor(): string {
+    const letters:any = "0123456789ABCDEF";
+    let color:string = "#";
+    for (let i:number = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+    }
+    return color;
 }
+
+private getImageUrl(item: any): string {
+    if (item.external_product_image_url) {
+        return item.external_product_image_url;
+    } else if (item.imagePath) {
+        return `../../public/${item.imagePath}`;
+    } else {
+        return ""; // Indicate that a background color should be used
+    }
+}
+
+private renderProductCard(item: CartItem): TemplateResult {
+    const imageUrl:any = this.getImageUrl(item.product);
+    const randomColor:any = this.generateRandomColor();
+
+    return html`
+        <div class="product-card">
+            <div class="card">
+                <div class="img-box" style="background-color: ${imageUrl ? "transparent" : randomColor};">
+                    ${imageUrl
+                        ? html`
+                              <img
+                                  src="${imageUrl}"
+                                  alt="${item.product.name}"
+                                  width="80px"
+                                  class="product-img"
+                              />
+                          `
+                        : html`<div class="product-name-overlay">${item.product.name}</div>`}
+                </div>
+                <div class="detail">
+                    <h4 class="product-name">${item.product.name}</h4>
+                    <div class="price">€${(item.product.price * item.quantity).toFixed(2)}</div>
+                    <div class="quantity">Quantity: ${item.quantity}</div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+
+protected render(): TemplateResult {
+    return html`
+        <div class="container">
+            <h1 class="heading">Order Confirmation ${this.orderNumber}</h1>
+            <div class="main-content">
+                <section class="order-summary">
+                    <h2 class="section-heading">Your Items</h2>
+                    ${this.isLoading
+                        ? html`<p>Loading...</p>`
+                        : html`
+                            ${this.cartItems.length === 0
+                                ? html`<p>Your cart is empty.</p>`
+                                : this.cartItems.map(
+                                    (item) => this.renderProductCard(item)
+                                )}
+                        `}
+                </section>
+                <section class="order-summary" id="thankyou">
+                    <h2 class="Thankyou-text">Thank you for shopping at LucaStars!</h2>
+                    <h4 class="Email-text">You will shortly receive a confirmation email at ${this.shippingInformation?.email}</h4>
+                    ${this.shippingInformation
+                        ? html`
+                            <div class="shipping-information">
+                                <h4 class="section-heading">Shipping information</h4>
+                                <div><strong>Full Name:</strong> ${this.shippingInformation.fullName}</div>
+                                <div><strong>Email:</strong> ${this.shippingInformation.email}</div>
+                                <div><strong>Address:</strong> ${this.shippingInformation.address}, ${this.shippingInformation.city}, ${this.shippingInformation.zipCode}, ${this.shippingInformation.country}</div>
+                            </div>
+                            <br>
+                        `
+                        : html`<p>No shipping information available.</p>`}
+                    ${this.billingInformation
+                        ? typeof this.billingInformation === "string" && this.billingInformation === "same-as-shipping"
+                            ? html`<p><strong>Billing address same as shipping address</strong></p>`
+                            : html`
+                                <div class="billing-information">
+                                    <div><strong>Billing Address:</strong> ${(this.billingInformation as BillingInformation).address}, ${(this.billingInformation as BillingInformation).city}, ${(this.billingInformation as BillingInformation).zipCode}</div>
+                                </div>
+                            `
+                        : html`<p>No billing information available.</p>`}
+                    <div class="total">
+                        <br>
+                        <div class="money-amount"><strong>Total amount paid: </strong> &#160; €${this.totalAmount.toFixed(2)}</div>
+                    </div>
+                    <div class="total">
+                        <br>
+                        <div class="money-amount"><strong>Payment Method:</strong> &#160; ${this.paymentMethod}</div>
+                    </div>
+                    <br>
+                    <button class="btn-back-to-home" @click="${this.handleBackToHome}">Back to Shopping</button>
+                </section>
+            </div>
+        </div>
+    `;
+}
+
 
 private handleBackToHome(): void {
   localStorage.clear();

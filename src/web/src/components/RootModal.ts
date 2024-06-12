@@ -144,7 +144,36 @@ export class ImageSelectionModal extends LitElement {
         button:hover {
             background-color: #4a4fbf;
         }
+        .product-name-overlay {
+    color: white;
+    font-size: 1.2em;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    border-radius: 10px;
+}
+
     `;
+
+private generateRandomColor(): string {
+    const letters:any = "0123456789ABCDEF";
+    let color:string = "#";
+    for (let i:number = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+    }
+    return color;
+}
+
+private getImageUrl(item: OrderItem): string {
+    if (item.external_product_image_url) {
+        return item.external_product_image_url;
+    } else if (item.imagePath) {
+        return `../../public/${item.imagePath}`;
+    } else {
+        return "";
+    }
+}
+
 
     private toggleSelection(item: OrderItem): void {
         const categoryItems: OrderItem[] = this.items.filter(
@@ -174,9 +203,9 @@ export class ImageSelectionModal extends LitElement {
     public render(): TemplateResult {
         const games: OrderItem[] = this.items.filter((item) => item.categoryId === 1);
         const merch: OrderItem[] = this.items.filter((item) => item.categoryId === 2);
-
+    
         const selectedItems: OrderItem[] = this.items.filter((item) => this.selectedItems.includes(item.id));
-
+    
         return html`
             <div class="modal ${this.open ? "open" : ""}">
                 <div class="modal-content">
@@ -185,16 +214,21 @@ export class ImageSelectionModal extends LitElement {
                     <div class="section-title">Games</div>
                     <div class="image-grid">
                         ${games.map((item) => {
-                            const imagePath: any = item.external_product_image_url; // For games, use the external image URL
-
+                            const imageUrl:any = this.getImageUrl(item);
+                            const randomColor:any = this.generateRandomColor();
+    
                             return html`
-                                <div class="image-card">
-                                    <img
-                                        src="${imagePath}"
-                                        alt="${item.name}"
-                                        class="${this.selectedItems.includes(item.id) ? "selected" : ""}"
-                                        @click=${(): void => this.toggleSelection(item)}
-                                    />
+                                <div class="image-card" style="background-color: ${imageUrl ? "transparent" : randomColor};">
+                                    ${imageUrl
+                                        ? html`
+                                              <img
+                                                  src="${imageUrl}"
+                                                  alt="${item.name}"
+                                                  class="${this.selectedItems.includes(item.id) ? "selected" : ""}"
+                                                  @click=${(): void => this.toggleSelection(item)}
+                                              />
+                                          `
+                                        : html`<div class="product-name-overlay" @click=${(): void => this.toggleSelection(item)}>${item.name}</div>`}
                                     <div>${item.name}</div>
                                     <input
                                         type="checkbox"
@@ -208,15 +242,21 @@ export class ImageSelectionModal extends LitElement {
                     <div class="section-title">Merchandise</div>
                     <div class="image-grid">
                         ${merch.map((item) => {
-                            const imagePath: any = `/${item.imagePath}`; // For merch, use the imagePath column
+                            const imageUrl:any = this.getImageUrl(item);
+                            const randomColor:any = this.generateRandomColor();
+    
                             return html`
-                                <div class="image-card">
-                                    <img
-                                        src="${imagePath}"
-                                        alt="${item.name}"
-                                        class="${this.selectedItems.includes(item.id) ? "selected" : ""}"
-                                        @click=${(): void => this.toggleSelection(item)}
-                                    />
+                                <div class="image-card" style="background-color: ${imageUrl ? "transparent" : randomColor};">
+                                    ${imageUrl
+                                        ? html`
+                                              <img
+                                                  src="${imageUrl}"
+                                                  alt="${item.name}"
+                                                  class="${this.selectedItems.includes(item.id) ? "selected" : ""}"
+                                                  @click=${(): void => this.toggleSelection(item)}
+                                              />
+                                          `
+                                        : html`<div class="product-name-overlay" @click=${(): void => this.toggleSelection(item)}>${item.name}</div>`}
                                     <div>${item.name}</div>
                                     <input
                                         type="checkbox"
@@ -237,7 +277,7 @@ export class ImageSelectionModal extends LitElement {
                                         alt="${item.name}"
                                     />
                                     <div>${item.name}</div>
-                                    <!-- <button @click=${(): void => this.toggleSelection(item)}>Remove</button> -->
+                                    <button @click=${(): void => this.toggleSelection(item)}>Remove</button>
                                 </div>
                             `
                         )}
@@ -250,4 +290,5 @@ export class ImageSelectionModal extends LitElement {
             </div>
         `;
     }
+    
 }

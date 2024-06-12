@@ -13,28 +13,21 @@ export class ProductCataloguePage extends LitElement {
     @property({ type: Function })
     public switchPage!: SwitchPageFunction;
 
-    @property({ type: Boolean })
-    public gamesDropdownOpen = false;
     // State to hold the list of order items
     @state()
     private orderItems: OrderItem[] = [];
 
     @property({ type: Number })
-    public selectedCategory?: 1 | 2;
+    public selectedCategory?: 1 | 2 | any;
 
-    @property({ type: Function })
-    public setCategory!: (category: 1 | 2) => void;
-
-    private async handleCategoryClick(categoryId?: 1 | 2): Promise<void> {
-        await this.loadOrderItems(categoryId);
-    }
+    @property({ type: String })
+    public selectedType?: string;
 
     private _productService: ProductService = new ProductService();
 
     @property({ type: Function })
     public setCurrentProductId!: (id: number) => void;
 
-    // Define CSS styles for the component
     public static styles = css`
         :host {
             font-family: "Poppins", sans-serif;
@@ -49,32 +42,32 @@ export class ProductCataloguePage extends LitElement {
             border-radius: 15px;
             position: absolute;
             width: 180px;
+            padding: 20px;
         }
 
         .category-filter h3 {
-            padding: 10px;
+            padding: 10px 0;
+            font-size: 1.2em;
         }
 
         .categories {
             list-style: none;
             padding: 0;
-            margin-bottom: 2em;
+            margin: 0 0 2em 0;
         }
 
         .category-item {
-            position: relative;
-            padding: 5px;
+            padding: 10px 0;
             color: #333;
             cursor: pointer;
             transition: color 0.3s ease;
-        }
-
-        .category-item.all {
-            color: #3f51b5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .category-item.selected {
-            color: #0264cc;
+            color: #3f51b5;
             font-weight: bold;
         }
 
@@ -82,25 +75,6 @@ export class ProductCataloguePage extends LitElement {
             color: #0264cc;
         }
 
-        .dropdown-button {
-            position: absolute;
-            top: 50%;
-            right: 0;
-            transform: translateY(-50%);
-            border: none;
-            background: none;
-            cursor: pointer;
-            font-size: 14px;
-            color: #333;
-            padding: 0 5px;
-            transition: color 0.3s ease;
-        }
-
-        .dropdown-button:hover {
-            color: #3f51b5;
-        }
-
-        /* Product Grid Styles */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(
@@ -108,12 +82,11 @@ export class ProductCataloguePage extends LitElement {
                 minmax(200px, 1fr)
             ); /* Dynamic columns based on available space */
             gap: 2rem; /* Gap between product cards */
-            margin-left: 200px; /* Adjust as necessary for your layout */
+            margin-left: 220px; /* Adjust as necessary for your layout */
             margin-bottom: 10em; /* Bottom margin */
             justify-content: center; /* Center the product grid */
         }
 
-        /* Product Card Styles */
         .product-card {
             display: flex;
             flex-direction: column;
@@ -138,6 +111,34 @@ export class ProductCataloguePage extends LitElement {
             border-radius: 8px; /* Rounded corners */
             cursor: pointer; /* Pointer cursor on hover */
         }
+        .product-image-container {
+    width: 200px; /* Fixed width */
+    height: 200px; /* Fixed height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+}
+
+.product-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product-name-overlay {
+    color: white;
+    font-size: 1.2em;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    border-radius: 8px;
+}
+
 
         .product-card h3 {
             margin: 10px 0; /* Margin around the heading */
@@ -179,86 +180,64 @@ export class ProductCataloguePage extends LitElement {
             border: 2px solid #3f51b5;
         }
 
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            background-color: #f9f9f9;
-            min-width: 160px;
-            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
-            z-index: 1;
+        .type-buttons {
+            display: flex;
+            flex-direction: column;
+            margin-top: 20px;
         }
 
-        .dropdown-content.show {
-            display: block;
-        }
-
-        .dropdown-content li {
-            color: black;
-            padding: 12px 16px;
-            text-decoration: none;
-            display: block;
-        }
-
-        .dropdown-content li:hover {
-            background-color: #f1f1f1;
-        }
-
-        .button_card {
-            font-size: 1em;
-            color: #ffffff;
-            background-color: #3f51b5;
-            padding: 8px 12px;
-            border-radius: 8px;
-            display: inline-block;
-            font-weight: bold;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            border: 2px solid #3f51b5;
-        }
-
-        .dropdown-content li {
-            position: relative;
-            padding: 5px;
-            color: #333;
+        .type-button {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 5px;
             cursor: pointer;
-            transition: color 0.3s ease;
+            transition: background-color 0.3s ease;
         }
 
-        .dropdown-content li.all {
-            color: #3f51b5;
+        .type-button.selected {
+            background-color: #3f51b5;
+            color: #fff;
         }
 
-        .dropdown-content li.selected {
-            color: #0264cc;
-            font-weight: bold;
-        }
-
-        .dropdown-content li:hover {
-            color: #0264cc;
+        .type-button:hover {
+            background-color: #3f51b5;
+            color: #fff;
         }
     `;
 
     protected async firstUpdated(): Promise<void> {
-        await this.loadOrderItems(this.selectedCategory);
-
-        this.shadowRoot?.querySelectorAll(".dropdown-button").forEach((button) => {
-            button.addEventListener("click", this.toggleDropdown.bind(this));
-        });
+        await this.loadOrderItems();
     }
 
-    private toggleDropdown(event: Event): void {
-        const button: HTMLButtonElement = event.currentTarget as HTMLButtonElement;
-        const dropdownContent: HTMLElement = button.nextElementSibling as HTMLElement;
-        dropdownContent.style.display = dropdownContent.style.display === "block" ? "none" : "block";
+    private async loadOrderItems(): Promise<void> {
+        const result: OrderItem[] | undefined = await this._productService.getAll();
+        if (result) {
+            this.orderItems = result;
+        } else {
+            console.error("Failed to fetch order items");
+        }
     }
 
-    // Method to load order items from the service
-    private async loadOrderItems(categoryId?: 1 | 2): Promise<void> {
-        const result: OrderItem[] | undefined = await this._productService.getAll(categoryId);
+    private async applyCategoryFilter(categoryId: number): Promise<void> {
+        const result: OrderItem[] | undefined = await this._productService.getProductsByCategory(categoryId);
         if (result) {
             this.orderItems = result;
             this.selectedCategory = categoryId;
+            this.selectedType = undefined;
         } else {
-            console.error("Failed to fetch order items");
+            console.error("Failed to fetch order items by category");
+        }
+    }
+
+    private async applyTypeFilter(type: string): Promise<void> {
+        const result: OrderItem[] | undefined = await this._productService.getProductsByType(type);
+        if (result) {
+            this.orderItems = result;
+            this.selectedType = type;
+        } else {
+            console.error("Failed to fetch order items by type");
         }
     }
 
@@ -268,73 +247,142 @@ export class ProductCataloguePage extends LitElement {
         this.switchPage(RouterPage.ProductPage);
     }
 
-    // Render method to define the component's HTML structure
     protected render(): TemplateResult {
         return html`
             <div class="category-filter">
                 <h3>Filters</h3>
                 <ul class="categories">
                     <li
-                        class="category-item all ${this.selectedCategory === undefined ? "selected" : ""}"
-                        @click=${(): Promise<void> => this.handleCategoryClick()}
+                        class="category-item ${this.selectedCategory === undefined ? "selected" : ""}"
+                        @click=${(): Promise<void> => this.loadOrderItems()}
                     >
-                        All <button class="dropdown-button">▼</button>
+                        All
                     </li>
                     <li
-                        class="category-item games ${this.selectedCategory === 1 ? "selected" : ""}"
-                        @click=${(): Promise<void> => this.handleCategoryClick(1)}
+                        class="category-item ${this.selectedCategory === 1 ? "selected" : ""}"
+                        @click=${(): Promise<void> => this.applyCategoryFilter(1)}
                     >
-                        Games <button class="dropdown-button">▼</button>
-                        <ul class="dropdown-content">
-                            <li>Adventure</li>
-                            <li>Action</li>
-                            <li>Horror</li>
-                        </ul>
+                        Games
                     </li>
                     <li
                         class="category-item ${this.selectedCategory === 2 ? "selected" : ""}"
-                        @click=${(): Promise<void> => this.handleCategoryClick(2)}
+                        @click=${(): Promise<void> => this.applyCategoryFilter(2)}
                     >
-                        Merchandise <button class="dropdown-button">▼</button>
-                        <ul class="dropdown-content">
-                            <li>Shirts</li>
-                            <li>Sweatshirts</li>
-                            <li>Hats</li>
-                            <li>Pants</li>
-                            <li>Shoes</li>
-                        </ul>
+                        Merchandise
                     </li>
                 </ul>
-            </div>
-
-            <div class="product-grid">
-                ${this.orderItems.map(
-                    (item) => html`
-                        <div
-                            @click="${(): void => {
-                                this.handleProductClick(item.id);
-                            }}"
-                            onC
-                            class="product-card"
-                        >
-                            <img class="product-image" src="${this.getImageUrl(item)}" alt="${item.name}" />
-                            <h3>${item.name}</h3>
-                            <p>${item.description}</p>
-                            <p><strong>€${item.price}</strong></p>
+                ${this.selectedCategory === 1
+                    ? html`
+                        <div class="type-buttons">
+                            <button
+                                class="type-button ${this.selectedType === "Adventure" ? "selected" : ""}"
+                                @click=${(): Promise<void> => this.applyTypeFilter("Adventure")}
+                            >
+                                Adventure
+                            </button>
+                            <button
+                                class="type-button ${this.selectedType === "Steam" ? "selected" : ""}"
+                                @click=${(): Promise<void> => this.applyTypeFilter("Steam")}
+                            >
+                                Steam
+                            </button>
+                            <button
+                                class="type-button ${this.selectedType === "Online" ? "selected" : ""}"
+                                @click=${(): Promise<void> => this.applyTypeFilter("Online")}
+                            >
+                                Online
+                            </button>
                         </div>
                     `
+                    : ""}
+                ${this.selectedCategory === 2
+                    ? html`
+                        <div class="type-buttons">
+                            <button
+                                class="type-button ${this.selectedType === "Shirts" ? "selected" : ""}"
+                                @click=${(): Promise<void> => this.applyTypeFilter("Shirts")}
+                            >
+                                Shirts
+                            </button>
+                            <button
+                                class="type-button ${this.selectedType === "Sweatshirts" ? "selected" : ""}"
+                                @click=${(): Promise<void> => this.applyTypeFilter("Sweatshirts")}
+                            >
+                                Sweatshirts
+                            </button>
+                            <button
+                                class="type-button ${this.selectedType === "Hats" ? "selected" : ""}"
+                                @click=${(): Promise<void> => this.applyTypeFilter("Hats")}
+                            >
+                                Hats
+                            </button>
+                            <button
+                                class="type-button ${this.selectedType === "Pants" ? "selected" : ""}"
+                                @click=${(): Promise<void> => this.applyTypeFilter("Pants")}
+                            >
+                                Pants
+                            </button>
+                            <button
+                                class="type-button ${this.selectedType === "Shoes" ? "selected" : ""}"
+                                @click=${(): Promise<void> => this.applyTypeFilter("Shoes")}
+                            >
+                                Shoes
+                            </button>
+                        </div>
+                    `
+                    : ""}
+            </div>
+    
+            <div class="product-grid">
+                ${this.orderItems.map(
+                    (item) => {
+                        const imageUrl: string
+                        = this.getImageUrl(item);
+                        const randomColor: string
+                        = this.generateRandomColor();
+                        return html`
+                            <div
+                                @click="${(): void => {
+                                    this.handleProductClick(item.id);
+                                }}"
+                                class="product-card"
+                            >
+                                <div 
+                                    class="product-image-container" 
+                                    style="background-color: ${imageUrl ? "transparent" : randomColor};">
+                                    ${imageUrl 
+                                        ? html`<img src="${imageUrl}" alt="${item.name}" />` 
+                                        : html`<div class="product-name-overlay">${item.name}</div>`}
+                                </div>
+                                <h3>${item.name}</h3>
+                                <p>${item.description}</p>
+                                <p><strong>€${item.price}</strong></p>
+                            </div>
+                        `;
+                    }
                 )}
             </div>
         `;
     }
+    
 
+    private generateRandomColor(): string {
+        const letters:any = "0123456789ABCDEF";
+        let color:any = "#";
+        for (let i:number = 0; i < 6; i++) {
+            color += letters[Math.floor(Math.random() * 16)];
+        }
+        return color;
+    }
+    
     private getImageUrl(item: OrderItem): string {
         if (item.external_product_image_url) {
             return item.external_product_image_url;
         } else if (item.imagePath) {
             return `../../public/${item.imagePath}`;
         } else {
-            return "../../public/assets/productPhotos/default.png";
+            return ""; // Indicate that a background color should be used
         }
     }
+    
 }

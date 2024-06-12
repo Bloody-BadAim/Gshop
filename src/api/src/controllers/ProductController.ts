@@ -22,30 +22,70 @@ export class ProductController {
      * @param res {Response} - The response object.
      * @returns {Promise<void>}
      */
-    public async fetchAllProducts(req: Request, res: Response, categoryId?: "1" | "2"): Promise<void> {
+    public async fetchAllProducts(req: Request, res: Response): Promise<void> {
         let connection: any = null;
 
         try {
             connection = await getConnection();
-            let fetchAllSql: string =
-                "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id";
+            const fetchAllSql: string = "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id";
+            const products: any = await queryDatabase(connection, fetchAllSql);
 
-            if (categoryId) {
-                if (parseInt(categoryId) === 1 || parseInt(categoryId) === 2) {
-                    fetchAllSql += " WHERE p.categoryId = ?";
-                }
-            }
-
-            const products: any = await queryDatabase(
-                connection,
-                fetchAllSql,
-                categoryId ? [categoryId] : []
-            );
-
-            res.status(200).json(products);
-        } catch (error) {
-            console.error("Failed to fetch products:", error);
+            res.json(products);
+        } catch (error: any) {
+            console.error("Failed to fetch products:", error.message, error.stack);
             res.status(500).send("Failed to fetch products.");
+        } finally {
+            if (connection) {
+                await connection.release();
+            }
+        }
+    }
+
+    /**
+     * Fetches products by category from the database.
+     * @param req {Request} - The request object.
+     * @param res {Response} - The response object.
+     * @returns {Promise<void>}
+     */
+    public async fetchProductsByCategory(req: Request, res: Response): Promise<void> {
+        let connection: any = null;
+        const { categoryId } = req.query;
+
+        try {
+            connection = await getConnection();
+            const fetchByCategorySql: string = "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id WHERE p.categoryId = ?";
+            const products: any = await queryDatabase(connection, fetchByCategorySql, [Number(categoryId)]);
+
+            res.json(products);
+        } catch (error: any) {
+            console.error("Failed to fetch products by category:", error.message, error.stack);
+            res.status(500).send("Failed to fetch products by category.");
+        } finally {
+            if (connection) {
+                await connection.release();
+            }
+        }
+    }
+
+    /**
+     * Fetches products by type from the database.
+     * @param req {Request} - The request object.
+     * @param res {Response} - The response object.
+     * @returns {Promise<void>}
+     */
+    public async fetchProductsByType(req: Request, res: Response): Promise<void> {
+        let connection: any = null;
+        const { type } = req.query;
+
+        try {
+            connection = await getConnection();
+            const fetchByTypeSql: string = "SELECT p.*, c.name as categoryName FROM product p JOIN category c ON p.categoryId = c.id WHERE p.type = ?";
+            const products: any = await queryDatabase(connection, fetchByTypeSql, [type]);
+
+            res.json(products);
+        } catch (error: any) {
+            console.error("Failed to fetch products by type:", error.message, error.stack);
+            res.status(500).send("Failed to fetch products by type.");
         } finally {
             if (connection) {
                 await connection.release();
@@ -130,16 +170,26 @@ export class ProductController {
             imagePath,
             external_product_image_url,
         }: ProductFormResult = req.body;
-
+    
         let connection: any = null;
         try {
             connection = await getConnection();
             await connection.beginTransaction();
-
-            // Set default image path if not provided
-            const defaultImagePath: any = imagePath || "assets/productPhotos/default.png";
-            const defaultExternalImageUrl: any = external_product_image_url || "";
-
+    
+            // Check if a product with the same name and category already exists
+            const checkDuplicateSql: string = "SELECT COUNT(*) as count FROM product WHERE name = ? AND categoryId = ?";
+            const [duplicateCheckResult]: any = await connection.execute(checkDuplicateSql, [name, categoryId]);
+    
+            if (duplicateCheckResult[0].count > 0) {
+                await connection.rollback();
+                res.status(409).json({ message: "Product with the same name and category already exists." });
+                return;
+            }
+    
+            // Use provided image path or external URL, or leave them as null
+            const finalImagePath: any = imagePath || null;
+            const finalExternalImageUrl: any = external_product_image_url || null;
+    
             const productInsertSql: string =
                 "INSERT INTO product (name, description, price, categoryId, learn, type, imagePath, external_product_image_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
             const [productInsertResult]: any = await connection.execute(productInsertSql, [
@@ -149,11 +199,11 @@ export class ProductController {
                 categoryId,
                 learn,
                 type,
-                defaultImagePath,
-                defaultExternalImageUrl,
+                finalImagePath,
+                finalExternalImageUrl,
             ]);
             const productId: number = productInsertResult.insertId;
-
+    
             await connection.commit();
             res.status(201).json({ message: "Product added successfully", productId });
         } catch (error) {
@@ -168,7 +218,8 @@ export class ProductController {
             }
         }
     }
-
+    
+    
     public async updateProductDetails(req: Request, res: Response): Promise<void> {
         const { id, name, description, price, categoryId, learn, type } = req.body;
         const parameters: any[] = [
