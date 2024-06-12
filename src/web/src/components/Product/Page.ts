@@ -1,5 +1,5 @@
 import { LitElement, html, css, TemplateResult } from "lit";
-import { customElement, property,query } from "lit/decorators.js";
+import { customElement, property, query } from "lit/decorators.js";
 import { ProductService } from "../../services/ProductService";
 import { CartService } from "../../services/CartService";
 import { OrderItem } from "@shared/types";
@@ -29,6 +29,7 @@ export class ProductPage extends LitElement {
 
     @property({ type: String })
     private productType: string = "";
+
     @property({ type: Boolean })
     private showModal: boolean = false;
 
@@ -37,7 +38,6 @@ export class ProductPage extends LitElement {
 
     @query("#modal")
     private modal!: HTMLDivElement;
-
     @property({ type: String })
     private learn: string = "";
 
@@ -117,6 +117,7 @@ export class ProductPage extends LitElement {
             padding: 1rem 1rem 1rem 0;
         }
 
+        
         .main-image {
     flex: 1;
     max-width: 400px;
@@ -126,13 +127,11 @@ export class ProductPage extends LitElement {
     background-size: cover;
     background-position: center;
 }
-
-.main-image img {
-    width: 100%;
-    border-radius: 5px;
-}
-
-.product-name-overlay {
+        .main-image img {
+            width: 100%;
+            border-radius: 5px;
+        }
+        .product-name-overlay {
     color: white;
     font-size: 1.5em;
     text-align: center;
@@ -140,7 +139,6 @@ export class ProductPage extends LitElement {
     padding: 10px;
     border-radius: 10px;
 }
-
         .details-container {
             flex: 2;
             display: flex;
@@ -307,6 +305,7 @@ export class ProductPage extends LitElement {
             margin-right: 0.5rem;
             fill: currentColor;
         }
+
         .modal {
             display: none;
             position: fixed;
@@ -349,7 +348,6 @@ export class ProductPage extends LitElement {
         .show {
             display: block;
         }
-
         .learn-label {
             background-color: #f0f8ff;
             border: 1px solid #d1e7dd;
@@ -400,15 +398,15 @@ export class ProductPage extends LitElement {
     protected render(): TemplateResult {
         const imageUrl: string = this.imageUrl;
         const randomColor: string = this.generateRandomColor();
-    
         return html`
             <div>
-                <div class="breadcrumb">
-                    ${this.isLoading
-                        ? html`<span class="loading">Loading...</span>`
-                        : this.renderBreadcrumb()}
-                </div>
-                <div class="product-container">
+                <div>
+                    <div class="breadcrumb">
+                        ${this.isLoading
+                            ? html`<span class="loading">Loading...</span>`
+                            : this.renderBreadcrumb()}
+                    </div>
+                    <div class="product-container">
                     <div
                         class="main-image"
                         style="background-color: ${imageUrl ? "transparent" : randomColor};"
@@ -416,56 +414,56 @@ export class ProductPage extends LitElement {
                         ${imageUrl
                             ? html`<img src=${imageUrl} alt="Main Image" />`
                             : html`<div class="product-name-overlay">${this.title}</div>`}
-                    </div>
-                    <div class="details-container">
-                        <h1>${this.title}</h1>
-                        <div class="price">€${this.price.toFixed(2)}</div>
-                        ${this.learn
+                        </div>
+                        <div class="details-container">
+                            <h1>${this.title}</h1>
+                            <div class="price">€${this.price.toFixed(2)}</div>
+                            ${this.learn
                                 ? html`<div class="learn-label">What do I learn? ${this.learn}</div>`
                                 : ""}
-                        <p>${this.description}</p>
-                        <div id="order-container">
-                            <div class="quantity-container">
-                                <button @click="${this.decreaseQuantity}">-</button>
-                                <input id="quantity" type="number" value="1" min="1" />
-                                <button @click="${this.increaseQuantity}">+</button>
+                            <p>${this.description}</p>
+                            <div id="order-container">
+                                <div class="quantity-container">
+                                    <button @click="${this.decreaseQuantity}">-</button>
+                                    <input id="quantity" type="number" value="1" min="1" />
+                                    <button @click="${this.increaseQuantity}">+</button>
+                                </div>
+                                <button @click="${this.addToCart}" class="button">Add to Cart</button>
                             </div>
-                            <button @click="${this.addToCart}" class="button">Add to Cart</button>
                         </div>
                     </div>
-                </div>
-                ${this.productType === "Games"
-                    ? html`<div id="demo-container">
-                          <a
-                              href=${this.demoLink}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              id="demo-button"
-                              ?disabled=${!this.demoLink}
-                              class=${this.demoLink ? "" : "disabled"}
-                          >
-                              <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  fill="none"
-                                  viewBox="0 0 24 24"
-                                  stroke-width="1.5"
-                                  stroke="currentColor"
-                                  class="w-4 h-4"
+                    ${this.productType === "Games"
+                        ? html` <div id="demo-container">
+                              <a
+                                  href=${this.demoLink}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  id="demo-button"
+                                  ?disabled=${!this.demoLink}
+                                  class=${this.demoLink ? "" : "disabled"}
                               >
-                                  <path
-                                      stroke-linecap="round"
-                                      stroke-linejoin="round"
-                                      d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"
-                                  />
-                              </svg>
-                              Play demo
-                          </a>
-                      </div>`
-                    : html``}
-    
-                <div class="description-container">
-                    <h2>Product Details</h2>
-                    <p>${this.description}</p>
+                                  <svg
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      fill="none"
+                                      viewBox="0 0 24 24"
+                                      stroke-width="1.5"
+                                      stroke="currentColor"
+                                      class="w-4 h-4"
+                                  >
+                                      <path
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"
+                                      />
+                                  </svg>
+                                  Play demo
+                              </a>
+                          </div>`
+                        : html``}
+
+                    <div class="description-container">
+                        <h2>Product Details</h2>
+                        <p>${this.description}</p>
                     </div>
                 </div>
             </div>
@@ -477,7 +475,6 @@ export class ProductPage extends LitElement {
             </div>
         `;
     }
-    
 
     private decreaseQuantity(): void {
         const input: HTMLInputElement | null | undefined =
@@ -494,7 +491,17 @@ export class ProductPage extends LitElement {
             input.valueAsNumber += 1;
         }
     }
-    
+
+    private addToCart(): void {
+        const input: HTMLInputElement | null | undefined = this.shadowRoot?.querySelector("#quantity");
+        if (input) {
+            const quantity: number = input.valueAsNumber;
+            CartService.addItemToCart(this.currentProductId.toString(), quantity);
+            this.modalMessage = `Added "${this.title}" with quantity ${quantity} to cart.`;
+            this.showModal = true;
+            this.displayModal();
+        }
+    }
 
     private displayModal(): void {
         const modal: HTMLDivElement | null = this.shadowRoot?.getElementById("myModal") as HTMLDivElement;
@@ -518,30 +525,17 @@ export class ProductPage extends LitElement {
         } else if (item.imagePath) {
             return `../../public/${item.imagePath}`;
         } else {
-            return ""; // Indicate that a background color should be used
+            return "../../public/assets/productPhotos/default.png";
         }
     }
 
-  private generateRandomColor(): string {
-        const letters:any = "0123456789ABCDEF";
-        let color:any = "#";
-        for (let i:number = 0; i < 6; i++) {
-            color += letters[Math.floor(Math.random() * 16)];
-        }
-        return color;
+    private generateRandomColor(): string {
+          const letters:any = "0123456789ABCDEF";
+          let color:any = "#";
+          for (let i:number = 0; i < 6; i++) {
+              color += letters[Math.floor(Math.random() * 16)];
+          }
+          return color;
+      }
+      
     }
-    
-
-    private addToCart(): void {
-        console.log("ADD TO CART");
-        const input: HTMLInputElement | null | undefined = this.shadowRoot?.querySelector("#quantity");
-        console.log(input);
-        if (input) {
-            const quantity: number = input.valueAsNumber;
-            CartService.addItemToCart(this.currentProductId.toString(), quantity);
-            console.log(`Added product ${this.currentProductId} with quantity ${quantity} to cart.`);
-        }
-
-        console.log(CartService.getCartItems());
-    }
-}
