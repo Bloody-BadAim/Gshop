@@ -519,7 +519,7 @@ export class ProductPage extends LitElement {
         } else if (item.imagePath) {
             return `../../public/${item.imagePath}`;
         } else {
-            return "../../public/assets/productPhotos/default.png";
+            return "";
         }
     }
 

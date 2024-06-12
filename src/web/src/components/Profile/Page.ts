@@ -210,15 +210,8 @@ export class ProfilePage extends LitElement {
 
     protected render(): TemplateResult {
         return html`
-            <div class="navlinks">
-                <a href="./" id="navlink">Home</a> <ion-icon name="chevron-forward-outline"></ion-icon>Profile
-            </div>
-            <h1 class="heading">
-                <img src="/assets/img/profile-logo.png" alt="Profile" class="profile-image" />
-                Profile
-            </h1>
             <div class="profile-container">
-                <h2>Gegevens</h2>
+                <h2>Account details</h2>
                 <div class="form-group">
                     <label for="name">Name:</label>
                     <input type="text" id="name" .value=${this.name} @input=${this.updateName} />

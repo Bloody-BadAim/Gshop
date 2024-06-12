@@ -1212,15 +1212,6 @@ export class Root extends LitElement {
                 <div class="item-container">
                     <h1>Top Selling Games</h1>
                     <div class="order-items">${orderItems}</div>
-                    <button
-                        @click=${(): void => {
-                            this.setCategory(1);
-                            console.log(this.selectedCategory);
-                            this.switchPage(RouterPage.ProductCataloguePage);
-                        }}
-                    >
-                        View all
-                    </button>
                 </div>
                 <div class="item-container">
                     <h1>Top Selling Merchandise</h1>
