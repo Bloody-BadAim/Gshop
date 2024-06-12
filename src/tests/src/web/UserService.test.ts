@@ -16,10 +16,8 @@ const tokenService: TokenService = new TokenService();
 
 describe("User service", () => {
     beforeEach(() => {
-        // Enable mocking fetch for these tests
         fetchMock.enableMocks();
 
-        // Every test should start with cleared mocks
         fetchMock.resetMocks();
         vi.clearAllMocks();
     });

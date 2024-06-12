@@ -12,16 +12,16 @@ describe("API endpoints", () => {
   });
 
   it("should return a 200 status for root endpoint", async () => {
-    // Arrange
+    //  Act /Arrange
     const res = await request(app).get("/");
 
-    // Act / Assert
+    // Assert
     expect(res.status).toEqual(200);
     expect(res.text).toEqual("Hello, this is a simple webshop API.");
   });
 
   it("should return a 400 for an invalid login", async () => {
-    // Arrange
+    //  Act /Arrange
     (getConnection as vi.Mock).mockResolvedValueOnce({
       release: vi.fn(),
     });
@@ -33,7 +33,7 @@ describe("API endpoints", () => {
       .set("Content-Type", "application/json")
       .set("Accept", "application/json");
 
-    // Act / Assert
+    //Assert
     expect(res.status).toEqual(400);
     expect(res.body.message).toEqual("User not found");
   });

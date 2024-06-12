@@ -18,6 +18,7 @@ import { MerchItem } from "@shared/types/merchItem";
 
 @customElement("webshop-root")
 export class Root extends LitElement {
+    [x: string]: any;
     public static styles = css`
         .service {
             background-color: rgb(54, 62, 152);
@@ -134,7 +135,7 @@ export class Root extends LitElement {
             display: flex;
         }
 
-        .home-section {
+        .button-container {
             display: flex;
             justify-content: center;
             margin: 20px 0;
@@ -153,12 +154,22 @@ export class Root extends LitElement {
             align-items: center;
             text-align: center;
             padding: 20px;
-            width: 100%;
+            width: 95%;
         }
 
         .home-section p {
             font-weight: bold;
             letter-spacing: 1px;
+        }
+
+        main {
+            padding: 10px;
+        }
+
+        .copyright {
+            background-color: #ecae20;
+            padding: 10px;
+            text-align: center;
         }
 
         .items-container {
@@ -169,28 +180,10 @@ export class Root extends LitElement {
             margin: 20px 0;
         }
 
-        .item-container {
+        nav {
             display: flex;
-            flex-direction: column;
             align-items: center;
-            margin: 20px 0;
-        }
-
-        .order-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin: 20px;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            background-color: white;
-            max-width: 300px;
-            width: 100%;
-        }
-
-        .order-item:hover {
-            transform: scale(1.1); /* Scale effect on hover */
+            gap: 10px;
         }
 
         nav .logo img {
@@ -385,8 +378,7 @@ export class Root extends LitElement {
         .slideshow {
             position: absolute;
             top: 0;
-
-            width: 100%;
+            width: 90%;
             height: 100%;
             transform: translateX(-50%);
         }
@@ -691,46 +683,13 @@ export class Root extends LitElement {
     private isModalOpen: boolean = false;
 
     @state()
-    private _merchItems: MerchItem[] = [
-        {
-            id: 5,
-            name: "Luca hat",
-
-            price: 5.5,
-            categoryId: 2,
-        },
-        {
-            id: 6,
-            name: "Luca shirt",
-
-            price: 12,
-            categoryId: 2,
-        },
-        {
-            id: 7,
-            name: "Fitted Joggers",
-
-            price: 35.5,
-            categoryId: 2,
-        },
-        {
-            id: 8,
-            name: "Oversized hoodie",
-
-            price: 65.0,
-            categoryId: 2,
-        },
-    ];
+    private _currentPage: RouterPage = RouterPage.ProductCataloguePage;
 
     @state()
     private _isLoggedIn: boolean = false;
 
     @state()
-    private _orderItems: OrderItem[] = [];
-
-    @state()
     private activePage: RouterPage = RouterPage.Home; // Standaard startpagina is Home
-
     @state()
     public _cartItemsCount: number = 0;
 
@@ -738,13 +697,7 @@ export class Root extends LitElement {
     public _currentProductId: number = 3;
 
     @state()
-    private _isAdmin: boolean = false;
-
-    @state()
     private _selectedImageIds: number[] = [];
-
-    @state()
-    private isModalOpen: boolean = false;
 
     public setCurrentProductId(id: number): void {
         this._currentProductId = id;
@@ -786,9 +739,6 @@ export class Root extends LitElement {
         }
     }
 
-    /**
-     * Load cart items from session storage
-     */
     private loadCartFromSession(): void {
         const cart: string | null = sessionStorage.getItem("cart");
         if (cart) {
@@ -798,9 +748,6 @@ export class Root extends LitElement {
         }
     }
 
-    /**
-     * Save cart items to session storage
-     */
     private saveCartToSession(cart: OrderItem[]): void {
         sessionStorage.setItem("cart", JSON.stringify(cart));
         this._cartItemsCount = cart.length;
@@ -870,12 +817,8 @@ export class Root extends LitElement {
         this.saveCartToSession(cartItems);
     }
 
-    /**
-     * Renders the components
-     */
-
     private renderContent(): TemplateResult {
-        switch (this.activePage) { 
+        switch (this.activePage) {
             case RouterPage.Login:
                 return this.renderLogin();
             case RouterPage.Register:
@@ -936,11 +879,10 @@ export class Root extends LitElement {
     private renderRegister(): TemplateResult {
         return html`<register-page .switchPage="${this.switchPage.bind(this)}"></register-page>`;
     }
-
-    /**
+      /**
      * Renders the home page, which contains a list of all order items.
      */
-    protected renderBreadcrumb(): TemplateResult {
+      protected renderBreadcrumb(): TemplateResult {
         const breadcrumbPages: { page: RouterPage, label: string }[] = [
             { page: RouterPage.Home, label: "Home" },
             { page: RouterPage.ProductPage, label: "Product" },
@@ -956,7 +898,7 @@ export class Root extends LitElement {
         // Filter de pagina's die voor de actieve pagina komen en alleen de huidige pagina toevoegen
         const breadcrumbItems: TemplateResult[] = breadcrumbPages.slice(0, activePageIndex + 1).map(({ page, label }, index) => {
             // Voeg een separator toe tussen de items, behalve voor het laatste item
-            const separator: TemplateResult = index > 0 ? html` <span class="separator">></span> ` : nothing;
+            const separator: any = index > 0 ? html` <span class="separator">></span> ` : nothing;
             // Maak de link
             return html`${separator}<a href="#" @click=${(): void => this.switchPage(page)}>${label}</a>`;
         });
@@ -967,22 +909,27 @@ export class Root extends LitElement {
             </nav>
         `;
     }
-    
+
     protected render(): TemplateResult {
         return html`
             <header>
                 <div class="wrapper">
                     <nav class="navbar">
-                        <div class="navbar-logo">
+                    <div
+                            class="navbar-logo"
+                            @click=${(): void => {
+                                this._currentPage = RouterPage.Home;
+                            }}
+                        >
                             <a href="#">
                                 <img src="/assets/img/logo.png" alt="Logo" class="logo" />
                             </a>
                         </div>
-                        <div class="breadcrumb">
+                        <!-- <div class="breadcrumb">
                             ${this.isLoading
                                 ? html`<span class="loading">Loading...</span>`
                                 : this.renderBreadcrumb()}
-                        </div>
+                        </div> -->
                         <div class="navigation">
                             <form
                                 class="nav-search"
@@ -992,7 +939,6 @@ export class Root extends LitElement {
                             >
                                 <input type="text" placeholder="Search for products.." class="search-bar" />
                             </form>
-
                             <ul class="navbar-links">
                                 <a
                                     href="#"

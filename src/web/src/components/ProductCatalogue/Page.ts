@@ -257,9 +257,6 @@ export class ProductCataloguePage extends LitElement {
         }
     }
 
-    private async handleCategoryClick(categoryId?: 1 | 2): Promise<void> {
-        await this.loadOrderItems(categoryId);
-    }
 
     private handleProductClick(id: number): void {
         console.log(id);
