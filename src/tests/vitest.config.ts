@@ -2,7 +2,7 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
     test: {
-        root: "./", // Set the root to the current directory
+        root: "./",
         setupFiles: [
             "./src/setup.ts" 
         ],

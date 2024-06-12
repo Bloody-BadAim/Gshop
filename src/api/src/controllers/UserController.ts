@@ -9,6 +9,7 @@ import { UserHelloResponse } from "@shared/responses/UserHelloResponse";
 import { getErrorMessage } from "../utils/errorUtiles";
 
 export class UserController {
+     public name: string | undefined;
     public async register(req: Request, res: Response): Promise<void> {
         const formModel: UserRegisterFormModel = req.body as UserRegisterFormModel;
 
@@ -39,42 +40,42 @@ export class UserController {
 
     public async login(req: Request, res: Response): Promise<void> {
         const formModel: UserLoginFormModel = req.body as UserLoginFormModel;
-
+    
         console.log("Received login request with formModel:", formModel); // Log formModel for debugging
-
+    
         if (!formModel.email || !formModel.password) {
             res.status(400).json({ message: "Email and password are required." });
             return;
         }
-
+    
         let connection: any = null;
         try {
             connection = await getConnection();
             const userResult: UserData[] = await queryDatabase<UserData[]>(connection, "SELECT * FROM user WHERE email = ?", [formModel.email]);
-
+    
             console.log("User result from database:", userResult); // Log the userResult for debugging
-
+    
             if (userResult.length === 0) {
                 res.status(400).json({ message: "User not found" });
                 return;
             }
-
+    
             const user: UserData = userResult[0];
             const passwordMatch: boolean = bcrypt.compareSync(formModel.password, user.password);
-
+    
             console.log("Password match result:", passwordMatch); // Log the password comparison result
-
+    
             if (!passwordMatch) {
                 res.status(400).json({ message: "Incorrect password" });
                 return;
             }
-
+    
             const payload: CustomJwtPayload = { userId: user.id };
-            const token: string = jwt.sign(payload, process.env.JWT_SECRET_KEY, { expiresIn: "1h" });
-
+            const token: string = jwt.sign(payload, process.env.JWT_SECRET_KEY , { expiresIn: "1h" });
+    
             res.json({ token });
         } catch (error) {
-            console.error("Failed to login user:", getErrorMessage(error), error); // Add error logging
+            console.error("Failed to login user:", getErrorMessage(error));
             res.status(500).json({ message: "Internal server error", error: getErrorMessage(error) });
         } finally {
             if (connection) {
@@ -82,6 +83,7 @@ export class UserController {
             }
         }
     }
+    
 
     public async hello(req: Request, res: Response): Promise<void> {
         console.log("User data in request:", req.user);
@@ -123,6 +125,155 @@ export class UserController {
             }
         }
     }
+
+    
+    public async updateUserData(req: Request, res: Response): Promise<void> {
+        const authHeader: string | undefined = req.headers["authorization"];
+        const token: string | undefined = authHeader && authHeader.split(" ")[1];
+
+        if (!token) {
+            console.log("No token provided");
+            res.status(401).send("Unauthorized");
+            return;
+        }
+        console.log("Retrieved token:", token);
+
+        let connection: any = null;
+        try {
+            const decodedToken: CustomJwtPayload = jwt.verify(token, process.env.JWT_SECRET_KEY) as CustomJwtPayload;
+            const userId: number = decodedToken.userId;
+            console.log("Decoded token:", decodedToken);
+
+            const { name, email } = req.body;
+            if (!name || !email) {
+                res.status(400).send("Bad Request: Missing required fields");
+                return;
+            }
+            console.log("Request body:", { name, email });
+
+            try {
+                connection = await getConnection();
+                console.log("Database connection established");
+
+                const updateUserDataQuery: any = `
+                    UPDATE user SET name = ?, email = ? WHERE id = ?
+                `;
+                console.log("Executing query:", updateUserDataQuery, [name, email, userId]);
+                //  await queryDatabase(connection, updateUserDataQuery, [name, email,userId]);
+                 await connection.execute(updateUserDataQuery, [name, email,userId]);
+                
+
+                res.status(200).json({ message: "User data updated successfully" });
+            } catch (dbError) {
+                console.error("Database error:", getErrorMessage(dbError));
+                res.status(500).json({ message: "Internal server error", error: getErrorMessage(dbError) });
+                console.log("ndsjcbj:"+ name,email,userId);
+            } finally {
+                if (connection) {
+                    await connection.release();
+                    console.log("Database connection released");
+                }
+            }
+        } catch (jwtError) {
+            console.error("JWT error:", getErrorMessage(jwtError));
+            res.status(406).json({ message: "Internal server error", error: getErrorMessage(jwtError) });
+        }
+    }
+        
+    public async deleteUser(req: Request, res: Response): Promise<void> {
+        const authHeader: string | undefined = req.headers["authorization"];
+        const token: string | undefined = authHeader && authHeader.split(" ")[1];
+
+        if (!token) {
+            console.log("No token provided");
+            res.status(401).send("Unauthorized");
+            return;
+        }
+        console.log("Retrieved token:", token);
+
+        let connection: any = null;
+        try {
+            const decodedToken: CustomJwtPayload = jwt.verify(token, process.env.JWT_SECRET_KEY) as CustomJwtPayload;
+            const userId: number = decodedToken.userId;
+            console.log("Decoded token:", decodedToken);
+
+            try {
+                connection = await getConnection();
+                console.log("Database connection established");
+
+                const deleteUserQuery: string = `
+                    DELETE FROM user WHERE id = ?
+                `;
+                console.log("Executing query:", deleteUserQuery, [userId]);
+                await connection.execute(deleteUserQuery, [userId]);
+
+                res.status(200).json({ message: "User deleted successfully" });
+            } catch (dbError) {
+                console.error("Database error:", getErrorMessage(dbError));
+                res.status(500).json({ message: "Internal server error", error: getErrorMessage(dbError) });
+            } finally {
+                if (connection) {
+                    await connection.release();
+                    console.log("Database connection released");
+                }
+            }
+        } catch (jwtError) {
+            console.error("JWT error:", getErrorMessage(jwtError));
+            res.status(406).json({ message: "Internal server error", error: getErrorMessage(jwtError) });
+        }
+    }
+ 
+     
+    
+
+
+    public async getUserData( 
+        req: Request,
+        res: Response,
+    ): Promise<void> {
+        const authHeader: string | undefined = req.headers["authorization"];
+        const token: string | undefined = authHeader && authHeader.split(" ")[1];
+    
+        if (!token) {
+            console.log("No token provided");
+            res.status(401).send("Unauthorized");
+            return;
+        }
+        console.log("Retrieved token:", token);
+    
+        try {
+            const decodedToken: CustomJwtPayload = jwt.verify(token, process.env.JWT_SECRET_KEY) as CustomJwtPayload;
+            const userId: number = decodedToken.userId;
+    
+
+     
+
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+            
+            const getUserDataQuery: string = `
+            SELECT name, email,authorizationLevel
+            FROM user WHERE id = ?
+            `;
+            const UserData: any[] = await queryDatabase<any[]>(connection, getUserDataQuery, [userId]);
+            console.log("data is sorted", UserData);
+
+            
+
+           
+
+            res.json(UserData);
+        }  finally {
+            if (connection) {
+                await connection.release();
+            }
+        }
+    }catch (error) {
+            console.error("Failed to fetch user data:", getErrorMessage(error));
+            res.status(500).json({ message: "Internal server error", error: getErrorMessage(error) });
+        }
+}
 
     // eslint-disable-next-line @typescript-eslint/require-await
     public async logout(_: Request, res: Response): Promise<void> {

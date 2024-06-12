@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/typedef */
 import request from "supertest";
-import { expect, it, describe, beforeEach, vi } from "vitest";
+import { expect, it, describe, beforeEach, vi, Mock } from "vitest";
 import app from "../../../api/src/index";
 import { getConnection, queryDatabase } from "../../../api/src/services/databaseService";
 
@@ -10,6 +10,22 @@ describe("API endpoints", () => {
     beforeEach(() => {
         process.env.JWT_SECRET_KEY = "test";
     });
+
+    it("should return a 200 status for root endpoint", async () => {
+        //  Act /Arrange
+        const res = await request(app).get("/");
+
+        // Assert
+        expect(res.status).toEqual(200);
+        expect(res.text).toEqual("Hello, this is a simple webshop API.");
+    });
+
+  it("should return a 400 for an invalid login", async () => {
+    //  Act /Arrange
+    (getConnection as Mock).mockResolvedValueOnce({
+      release: vi.fn(),
+    });
+    (queryDatabase as Mock).mockResolvedValueOnce([]);
 
     it("should return a 200 status for root endpoint", async () => {
         //  Act /Arrange

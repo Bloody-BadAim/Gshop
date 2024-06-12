@@ -113,4 +113,70 @@ export class UserService {
 
         return true;
     }
+
+    public async getUserData(): Promise<UserHelloResponse | undefined> {
+        const token: string | undefined = this._tokenService.getToken();
+
+        if (!token) {
+            console.error("Token is not available");
+            return undefined;
+        }
+
+        console.log("Retrieved token:", token);
+
+        const response: Response = await fetch(`${viteConfiguration.API_URL}user`, {
+            method: "GET",
+            headers: { ...headers, Authorization: `Bearer ${token}` },
+        });
+
+        if (!response.ok) {
+            console.error(response);
+            return undefined;
+        }
+
+        return (await response.json()) as UserHelloResponse;
+    }
+
+    public async updateUserData(userData: { name: string; email: string }): Promise<boolean> {
+        const token: string | undefined = this._tokenService.getToken();
+
+        if (!token) {
+            console.error("Token is not available");
+            return false;
+        }
+
+        const response: Response = await fetch(`${viteConfiguration.API_URL}user/update`, {
+            method: "PUT",
+            headers: { ...headers, Authorization: `Bearer ${token}` },
+            body: JSON.stringify(userData),
+        });
+
+        if (!response.ok) {
+            console.error("Update request failed:", response);
+            return false;
+        }
+
+        return true;
+    }
+
+    public async deleteUser(): Promise<boolean> {
+        const token: string | undefined = this._tokenService.getToken();
+
+        if (!token) {
+            console.error("Token is not available");
+            return false;
+        }
+
+        const response: Response = await fetch(`${viteConfiguration.API_URL}user/delete`, {
+            method: "DELETE",
+            headers: { ...headers, Authorization: `Bearer ${token}` },
+        });
+
+        if (!response.ok) {
+            console.error("Delete request failed:", response);
+            return false;
+        }
+
+        return true;
+    }
 }
