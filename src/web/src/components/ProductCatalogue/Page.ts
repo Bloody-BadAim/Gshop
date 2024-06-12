@@ -238,7 +238,8 @@ export class ProductCataloguePage extends LitElement {
     `;
 
     protected async firstUpdated(): Promise<void> {
-        await this.loadOrderItems();
+        await this.loadOrderItems(this.selectedCategory);
+
         this.shadowRoot?.querySelectorAll(".dropdown-button").forEach((button) => {
             button.addEventListener("click", this.toggleDropdown.bind(this));
         });
