@@ -16,13 +16,12 @@ app.use(cors({
   methods: ["GET", "POST", "PUT", "DELETE"],
   credentials: true,
 }));
-
 app.use(express.json());
 app.use(session({
   secret: process.env.SESSION_SECRET || "secret",
   resave: false,
   saveUninitialized: true,
-  cookie: { secure: false }, // Change to true if using https
+  cookie: { secure: false },
 }));
 
 app.use("/", router);

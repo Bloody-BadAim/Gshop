@@ -2,14 +2,14 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
     test: {
-        root: "../../src/",
+        root: "./", // Set the root to the current directory
         setupFiles: [
-            "./tests/src/setup.ts"
+            "./src/setup.ts" 
         ],
         coverage: {
-            provider: "istanbul",
+            provider: "v8",
             reporter: ["text", "text-summary", "html"],
-            reportsDirectory: "./tests/coverage"
+            reportsDirectory: "./coverage"
         },
     },
 });

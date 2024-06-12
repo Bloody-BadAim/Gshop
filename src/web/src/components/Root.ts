@@ -200,18 +200,26 @@ button:hover {
     margin: 20px 0; /* Voeg wat verticale marge toe */
 }
 
-.search input[type="text"] {
-    margin-right: 20px; /* Voeg wat ruimte toe tussen de input en de knop */
-    padding: 10005px;
-    width: 280px;
-}
+        .search input[type="text"] {
+            margin-right: 20px;
+            padding: 15px;
+            width: 280px;
+        }
 
-header {
-    background-color: #fbfbfa;
-    padding: 10px;
-    justify-content: center; /* Horizontaal centreren */
-    align-items: center;
-}
+        header {
+            background-color: #fbfbfa;
+            padding: 10px;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            width: 95%;
+        }
+
+        .home-section p {
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
 
 main {
     padding: 10px;
@@ -223,11 +231,19 @@ main {
     text-align: center;
 }
 
-nav {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
+        .items-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
 nav .logo img {
     width: auto;
@@ -247,10 +263,28 @@ nav .logo img {
     gap: 10px;
 }
 
-.form label {
-    display: block;
-    margin-bottom: 5px;
-}
+        .form label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .navbar {
+            background-color: white;
+            overflow: hidden; 
+            border-radius: 8px;
+            margin-right: 40px;
+            padding: 4px 10px;
+        }
+        .navbar a {
+            float: left;
+            display: flex;
+            color: black;
+            text-align: center; 
+            padding: 14px 20px;
+            text-decoration: none;
+            justify-content: space-between;
+        }
+        .items-container {
+            background-color: rgb(54, 62, 152);
 
 .navbar {
     background-color: white; /* Blauwe achtergrondkleur */
@@ -318,13 +352,16 @@ ul .navbar-links a {
 }
 
 
-footer {
-    color: #ecae20;
-    bottom: 0;
-    background-color: #373e98;
-    min-height: fit-content;
-    height: auto;
-}
+        .footer-column h3 {
+            text-transform: uppercase;
+            color: #ecae20;
+            font-family: Inter;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 150%;
+        
+        }
 
 .footer-content {
     color: #ecae20;
@@ -398,6 +435,34 @@ footer {
 
         
 
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+
+        .breadcrumb a {
+            text-decoration: none;
+            color: black; /* Tekstkleur aanpassen */
+            margin-right: 5px;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Huidige pagina stijl */
+        .breadcrumb .current-page {
+            font-weight: bold;
+        }
+
+        /* Actieve pagina stijl */
+        .breadcrumb .active-page {
+            color: #ecae20; /* Kleur aanpassen voor de actieve pagina */
+            font-weight: bold;
+        }
+
         /* Responsive styles*/
 
         /* Styles for screens between 576px and 767.98px (e.g., tablets in portrait mode) */
@@ -423,27 +488,26 @@ footer {
         .slideshow {
             position: absolute;
             top: 0;
-
-            width: 100%;
+            width: 90%;
             height: 100%;
             transform: translateX(-50%);
         }
         .slide-title {
-        position: relative;
-        color: white;
-        font-size: 2rem;
-        font-weight: bold;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        z-index: 10;
-        text-align: center;
-        width: 30%;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        visibility: visible; 
-        background-color:rgba(0, 0, 0, 0.4);
-        border-radius:21px;
-    }
+            position: relative;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            text-align: center;
+            width: 30%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            visibility: visible;
+            background-color: rgba(0, 0, 0, 0.4);
+            border-radius: 21px;
+        }
         .slideshow--hero {
             z-index: 3;
             left: 50%;
@@ -749,6 +813,8 @@ footer {
     private _isLoggedIn: boolean = false;
 
     @state()
+    private activePage: RouterPage = RouterPage.Home; // Standaard startpagina is Home
+    @state()
     public _cartItemsCount: number = 0;
 
     @state()
@@ -770,8 +836,10 @@ footer {
         await this.getWelcome();
         await this.loadProducts();
         await this.loadSelectedImages();
-        this._getUserLoggedInStatus();
+        // this._getUserLoggedInStatus();
     }
+
+    
 
     private async loadProducts(): Promise<void> {
         try {
@@ -842,6 +910,7 @@ footer {
 
         this._isLoggedIn = false;
         this._cartItemsCount = 0;
+        window.location.reload();
     }
 
     private openImageSelectionModal(): void {
@@ -887,7 +956,7 @@ footer {
     }
 
     private renderContent(): TemplateResult {
-        switch (this._currentPage) {
+        switch (this.activePage) {
             case RouterPage.Login:
                 return this.renderLogin();
             case RouterPage.Register:
@@ -907,6 +976,9 @@ footer {
         }
     }
 
+    @state()
+    private selectedCategory?: 1 | 2;
+
     private renderProductPage(): TemplateResult {
         return html`<product-page
             .currentProductId="${this._currentProductId}"
@@ -914,15 +986,21 @@ footer {
         ></product-page>`;
     }
 
+    private setCategory(category: 1 | 2): void {
+        this.selectedCategory = category;
+    }
+
     private renderProductCataloguePage(): TemplateResult {
         return html`<product-catalogue-page
             .switchPage="${this.switchPage.bind(this)}"
+            .selectedCategory="${this.selectedCategory}"
             .setCurrentProductId="${this.setCurrentProductId.bind(this)}"
         ></product-catalogue-page>`;
     }
 
     public switchPage(route: RouterPage): void {
         this._currentPage = route;
+        this.activePage = route;
         console.log(route);
     }
 
@@ -944,12 +1022,43 @@ footer {
     private renderRegister(): TemplateResult {
         return html`<register-page .switchPage="${this.switchPage.bind(this)}"></register-page>`;
     }
+      /**
+     * Renders the home page, which contains a list of all order items.
+     */
+      protected renderBreadcrumb(): TemplateResult {
+        const breadcrumbPages: { page: RouterPage, label: string }[] = [
+            { page: RouterPage.Home, label: "Home" },
+            { page: RouterPage.ProductPage, label: "Product" },
+            { page: RouterPage.ProductCataloguePage, label: "Catalogue" },
+            { page: RouterPage.CartPage, label: "Shopping Cart" },
+            { page: RouterPage.Login, label: "Login" },
+            { page: RouterPage.Register, label: "Register" }
+        ];
+    
+        // Zoek de index van de actieve pagina in de lijst
+        const activePageIndex: number = breadcrumbPages.findIndex(page => page.page === this.activePage);
+    
+        // Filter de pagina's die voor de actieve pagina komen en alleen de huidige pagina toevoegen
+        const breadcrumbItems: TemplateResult[] = breadcrumbPages.slice(0, activePageIndex + 1).map(({ page, label }, index) => {
+            // Voeg een separator toe tussen de items, behalve voor het laatste item
+            const separator: any = index > 0 ? html` <span class="separator">></span> ` : nothing;
+            // Maak de link
+            return html`${separator}<a href="#" @click=${(): void => this.switchPage(page)}>${label}</a>`;
+        });
+    
+        return html`
+            <nav class="breadcrumb">
+                ${breadcrumbItems}
+            </nav>
+        `;
+    }
+
     protected render(): TemplateResult {
         return html`
             <header>
                 <div class="wrapper">
-                    <nav class="navbar"> 
-                        <div
+                    <nav class="navbar">
+                    <div
                             class="navbar-logo"
                             @click=${(): void => {
                                 this._currentPage = RouterPage.Home;
@@ -959,6 +1068,11 @@ footer {
                                 <img src="/assets/img/logo.png" alt="Logo" class="logo" />
                             </a>
                         </div>
+                        <!-- <div class="breadcrumb">
+                            ${this.isLoading
+                                ? html`<span class="loading">Loading...</span>`
+                                : this.renderBreadcrumb()}
+                        </div> -->
                         <div class="navigation">
                             <form
                                 class="nav-search"
@@ -1064,6 +1178,7 @@ footer {
                       <root-modal
                           .open="${this.isModalOpen}"
                           .items="${[...this._orderItems, ...this._merchItems]}"
+                          .selectedItems="${this._selectedImageIds}"
                           @save-selection="${this.handleSaveSelection}"
                           @modal-closed="${this.closeImageSelectionModal}"
                       ></root-modal>
@@ -1105,73 +1220,81 @@ footer {
        
 
         return html`
-        <div>
-            ${this._isLoggedIn ? nothing : html``}
-            <div class="wrapper2">
-                <div class="slideshows">
-                    <div class="slideshow slideshow--hero">
-                        <div class="slides">
-                            <div class="slide slide1">
-                                <div class="slide-title">Elden Ring</div>
-                            </div>
-                            <div class="slide slide2">
-                                <div class="slide-title">Helldivers</div>
-                            </div>
-                            <div class="slide slide3">
-                                <div class="slide-title">Tanner The Virus Scanner</div>
+            <div>
+                ${this._isLoggedIn ? nothing : html``}
+                <div class="wrapper2">
+                    <div class="slideshows">
+                        <div class="slideshow slideshow--hero">
+                            <div class="slides">
+                                <div class="slide slide1">
+                                    <div class="slide-title">Elden Ring</div>
+                                </div>
+                                <div class="slide slide2">
+                                    <div class="slide-title">Helldivers</div>
+                                </div>
+                                <div class="slide slide3">
+                                    <div class="slide-title">Tanner The Virus Scanner</div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="slideshow slideshow--contrast slideshow--contrast--before">
-                        <div class="slides">
-                            <div class="slide slide1"></div>
-                            <div class="slide slide2"></div>
-                            <div class="slide slide3"></div>
+                        <div class="slideshow slideshow--contrast slideshow--contrast--before">
+                            <div class="slides">
+                                <div class="slide slide1"></div>
+                                <div class="slide slide2"></div>
+                                <div class="slide slide3"></div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="slideshow slideshow--contrast slideshow--contrast--after">
-                        <div class="slides">
-                            <div class="slide slide1"></div>
-                            <div class="slide slide2"></div>
-                            <div class="slide slide3"></div>
+                        <div class="slideshow slideshow--contrast slideshow--contrast--after">
+                            <div class="slides">
+                                <div class="slide slide1"></div>
+                                <div class="slide slide2"></div>
+                                <div class="slide slide3"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
+                <div class="item-container">
+                    <h1>Top Selling Games</h1>
+                    <div class="order-items">${orderItems}</div>
+                    <button
+                        @click=${(): void => {
+                            this.setCategory(1);
+                            console.log(this.selectedCategory);
+                            this.switchPage(RouterPage.ProductCataloguePage);
+                        }}
+                    >
+                        View all
+                    </button>
+                </div>
+                <div class="item-container">
+                    <h1>Top Selling Merchandise</h1>
+                    <div class="order-items">${merchItems}</div>
+                    <button
+                        @click=${(): void => {
+                            this.setCategory(2);
+                            console.log(this.selectedCategory);
+                            this.switchPage(RouterPage.ProductCataloguePage);
+                        }}
+                    >
+                        View all
+                    </button>
+                </div>
+                ${this._isAdmin
+                    ? html`
+                          <div class="selectbtn">
+                              <button @click="${this.openImageSelectionModal}">
+                                  change the products for Home Page
+                              </button>
+                          </div>
+                      `
+                    : nothing}
             </div>
-            <div class="item-container">
-                <h1>Top Selling Games</h1>
-                <div class="order-items">${orderItems}</div>
-                <button @click=${(): void => this.switchPage(RouterPage.ProductCataloguePage)}>
-                    View all
-                </button>
-            </div>
-            <div class="item-container">
-                <h1>Top Selling Merchandise</h1>
-                <div class="order-items">${merchItems}</div>
-                <button @click=${this.handleViewAllClick}>
-                    View all
-                </button>
-            </div>
-            ${this._isAdmin
-                ? html`
-                      <div class="selectbtn">
-                          <button @click="${this.openImageSelectionModal}">
-                              change the products for Home Page
-                          </button>
-                      </div>
-                  `
-                : nothing}
-        </div>
-    `;
-
+        `;
     }
 
     private renderOrderItem(orderItem: OrderItem): TemplateResult {
-        // Determine the image source based on the category
         const imagePath: any =
-            orderItem.categoryId === 2
-                ? `/${orderItem.imagePath}` // For merch, use the imagePath column
-                : orderItem.external_product_image_url; // For games, use the external image URL
+            orderItem.categoryId === 2 ? `/${orderItem.imagePath}` : orderItem.external_product_image_url;
 
         return html`
             <div
@@ -1197,87 +1320,5 @@ footer {
     private handleProductClick(id: number): void {
         this._currentProductId = id;
         this.switchPage(RouterPage.ProductPage);
-    }
-
-    private renderLoginInNav(): TemplateResult {
-        if (this._isLoggedIn) {
-            return html``;
-        }
-
-        return html`<div
-            @click=${(): void => {
-                this.switchPage(RouterPage.Login);
-            }}
-        >
-            <button>Inloggen</button>
-        </div>`;
-    }
-
-    private renderRegisterInNav(): TemplateResult {
-        if (this._isLoggedIn) {
-            return html``;
-        }
-
-        return html` <div
-            @click=${(): void => {
-                this.switchPage(RouterPage.Register);
-            }}
-        >
-            <button>Registreren</button>
-        </div>`;
-    }
-
-    private renderCartInNav(): TemplateResult {
-        if (!this._isLoggedIn) {
-            return html``;
-        }
-
-        return html`<div @click=${this.clickCartButton}>
-            <button>Winkelmandje (${this._cartItemsCount} producten)</button>
-        </div>`;
-    }
-
-    private renderLogoutInNav(): TemplateResult {
-        if (!this._isLoggedIn) {
-            return html``;
-        }
-
-        return html`
-            <div @click=${this.clickLogoutButton}>
-                <button>Logout</button>
-            </div>
-        `;
-    }
-
-    private renderEmail(): TemplateResult {
-        return html`<div>
-            <label for="email">E-mail</label>
-            <input
-                type="text"
-                name="email"
-                placeholder="test@test.nl"
-                value=${this._email}
-                @change=${this.onChangeEmail}
-            />
-        </div>`;
-    }
-
-    private renderPassword(): TemplateResult {
-        return html`<div>
-            <label for="password">Wachtwoord</label>
-            <input type="password" value=${this._password} @change=${this.onChangePassword} />
-        </div>`;
-    }
-
-    private onChangeEmail(event: InputEvent): void {
-        this._email = (event.target as HTMLInputElement).value;
-    }
-
-    private onChangePassword(event: InputEvent): void {
-        this._password = (event.target as HTMLInputElement).value;
-    }
-
-    private onChangeName(event: InputEvent): void {
-        this._name = (event.target as HTMLInputElement).value;
     }
 }

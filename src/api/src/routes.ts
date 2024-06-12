@@ -5,6 +5,7 @@ import { UserController } from "./controllers/UserController";
 import { ProductController } from "./controllers/ProductController";
 import { handleTokenBasedAuthentication } from "./middlewares/authenticationMiddleware";
 import multer from "multer";
+import { OrderItemController } from "./controllers/OrderItemController";
 
 const storage: multer.StorageEngine = multer.memoryStorage();
 const upload: multer.Multer = multer({ storage: storage });
@@ -13,6 +14,7 @@ export const router: Router = Router();
 
 const userController: UserController = new UserController();
 const productController: ProductController = new ProductController();
+const orderItemController: OrderItemController = new OrderItemController();
 
 // Basic route to check if the API is running
 router.get("/", (_, res) => {
@@ -65,6 +67,11 @@ router.post("/selected-images", (req, res, next) => {
 
 router.get("/selected-images", (req, res, next) => {
     productController.getSelectedImages(req, res).catch(next);
+});
+
+// Order routes
+router.post("/confirm-order", (req, res, next) => {
+    orderItemController.confirmOrder(req, res).catch(next);
 });
 
 export default router;

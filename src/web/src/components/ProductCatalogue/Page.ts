@@ -13,19 +13,26 @@ export class ProductCataloguePage extends LitElement {
     @property({ type: Function })
     public switchPage!: SwitchPageFunction;
 
-    // Property to hold the function for setting current product ID
-    @property({ type: Function })
-    public setCurrentProductId!: (id: number) => void;
-
+    @property({ type: Boolean })
+    public gamesDropdownOpen = false;
     // State to hold the list of order items
     @state()
     private orderItems: OrderItem[] = [];
 
-    // State to track the selected category
-    @state()
-    private selectedCategory?: 1 | 2;
+    @property({ type: Number })
+    public selectedCategory?: 1 | 2;
+
+    @property({ type: Function })
+    public setCategory!: (category: 1 | 2) => void;
+
+    private async handleCategoryClick(categoryId?: 1 | 2): Promise<void> {
+        await this.loadOrderItems(categoryId);
+    }
 
     private _productService: ProductService = new ProductService();
+
+    @property({ type: Function })
+    public setCurrentProductId!: (id: number) => void;
 
     // Define CSS styles for the component
     public static styles = css`
@@ -108,7 +115,7 @@ export class ProductCataloguePage extends LitElement {
             flex-direction: column;
             align-items: center;
             text-align: center;
-            background: #fff;
+            background-color: white;
             border-radius: 20px;
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
             padding: 2em; /* Padding inside the card */
@@ -155,11 +162,88 @@ export class ProductCataloguePage extends LitElement {
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
             border: 2px solid #3f51b5;
         }
+
+        .shopping-cart {
+            font-size: 1em;
+            color: #ffffff;
+            background-color: #3f51b5;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #3f51b5;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        .dropdown-content li {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown-content li:hover {
+            background-color: #f1f1f1;
+        }
+
+        .button_card {
+            font-size: 1em;
+            color: #ffffff;
+            background-color: #3f51b5;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #3f51b5;
+        }
+
+        .dropdown-content li {
+            position: relative;
+            padding: 5px;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .dropdown-content li.all {
+            color: #3f51b5;
+        }
+
+        .dropdown-content li.selected {
+            color: #0264cc;
+            font-weight: bold;
+        }
+
+        .dropdown-content li:hover {
+            color: #0264cc;
+        }
     `;
 
-    // method called after the component is first rendered
-    protected firstUpdated(): Promise<void> {
-        return this.loadOrderItems();
+    protected async firstUpdated(): Promise<void> {
+        await this.loadOrderItems();
+        this.shadowRoot?.querySelectorAll(".dropdown-button").forEach((button) => {
+            button.addEventListener("click", this.toggleDropdown.bind(this));
+        });
+    }
+
+    private toggleDropdown(event: Event): void {
+        const button: HTMLButtonElement = event.currentTarget as HTMLButtonElement;
+        const dropdownContent: HTMLElement = button.nextElementSibling as HTMLElement;
+        dropdownContent.style.display = dropdownContent.style.display === "block" ? "none" : "block";
     }
 
     // Method to load order items from the service
@@ -173,10 +257,6 @@ export class ProductCataloguePage extends LitElement {
         }
     }
 
-    // Event handler for category selection
-    private async handleCategoryClick(categoryId?: 1 | 2): Promise<void> {
-        await this.loadOrderItems(categoryId);
-    }
 
     private handleProductClick(id: number): void {
         console.log(id);
@@ -197,16 +277,28 @@ export class ProductCataloguePage extends LitElement {
                         All <button class="dropdown-button">▼</button>
                     </li>
                     <li
-                        class="category-item ${this.selectedCategory === 1 ? "selected" : ""}"
+                        class="category-item games ${this.selectedCategory === 1 ? "selected" : ""}"
                         @click=${(): Promise<void> => this.handleCategoryClick(1)}
                     >
                         Games <button class="dropdown-button">▼</button>
+                        <ul class="dropdown-content">
+                            <li>Adventure</li>
+                            <li>Action</li>
+                            <li>Horror</li>
+                        </ul>
                     </li>
                     <li
                         class="category-item ${this.selectedCategory === 2 ? "selected" : ""}"
                         @click=${(): Promise<void> => this.handleCategoryClick(2)}
                     >
                         Merchandise <button class="dropdown-button">▼</button>
+                        <ul class="dropdown-content">
+                            <li>Shirts</li>
+                            <li>Sweatshirts</li>
+                            <li>Hats</li>
+                            <li>Pants</li>
+                            <li>Shoes</li>
+                        </ul>
                     </li>
                 </ul>
             </div>
@@ -217,16 +309,13 @@ export class ProductCataloguePage extends LitElement {
                         <div
                             @click="${(): void => {
                                 this.handleProductClick(item.id);
-                                console.log("joo");
                             }}"
                             onC
                             class="product-card"
                         >
                             <img
                                 class="product-image"
-                                src="${item.external_product_image_url
-                                    ? item.external_product_image_url
-                                    : `../../public/assets/productPhotos/${item.id}.png`}"
+                                src="${this.getImageUrl(item)}"
                                 alt="${item.name}"
                             />
                             <h3>${item.name}</h3>
@@ -237,5 +326,15 @@ export class ProductCataloguePage extends LitElement {
                 )}
             </div>
         `;
+    }
+
+    private getImageUrl(item: OrderItem): string {
+        if (item.external_product_image_url) {
+            return item.external_product_image_url;
+        } else if (item.imagePath) {
+            return `../../public/${item.imagePath}`;
+        } else {
+            return "../../public/assets/productPhotos/default.png";
+        }
     }
 }

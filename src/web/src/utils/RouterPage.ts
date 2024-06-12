@@ -9,6 +9,8 @@ export enum RouterPage {
     ProfilePage = "profile-page",
     Modal = "modal",
     CheckoutPage = "checkout",
-    LoginPage = "LoginPage"
+    OrderConfirmationPage = "orderconfirmation"
+
+
 }
 
