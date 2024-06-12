@@ -14,8 +14,11 @@ export class LoginPage extends LitElement {
 
     // Define CSS styles for the component
     public static styles = css`
+        :host {
+            font-family: "Poppins", sans-serif;
+        }
+
         body {
-            font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
             display: flex;
@@ -33,7 +36,7 @@ export class LoginPage extends LitElement {
             max-width: 400px;
             width: 100%;
             text-align: center;
-            margin: auto; 
+            margin: auto;
             margin-bottom: 5em;
             margin-top: 5em;
         }
@@ -141,15 +144,28 @@ export class LoginPage extends LitElement {
             <div class="login-container">
                 <h2>Login</h2>
                 <div>
-                    <input type="text" name="email" placeholder="Email" @input="${this.handleInputChange}" required />
-                    <input type="password" name="password" placeholder="Password" @input="${this.handleInputChange}" required />
-                    <button @click="${this.submitLoginForm}" class="login-button" type="submit">
-                        Login
-                    </button>
+                    <input
+                        type="text"
+                        name="email"
+                        placeholder="Email"
+                        @input="${this.handleInputChange}"
+                        required
+                    />
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Password"
+                        @input="${this.handleInputChange}"
+                        required
+                    />
+                    <button @click="${this.submitLoginForm}" class="login-button" type="submit">Login</button>
                 </div>
 
                 <div>
-                    <button @click="${():void => this.switchPage(RouterPage.Register)}" class="register-button">
+                    <button
+                        @click="${(): void => this.switchPage(RouterPage.Register)}"
+                        class="register-button"
+                    >
                         Register
                     </button>
                 </div>

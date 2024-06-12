@@ -2,7 +2,7 @@ import { LitElement, html, css, TemplateResult, CSSResultGroup, nothing } from "
 import { customElement, state } from "lit/decorators.js";
 import { OrderItem } from "@shared/types/OrderItem";
 import { ProductService } from "../../services/ProductService";
-import "./Modal";
+import "./modal";
 import "./csv-import-modal";
 
 @customElement("admin-page")
@@ -26,9 +26,9 @@ export class AdminPage extends LitElement {
             display: block;
             padding: 24px;
             box-sizing: border-box;
-            font-family: "Arial", sans-serif;
             align-items: center;
             justify-content: center;
+            font-family: "Poppins", sans-serif;
         }
 
         .product-grid {

@@ -14,6 +14,10 @@ export class RegisterPage extends LitElement {
 
     // Define CSS styles for the component
     public static styles = css`
+        :host {
+            font-family: "Poppins", sans-serif;
+        }
+
         body {
             font-family: Arial, sans-serif;
             margin: 0;
@@ -141,17 +145,49 @@ export class RegisterPage extends LitElement {
                 <h2>Register</h2>
 
                 <div>
-                    <input type="text" name="email" placeholder="E-mail" @input="${this.handleInputChange}" required />
-                    <input type="text" name="firstName" placeholder="First name" @input="${this.handleInputChange}" required />
-                    <input type="text" name="lastName" placeholder="Last name" @input="${this.handleInputChange}" required />
-                    <input type="password" name="password" placeholder="Password" @input="${this.handleInputChange}" required />
-                    <input type="password" name="repeatPassword" placeholder="Repeat password" @input="${this.handleInputChange}" required />
-                    
-                    <button @click="${this.submitRegisterForm}" class="register-button" type="submit">Register</button>
+                    <input
+                        type="text"
+                        name="email"
+                        placeholder="E-mail"
+                        @input="${this.handleInputChange}"
+                        required
+                    />
+                    <input
+                        type="text"
+                        name="firstName"
+                        placeholder="First name"
+                        @input="${this.handleInputChange}"
+                        required
+                    />
+                    <input
+                        type="text"
+                        name="lastName"
+                        placeholder="Last name"
+                        @input="${this.handleInputChange}"
+                        required
+                    />
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Password"
+                        @input="${this.handleInputChange}"
+                        required
+                    />
+                    <input
+                        type="password"
+                        name="repeatPassword"
+                        placeholder="Repeat password"
+                        @input="${this.handleInputChange}"
+                        required
+                    />
+
+                    <button @click="${this.submitRegisterForm}" class="register-button" type="submit">
+                        Register
+                    </button>
                 </div>
 
                 <div>
-                    <button @click="${():void => this.switchPage(RouterPage.Login)}" class="login-button">
+                    <button @click="${(): void => this.switchPage(RouterPage.Login)}" class="login-button">
                         Login
                     </button>
                 </div>

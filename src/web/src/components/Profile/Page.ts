@@ -9,7 +9,6 @@ type SwitchPageFunction = (route: RouterPage) => void;
 
 @customElement("profile-page")
 export class ProfilePage extends LitElement {
-
     @property({ type: Function })
     public switchPage!: SwitchPageFunction;
 
@@ -27,7 +26,7 @@ export class ProfilePage extends LitElement {
 
     @property({ type: Array })
     public userdata: UserData[] = [];
-    
+
     @property({ type: Number })
     public _cartItemsCount: number = 0;
 
@@ -36,7 +35,7 @@ export class ProfilePage extends LitElement {
 
     private _UserService: UserService = new UserService();
     private _tokenService: TokenService = new TokenService();
-   
+
     private async clickLogout(): Promise<void> {
         await this._UserService.logout();
 
@@ -113,6 +112,10 @@ export class ProfilePage extends LitElement {
     }
 
     public static styles = css`
+        :host {
+            font-family: "Poppins", sans-serif;
+        }
+
         .heading {
             font-size: 28px;
             font-weight: 600;
@@ -131,7 +134,7 @@ export class ProfilePage extends LitElement {
             max-width: 400px;
             width: 100%;
             text-align: center;
-            margin: auto; 
+            margin: auto;
             margin-bottom: 5em;
             margin-top: 5em;
         }
