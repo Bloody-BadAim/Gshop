@@ -285,7 +285,7 @@ nav .logo img {
         }
         .items-container {
             background-color: rgb(54, 62, 152);
-
+        }
 .navbar {
     background-color: white; /* Blauwe achtergrondkleur */
     overflow: hidden; /* Om ervoor te zorgen dat de inhoud niet uitsteekt */
@@ -976,8 +976,7 @@ ul .navbar-links a {
         }
     }
 
-    @state()
-    private selectedCategory?: 1 | 2;
+
 
     private renderProductPage(): TemplateResult {
         return html`<product-page
@@ -1097,13 +1096,7 @@ ul .navbar-links a {
                                 </div>
                             </form>   
                             <ul class="navbar-links">
-                                <a
-                                    href="#"
-                                    @click=${(): void => {
-                                        this.switchPage(RouterPage.ProductPage);
-                                    }}
-                                    >Products</a
-                                >
+                               
                                 <a
                                     href="#"
                                     @click=${(): void => {

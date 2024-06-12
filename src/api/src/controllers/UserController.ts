@@ -9,7 +9,7 @@ import { UserHelloResponse } from "@shared/responses/UserHelloResponse";
 import { getErrorMessage } from "../utils/errorUtiles";
 
 export class UserController {
-    name: string;
+    
     public async register(req: Request, res: Response): Promise<void> {
         const formModel: UserRegisterFormModel = req.body as UserRegisterFormModel;
 
@@ -280,4 +280,5 @@ export class UserController {
             console.error("Failed to fetch user data:", getErrorMessage(error));
             res.status(500).json({ message: "Internal server error", error: getErrorMessage(error) });
         }
+}
 }
