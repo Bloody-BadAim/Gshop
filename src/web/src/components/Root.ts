@@ -932,8 +932,7 @@ export class Root extends LitElement {
         }
     }
 
-    @state()
-    private selectedCategory?: 1 | 2;
+
 
     private renderProductPage(): TemplateResult {
         return html`<product-page
@@ -1053,13 +1052,7 @@ export class Root extends LitElement {
                                 </div>
                             </form>
                             <ul class="navbar-links">
-                                <a
-                                    href="#"
-                                    @click=${(): void => {
-                                        this.switchPage(RouterPage.ProductPage);
-                                    }}
-                                    >Products</a
-                                >
+                               
                                 <a
                                     href="#"
                                     @click=${(): void => {
