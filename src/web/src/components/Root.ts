@@ -27,14 +27,20 @@ export class Root extends LitElement {
             text-align: center;
         }
         .profile-image {
-    width: 40px;
-    height: 40px;
-}
+        width: 40px;
+        height: 40px;
+        }
+        .profile-image:hover {
+                    transform: scale(1.1); /* Scale effect on hover */
+                }   
 
-.shopping-cart-image {
-    width: 40px;
-    height: 40px;
-}
+        .shopping-cart-image {
+            width: 40px;
+            height: 40px;
+        }
+        .shopping-cart-image:hover {
+                    transform: scale(1.1); /* Scale effect on hover */
+                }  
 
         .headerImage {
             background-color: white;
@@ -130,21 +136,21 @@ export class Root extends LitElement {
             background-position: center center;
         }
         .shop-button {
-    display: inline-block; /* Dit zorgt ervoor dat de knop zijn width behoudt en gecentreerd kan worden met 'text-align' */
-    padding: 15px 30px;
-    background-color: rgb(54, 62, 152);
-    color: rgb(236, 174, 31);
-    font-size: 1.5em;
-    margin-top: 20px;
-    border: none;
-    cursor: pointer;
-    text-transform: uppercase;
-    border-radius: 15px;
-}
+            display: inline-block; /* Dit zorgt ervoor dat de knop zijn width behoudt en gecentreerd kan worden met 'text-align' */
+            padding: 15px 30px;
+            background-color: rgb(54, 62, 152);
+            color: rgb(236, 174, 31);
+            font-size: 1.5em;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            border-radius: 15px;
+        }
 
-.search {
-    display: flex; /* Zorgt ervoor dat de input en de knop naast elkaar worden weergegeven */
-}
+        .search {
+            display: flex; /* Zorgt ervoor dat de input en de knop naast elkaar worden weergegeven */
+        }
         .shop-button {
             display: inline-block;
             padding: 15px 30px;
@@ -157,9 +163,7 @@ export class Root extends LitElement {
             text-transform: uppercase;
             border-radius: 15px;
         }
-        .search {
-            display: flex;
-        }
+       
 
         .button-container {
             display: flex;
@@ -240,39 +244,23 @@ export class Root extends LitElement {
             border-radius: 8px;
             margin-right: 40px;
             padding: 4px 10px;
+            width: 100%;
         }
         .navbar a {
             float: left;
             display: flex;
             color: black;
             text-align: center; 
-            padding: 14px 20px;
+            padding: 10px 10px;
             text-decoration: none;
             justify-content: space-between;
         }
         .items-container {
             background-color: rgb(54, 62, 152);
         }
-        .navbar {
-    background-color: white; /* Blauwe achtergrondkleur */
-    overflow: hidden; /* Om ervoor te zorgen dat de inhoud niet uitsteekt */
-    border-radius: 8px;
-    margin-right: 40px;
-    padding: 4px 10px;
-    display: flex;
-    align-items: center; /* Vertically align items in the center */
-    width:100%;
-}
+        
 
-.navbar a {
-    float: left; /* Laat de links naast elkaar uitlijnen */
-    display: flex; /* Maakt de links een blok element */
-    color: black; /* Tekstkleur wit */
-    text-align: center; /* Centreer de tekst */
-    padding: 14px 20px; /* Ruimte binnen de links */
-    text-decoration: none; /* Geen onderstreping onder de links */
-    justify-content: space-between;
-}
+
 
             .items-container {
                 background-color: rgb(54, 62, 152);
@@ -280,10 +268,10 @@ export class Root extends LitElement {
     
         .navbar-links {
             display: flex;
-    gap: 2px;
-    margin: 0;
-    padding:0px;
-    font-size: medium;
+            gap: 2px;
+            margin: 0;
+            padding:0px;
+            font-size: medium;
         }
 
         ul .navbar-links a {
@@ -297,25 +285,25 @@ export class Root extends LitElement {
         }
 
         .search-bar {
-    width: 70vw;
-    margin-bottom: 30px;
-    align-items: center;
-    height: 36px;
-    padding: 0px;
-    border-width: 2px;
-    border-radius: 15px;
-    color: #000000;
-    background-color: lightgrey;
-    text-indent: 40px; /* Zorg ervoor dat de tekst voorbij het zoeklogo begint */
-    font-size: larger;
-    margin-right: 20px;
-    background-image: url("/public/assets/img/search-logo.png");
-    background-repeat: no-repeat;
-    background-position: 15px center; /* Plaats het zoeklogo in het midden links */
-    background-size: 30px; /* Pas de grootte van het zoeklogo aan */
-    
-    /* Gebruik dezelfde border als in Figma */
-    border-color:white; /* Pas dit aan naar de border kleur van Figma */
+        width: 70vw;
+        margin-bottom: 30px;
+        align-items: center;
+        height: 36px;
+        padding: 0px;
+        border-width: 2px;
+        border-radius: 15px;
+        color: #000000;
+        background-color: lightgrey;
+        text-indent: 40px; /* Zorg ervoor dat de tekst voorbij het zoeklogo begint */
+        font-size: larger;
+        margin-right: 20px;
+        background-image: url("/public/assets/img/search-logo.png");
+        background-repeat: no-repeat;
+        background-position: 15px center; /* Plaats het zoeklogo in het midden links */
+        background-size: 30px; /* Pas de grootte van het zoeklogo aan */
+        
+        /* Gebruik dezelfde border als in Figma */
+        border-color:white; /* Pas dit aan naar de border kleur van Figma */
 }
        
 .footer-column h3 {
@@ -1013,14 +1001,14 @@ export class Root extends LitElement {
             <header>
                 <div class="wrapper">
                     <nav class="navbar">
-                    <div
-                            class="navbar-logo"
-                            @click=${(): void => {
-                                this._currentPage = RouterPage.Home;
-                            }}
-                        >
-                            <a href="#">
+                    <div class="navbar-logo" >
+                           
+                    <a href="#" @click=${(e: Event):void => {
+                                        e.stopPropagation();
+                                        this.switchPage(RouterPage.Home);
+                                    }}>
                                 <img src="/assets/img/logo.png" alt="Logo" class="logo" />
+                                
                             </a>
                         </div>
                         <!-- <div class="breadcrumb">
@@ -1060,13 +1048,7 @@ export class Root extends LitElement {
                                     }}
                                     >Catalogue</a
                                 >
-                                <a
-                                    href="#"
-                                    @click=${(): void => {
-                                        this.switchPage(RouterPage.CartPage);
-                                    }}
-                                    >Shopping Cart</a
-                                >
+                               
                                 ${this._isLoggedIn
                                     ? nothing
                                     : html`<a href="#" @click=${(): void => this.switchPage(RouterPage.Login)}
