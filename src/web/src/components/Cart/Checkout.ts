@@ -1,5 +1,5 @@
 import { LitElement, html, css, TemplateResult } from "lit";
-import { customElement, query } from "lit/decorators.js";
+import { customElement, query, property } from "lit/decorators.js";
 import "./OrderConfirmation";
 
 interface ShippingInformation {
@@ -27,6 +27,9 @@ export class CheckoutPage extends LitElement {
   @query(".billing-section") private billingSection!: HTMLElement;
   @query("#credit-selected") private creditSelectedButtonMain!: HTMLElement;
   @query("#paypal-selected") private paypalSelectedButtonMain!: HTMLElement;
+
+  @property({ type: String })
+  private errorMessage: string = "";
 
   private selectedPaymentMethod: string = "Credit Card";
 
@@ -60,9 +63,27 @@ export class CheckoutPage extends LitElement {
 
   private handlePlaceOrder(event: Event): void {
     event.preventDefault();
+
+    if (!this.validateRequiredFields()) {
+      this.errorMessage = "Please fill in all required fields to continue your checkout.";
+      return;
+    }
+
+    this.errorMessage = "";
     this.storeShippingAndBillingInformation();
     const orderConfirmationPage: HTMLElement = document.createElement("order-confirmation-page");
     this.replaceWith(orderConfirmationPage);
+  }
+
+  private validateRequiredFields(): boolean {
+    const country: string = (this.shadowRoot?.querySelector("#country") as HTMLSelectElement).value;
+    const fullName: string = (this.shadowRoot?.querySelector("#full-name") as HTMLInputElement).value;
+    const email: string = (this.shadowRoot?.querySelector("#email") as HTMLInputElement).value;
+    const address: string = (this.shadowRoot?.querySelector("#address") as HTMLInputElement).value;
+    const zipCode: string = (this.shadowRoot?.querySelector("#zip-code") as HTMLInputElement).value;
+    const city: string = (this.shadowRoot?.querySelector("#city") as HTMLInputElement).value;
+
+    return country !== "" && fullName !== "" && email !== "" && address !== "" && zipCode !== "" && city !== "";
   }
 
   private storeShippingAndBillingInformation(): void {
@@ -97,7 +118,6 @@ export class CheckoutPage extends LitElement {
 
     localStorage.setItem("paymentMethod", this.selectedPaymentMethod);
   }
-
 
   public static styles = css`
     a {
@@ -240,6 +260,11 @@ export class CheckoutPage extends LitElement {
     #credit-payment-option {
       max-height: 550px;
     }
+    .error-message {
+      color: red;
+      font-weight: bold;
+      margin-top: 10px;
+    }
     @media only screen and (max-width: 768px) {
       .main-content {
         flex-direction: column;
@@ -255,6 +280,7 @@ export class CheckoutPage extends LitElement {
       }
     }
   `;
+
 protected render(): TemplateResult {
   return html`
   <div class="navlinks">
@@ -276,10 +302,9 @@ protected render(): TemplateResult {
               <select id="country" name="country" required>
                 <option value="">Select Country</option>
                 <option value="AU">Australia</option>
-                <option value="DN">Denmark</option>
-                <option value="LI">Lithuania</option>
                 <option value="NL">Netherlands</option>
                 <option value="UK">United Kingdom</option>
+                <option value="USA">United States</option>
               </select>
             </div>
             <div class="form-group">
@@ -362,6 +387,7 @@ protected render(): TemplateResult {
               <input type="text" id="ccv" name="ccv" placeholder="123" required />
             </div>
             <button class="btn-place-order" @click="${this.handlePlaceOrder}">Place Order</button>
+            ${this.errorMessage ? html`<div class="error-message">${this.errorMessage}</div>` : ""}
           </form>
         </section>
 <!-------------paypal selected---------->
@@ -389,6 +415,7 @@ protected render(): TemplateResult {
               <input type="password" id="paypal-password" name="paypal-password" required />
             </div>
             <button class="btn-place-order" @click="${this.handlePlaceOrder}">Place Order</button>
+            ${this.errorMessage ? html`<div class="error-message">${this.errorMessage}</div>` : ""}
           </form>
         </section>
       </div>
