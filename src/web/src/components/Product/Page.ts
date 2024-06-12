@@ -286,6 +286,16 @@ export class ProductPage extends LitElement {
             margin-right: 0.5rem;
             fill: currentColor;
         }
+
+        .learn-label {
+            background-color: #f0f8ff;
+            border: 1px solid #d1e7dd;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #0c5460;
+        }
     `;
 
     protected renderBreadcrumb(): TemplateResult {
@@ -340,7 +350,11 @@ export class ProductPage extends LitElement {
                         <div class="details-container">
                             <h1>${this.title}</h1>
                             <div class="price">€${this.price.toFixed(2)}</div>
+                            ${this.learn
+                                ? html`<div class="learn-label">What do I learn? ${this.learn}</div>`
+                                : ""}
                             <p>${this.description}</p>
+
                             <div id="order-container">
                                 <div class="quantity-container">
                                     <button @click="${this.decreaseQuantity}">-</button>
