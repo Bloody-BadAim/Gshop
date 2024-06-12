@@ -4,7 +4,7 @@ export default defineConfig({
     test: {
         root: "./", // Set the root to the current directory
         setupFiles: [
-            "./src/setup.ts" // Adjust the path to be relative to the root
+            "./src/setup.ts" 
         ],
         coverage: {
             provider: "v8",
