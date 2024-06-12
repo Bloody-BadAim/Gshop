@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/typedef */
 import request from "supertest";
-import { expect, it, describe, beforeEach, vi } from "vitest";
+import { expect, it, describe, beforeEach, vi, Mock } from "vitest";
 import app from "../../../api/src/index";
 import { getConnection, queryDatabase } from "../../../api/src/services/databaseService";
 
@@ -22,10 +22,10 @@ describe("API endpoints", () => {
 
   it("should return a 400 for an invalid login", async () => {
     //  Act /Arrange
-    (getConnection as vi.Mock).mockResolvedValueOnce({
+    (getConnection as Mock).mockResolvedValueOnce({
       release: vi.fn(),
     });
-    (queryDatabase as vi.Mock).mockResolvedValueOnce([]);
+    (queryDatabase as Mock).mockResolvedValueOnce([]);
 
     const res = await request(app)
       .post("/users/login")
