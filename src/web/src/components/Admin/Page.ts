@@ -2,7 +2,7 @@ import { LitElement, html, css, TemplateResult, CSSResultGroup, nothing } from "
 import { customElement, state } from "lit/decorators.js";
 import { OrderItem } from "@shared/types/OrderItem";
 import { ProductService } from "../../services/ProductService";
-import "./Modal";
+import "./modal";
 import "./csv-import-modal";
 
 @customElement("admin-page")
@@ -201,7 +201,7 @@ export class AdminPage extends LitElement {
         } else if (product.categoryId === 2) {
             product.external_product_image_url = null; // Clear external_product_image_url if category is Merchandise
         }
-    
+
         if (product.id) {
             await this.productService.updateProductDetails(product);
         } else {
@@ -210,7 +210,6 @@ export class AdminPage extends LitElement {
         this.isModalOpen = false;
         void this.loadOrderItems();
     }
-    
 
     private async handleDeleteProduct(productId: number): Promise<void> {
         const confirmed: boolean = window.confirm("Are you sure you want to delete this product?");
@@ -236,8 +235,10 @@ export class AdminPage extends LitElement {
                 ${this.orderItems.map(
                     (item) => html`
                         <div class="product-card">
-                            <div class="product-image-container" style="background-image: url('${this.getImageUrl(item)}');">
-                            </div>
+                            <div
+                                class="product-image-container"
+                                style="background-image: url('${this.getImageUrl(item)}');"
+                            ></div>
                             <h3>${item.name}</h3>
                             <p>${item.description}</p>
                             <p><strong>€${item.price}</strong></p>

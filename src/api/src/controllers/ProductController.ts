@@ -13,7 +13,6 @@ export type ProductFormResult = {
     type?: string;
     external_product_image_url: any;
     imagePath: any;
-    
 };
 
 export class ProductController {
@@ -121,7 +120,16 @@ export class ProductController {
      * @returns {Promise<void>}
      */
     public async addProduct(req: Request, res: Response): Promise<void> {
-        const { name, description, price, categoryId, learn, type, imagePath, external_product_image_url }: ProductFormResult = req.body;
+        const {
+            name,
+            description,
+            price,
+            categoryId,
+            learn,
+            type,
+            imagePath,
+            external_product_image_url,
+        }: ProductFormResult = req.body;
 
         let connection: any = null;
         try {
@@ -130,7 +138,7 @@ export class ProductController {
 
             // Set default image path if not provided
             const defaultImagePath: any = imagePath || "assets/productPhotos/default.png";
-            const defaultExternalImageUrl : any = external_product_image_url || "";
+            const defaultExternalImageUrl: any = external_product_image_url || "";
 
             const productInsertSql: string =
                 "INSERT INTO product (name, description, price, categoryId, learn, type, imagePath, external_product_image_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
@@ -160,29 +168,36 @@ export class ProductController {
             }
         }
     }
-    
-    
-        public async updateProductDetails(req: Request, res: Response): Promise<void> {
-            const { id, name, description, price, categoryId, learn, type } = req.body;
-            const parameters: any[] = [name, description, parseFloat(price), parseInt(categoryId, 10), learn, type, id];
-    
-            let connection: any = null;
-            try {
-                connection = await getConnection();
-                const updateSql: string =
-                    "UPDATE product SET name = ?, description = ?, price = ?, categoryId = ?, learn = ?, type = ? WHERE id = ?";
-                await connection.execute(updateSql, parameters);
-                res.status(200).send({ message: "Product updated successfully" });
-            } catch (error) {
-                console.error("Failed to update product:", error);
-                res.status(500).send("Failed to update product.");
-            } finally {
-                if (connection) {
-                    await connection.release();
-                }
+
+    public async updateProductDetails(req: Request, res: Response): Promise<void> {
+        const { id, name, description, price, categoryId, learn, type } = req.body;
+        const parameters: any[] = [
+            name,
+            description,
+            parseFloat(price),
+            parseInt(categoryId, 10),
+            learn,
+            type,
+            id,
+        ];
+
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+            const updateSql: string =
+                "UPDATE product SET name = ?, description = ?, price = ?, categoryId = ?, learn = ?, type = ? WHERE id = ?";
+            await connection.execute(updateSql, parameters);
+            res.status(200).send({ message: "Product updated successfully" });
+        } catch (error) {
+            console.error("Failed to update product:", error);
+            res.status(500).send("Failed to update product.");
+        } finally {
+            if (connection) {
+                await connection.release();
             }
         }
-  /**
+    }
+    /**
      * Imports products from a CSV file.
      * @param req {Request} - The request object, containing the CSV file.
      * @param res {Response} - The response object.
@@ -212,29 +227,36 @@ export class ProductController {
                     await connection.beginTransaction();
 
                     for (const product of products) {
-                        const { name, description, price, categoryId, learn, type, demo_link, external_product_image_url, imagePath } = product;
+                        const { name, description, learn, type, demo_link, external_product_image_url } =
+                            product;
 
-                        // Check if external_product_image_url is provided; if not, generate it
-                        let thumbnailUrl: any = external_product_image_url;
-                        if (!thumbnailUrl && demo_link && demo_link.includes("store.steampowered.com/app/")) {
-                            const match: any = demo_link.match(/app\/(\d+)\//);
+                        // Provide default values for missing fields
+                        const productName = name ? name : "";
+                        const productDescription = description ? description : "";
+                        const productLearn = learn ? learn : null;
+                        const productType = type ? type : "";
+                        const productDemoLink = demo_link ? demo_link : "";
+                        let thumbnailUrl = external_product_image_url ? external_product_image_url : null;
+
+                        if (!thumbnailUrl && productDemoLink.includes("store.steampowered.com/app/")) {
+                            const match = productDemoLink.match(/app\/(\d+)\//);
                             if (match) {
-                                const appId: any = match[1];
+                                const appId = match[1];
                                 thumbnailUrl = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`;
-                            } 
+                            }
                         }
 
-                        const productInsertSql: string =
+                        const productInsertSql =
                             "INSERT INTO product (name, description, price, categoryId, learn, type, demo_link, imagePath, external_product_image_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
                         await connection.execute(productInsertSql, [
-                            name,
-                            description,
-                            price,
-                            categoryId,
-                            learn,
-                            type,
-                            demo_link,
-                            imagePath,
+                            productName,
+                            productDescription,
+                            49.95,
+                            1,
+                            productLearn,
+                            productType,
+                            productDemoLink,
+                            null,
                             thumbnailUrl,
                         ]);
                     }
@@ -258,7 +280,7 @@ export class ProductController {
                 res.status(500).send("Error reading CSV file.");
             });
     }
-    
+
     public async saveSelectedImages(req: Request, res: Response): Promise<void> {
         const { selectedImages } = req.body;
 
@@ -271,7 +293,7 @@ export class ProductController {
             await connection.execute("DELETE FROM selected_images");
 
             // Insert the new selected images
-            const insertQuery:string = "INSERT INTO selected_images (image_id) VALUES (?)";
+            const insertQuery: string = "INSERT INTO selected_images (image_id) VALUES (?)";
             for (const imageId of selectedImages) {
                 await connection.execute(insertQuery, [imageId]);
             }
