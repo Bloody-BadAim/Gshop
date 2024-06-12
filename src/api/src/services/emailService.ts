@@ -1,4 +1,4 @@
-import { api } from "@hboictcloud/api";
+/*import { api } from "@hboictcloud/api";
 
 api.configure({
     url: "https://api.hbo-ict.cloud",
@@ -6,6 +6,7 @@ api.configure({
     database: "pb4b2324_qiiceeliihoo49_live",
     environment: "live",
 });
+*/
 
 // export async function sendEmail(): Promise<void> {
 //     try {
