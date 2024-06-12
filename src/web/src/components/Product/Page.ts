@@ -39,6 +39,9 @@ export class ProductPage extends LitElement {
     @query("#modal")
     private modal!: HTMLDivElement;
 
+    @property({ type: String })
+    private learn: string = "";
+
     public connectedCallback(): void {
         super.connectedCallback();
         void this.fetchData();
@@ -64,6 +67,7 @@ export class ProductPage extends LitElement {
             this.imageUrl = this.getImageUrl(data);
             this.productType = data.categoryName;
             this.demoLink = data.demo_link;
+            this.learn = data.learn;
 
             console.log(data);
         } catch (error) {
@@ -334,6 +338,16 @@ export class ProductPage extends LitElement {
         .show {
             display: block;
         }
+
+        .learn-label {
+            background-color: #f0f8ff;
+            border: 1px solid #d1e7dd;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #0c5460;
+        }
     `;
 
     protected renderBreadcrumb(): TemplateResult {
@@ -388,6 +402,10 @@ export class ProductPage extends LitElement {
                         <div class="details-container">
                             <h1>${this.title}</h1>
                             <div class="price">€${this.price.toFixed(2)}</div>
+                            ${this.learn
+                                ? html`<div class="learn-label">What do I learn? ${this.learn}</div>`
+                                : ""}
+
                             <p>${this.description}</p>
                             <div id="order-container">
                                 <div class="quantity-container">
@@ -496,4 +514,3 @@ export class ProductPage extends LitElement {
         }
     }
 }
-
