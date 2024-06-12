@@ -16,10 +16,8 @@ import "./Admin/Page";
 import "./RootModal";
 import { RouterPage } from "../utils/RouterPage";
 import { MerchItem } from "@shared/types/merchItem";
-
 @customElement("webshop-root")
 export class Root extends LitElement {
-    [x: string]: any;
     public static styles = css`
         .service {
             background-color: rgb(54, 62, 152);
@@ -163,7 +161,10 @@ export class Root extends LitElement {
             text-transform: uppercase;
             border-radius: 15px;
         }
-       
+        /* .nameDisplay{
+        background-color: #373e98;
+            color: #ffffff;
+        } */
 
         .button-container {
             display: flex;
@@ -734,6 +735,7 @@ export class Root extends LitElement {
             }
         }
     `;
+     [x: string]: any;
     @state()
     private _orderItems: OrderItem[] = [];
 
@@ -744,6 +746,10 @@ export class Root extends LitElement {
     private _isAdmin: boolean = false;
     @state()
     private _filteredOrderItems: OrderItem[] = [];
+
+    @state()
+    private _displayName:UserService | undefined;
+    
 
 
     @state()
@@ -765,6 +771,11 @@ export class Root extends LitElement {
 
     @state()
     private _selectedImageIds: number[] = [];
+    
+    @state()
+    public name: string = "";
+    
+   
 
     public setCurrentProductId(id: number): void {
         this._currentProductId = id;
@@ -779,6 +790,7 @@ export class Root extends LitElement {
         await this.getWelcome();
         await this.loadProducts();
         await this.loadSelectedImages();
+        await this.nameDisplay();
         // this._getUserLoggedInStatus();
     }
 
@@ -808,7 +820,21 @@ export class Root extends LitElement {
             this._currentProductId = exactMatch.id;
             this.switchPage(RouterPage.ProductPage);
         }
-    }   
+    }  
+    private async nameDisplay(): Promise<void> {
+        try {
+            this.isLoading = true;
+
+            const data: any = await this._userService.getUserData();
+            
+            this.name = (data[0].name).split(" ")[0];
+
+            this.isLoading = false;
+        } catch (error) {
+           
+            this.isLoading = false;
+        }
+    } 
 
 
     private async getWelcome(): Promise<void> {
@@ -1035,10 +1061,14 @@ export class Root extends LitElement {
                                     }}>
                                         <img src="/assets/img/profile-logo.png" alt="Profile" class="profile-image" />
                                     </a>
+                                    
                                     .`
                                     : nothing}
+                                     <h3 class="nameDisplay">${this.name}</h3>
                                 </div>
+                               
                             </form>
+                            
                             <ul class="navbar-links">
                                
                                 <a
