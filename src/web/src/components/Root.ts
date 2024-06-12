@@ -21,7 +21,12 @@ import { MerchItem } from "@shared/types/merchItem";
 export class Root extends LitElement {
     [x: string]: any;
     public static styles = css`
-       .profile-image {
+        .service {
+            background-color: rgb(54, 62, 152);
+            color: white;
+            text-align: center;
+        }
+        .profile-image {
     width: 40px;
     height: 40px;
 }
@@ -31,27 +36,25 @@ export class Root extends LitElement {
     height: 40px;
 }
 
-.headerImage {
-    background-color: white;
-    display: flex;
-    justify-content: center;
-    padding: 20px 0;
-}
-
-.selectbtn {
-    display: flex;
-    justify-content: center;
-    padding: 20px 0;
-}
-
-.imageBackground {
-    width: 70%;
-    height: auto;
-    overflow: auto;
-    justify-content: center;
-    align-items: center;
-    margin: 0 auto;
-}
+        .headerImage {
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+        }
+        .selectbtn {
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+        }
+        .imageBackground {
+            width: 70%;
+            height: auto;
+            overflow: auto;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+        }
 
         button {
             position: relative;
@@ -85,42 +88,6 @@ export class Root extends LitElement {
             gap: 16px;
             max-width: 100%;
         }
-button {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 20px;
-    background-color: #373e98;
-    color: #ffffff;
-    font-family: "Arial", sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    border-radius: 30px;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
-    margin-top: 20px;
-    transition: background-color 0.3s, transform 0.3s;
-}
-
-button:hover {
-    background-color: #4a4fbf;
-}
-
-.footer-section {
-    display: inline-block;
-    margin: 70px;
-}
-
-.footer {}
-
-.order-items {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-}
 
         .order-item {
             padding: 15px;
@@ -157,12 +124,12 @@ button:hover {
             border-radius: 20px;
             padding: 70px;
             margin: 0 auto;
+            /* background-image: url("/public/assets/img/homepageAchtergrond.png"); */
             background-repeat: no-repeat;
             background-size: cover;
             background-position: center center;
         }
-
-.shop-button {
+        .shop-button {
     display: inline-block; /* Dit zorgt ervoor dat de knop zijn width behoudt en gecentreerd kan worden met 'text-align' */
     padding: 15px 30px;
     background-color: rgb(54, 62, 152);
@@ -194,11 +161,11 @@ button:hover {
             display: flex;
         }
 
-.button-container {
-    display: flex;
-    justify-content: center; /* Horizontaal centreren */
-    margin: 20px 0; /* Voeg wat verticale marge toe */
-}
+        .button-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
 
         .search input[type="text"] {
             margin-right: 20px;
@@ -221,15 +188,15 @@ button:hover {
             letter-spacing: 1px;
         }
 
-main {
-    padding: 10px;
-}
+        main {
+            padding: 10px;
+        }
 
-.copyright {
-    background-color: #ecae20;
-    padding: 10px;
-    text-align: center;
-}
+        .copyright {
+            background-color: #ecae20;
+            padding: 10px;
+            text-align: center;
+        }
 
         .items-container {
             display: flex;
@@ -245,23 +212,23 @@ main {
             gap: 10px;
         }
 
-nav .logo img {
-    width: auto;
-    height: 100px;
-    cursor: pointer;
-}
+        nav .logo img {
+            width: auto;
+            height: 100px;
+            cursor: pointer;
+        }
 
-.shoppingCart {
-    height: 40px;
-    width: auto;
-    float: right;
-}
+        .shoppingCart {
+            height: 40px;
+            width: auto;
+            float: right;
+        }
 
-.form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
 
         .form label {
             display: block;
@@ -286,7 +253,7 @@ nav .logo img {
         .items-container {
             background-color: rgb(54, 62, 152);
         }
-.navbar {
+        .navbar {
     background-color: white; /* Blauwe achtergrondkleur */
     overflow: hidden; /* Om ervoor te zorgen dat de inhoud niet uitsteekt */
     border-radius: 8px;
@@ -307,29 +274,29 @@ nav .logo img {
     justify-content: space-between;
 }
 
-.items-container {
-    background-color: rgb(54, 62, 152);
-}
-
-.navbar-links {
-    display: flex;
+            .items-container {
+                background-color: rgb(54, 62, 152);
+            }
+    
+        .navbar-links {
+            display: flex;
     gap: 2px;
     margin: 0;
     padding:0px;
     font-size: medium;
-}
+        }
 
-ul .navbar-links a {
-    color: #fff;
-    text-decoration: none;
-}
+        ul .navbar-links a {
+            color: #fff;
+            text-decoration: none;
+        }
 
-.nav-shop {
-    margin: 20px;
-    flex-grow: 1;
-}
+        .nav-shop {
+            margin: 20px;
+            flex-grow: 1;
+        }
 
-.search-bar {
+        .search-bar {
     width: 70vw;
     margin-bottom: 30px;
     align-items: center;
@@ -350,7 +317,44 @@ ul .navbar-links a {
     /* Gebruik dezelfde border als in Figma */
     border-color:white; /* Pas dit aan naar de border kleur van Figma */
 }
+       
+.footer-column h3 {
+            text-transform: uppercase;
+            color: #ecae20;
+            font-family: Inter;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 150%;
+        
+        }
 
+        .footer-content {
+            color: #ecae20;
+            display: flex;
+            justify-content: left;
+            margin-left: 1px;
+            flex-direction: row;
+            min-height: fit-content;
+        }
+
+        .footer-column {
+            margin-top: 14px;
+            padding: 0px 10px;
+            border-right: 2px solid #ffffff;
+            border-radius: 1px;
+            min-width: 0;
+            flex-grow: 1;
+        }
+
+        .footer-column ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 5px;
+        }
 
         .footer-column h3 {
             text-transform: uppercase;
@@ -363,62 +367,25 @@ ul .navbar-links a {
         
         }
 
-.footer-content {
-    color: #ecae20;
-    display: flex;
-    justify-content: left;
-    margin-left: 1px;
-    flex-direction: row;
-    min-height: fit-content;
-}
+        .footer-column:last-child {
+            border: none;
+        }
 
-.footer-column {
-    margin-top: 14px;
-    padding: 0px 10px;
-    border-right: 2px solid #ffffff;
-    border-radius: 1px;
-    min-width: 0;
-    flex-grow: 1;
-}
+        .footer-column:first-child {
+            padding-left: 0;
+        }
 
-.footer-column ul {
-    list-style-type: none;
-    padding: 0;
-}
+        .footer-link {
+            color: #ecae20;
+            font-family: Inter;
+            font-size: 13px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 150%;
 
-.footer-column ul li {
-    margin-bottom: 5px;
-}
-
-.footer-column h3 {
-    text-transform: uppercase;
-    color: #ecae20;
-    font-family: Inter;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: 150%;
-}
-
-.footer-column:last-child {
-    border: none;
-}
-
-.footer-column:first-child {
-    padding-left: 0;
-}
-
-.footer-link {
-    color: #ecae20;
-    font-family: Inter;
-    font-size: 13px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 150%;
-    text-transform: capitalize;
-}
-
-.nav-search {
+            text-transform: capitalize;
+        }
+        .nav-search {
     display: flex;
     align-items: center; /* Vertically align items in the center */
 }
@@ -433,7 +400,6 @@ ul .navbar-links a {
     align-items: center; /* Vertically align items in the center */
 }
 
-        
 
         .breadcrumb {
             display: flex;
@@ -788,17 +754,6 @@ ul .navbar-links a {
 
     @state()
     private _isAdmin: boolean = false;
-
-    @state()
-    private _selectedImagePaths: string[] = [];
-     // State to hold the list of order items
-    @state()
-    private orderItems: OrderItem[] = [];
-
-    // State to track the selected category
-    @state()
-    private selectedCategory?: 1 | 2;
-
     @state()
     private _filteredOrderItems: OrderItem[] = [];
 
@@ -866,6 +821,7 @@ ul .navbar-links a {
             this.switchPage(RouterPage.ProductPage);
         }
     }   
+
 
     private async getWelcome(): Promise<void> {
         const result: UserHelloResponse | undefined = await this._userService.getWelcome();
@@ -969,7 +925,7 @@ ul .navbar-links a {
                 return this.renderCartPage();
             case RouterPage.AdminPage:
                 return this.renderAdminPage();
-            case RouterPage.ProfilePage:
+                case RouterPage.ProfilePage:
                 return this.renderProfilePage();
             default:
                 return this.renderHome();
@@ -1075,17 +1031,17 @@ ul .navbar-links a {
                         <div class="navigation">
                             <form
                                 class="nav-search"
-                                @submit=${(e: Event) => e.preventDefault()}
-                            > 
+                                @submit=${(e: Event):void => e.preventDefault()}
+                            >
                                 <input type="text" placeholder="Search for products.." class="search-bar" @input=${this.handleSearchInput} />
                                 <div class="icons">
-                                    <a href="#" @click=${(e: Event) => {
+                                    <a href="#" @click=${(e: Event):void => {
                                         e.stopPropagation();
                                         this.switchPage(RouterPage.CartPage);
                                     }}><img src="/assets/img/shoppingcartlogo.png" alt="Cart" class="shopping-cart-image" /></a>
                                    ${this._isLoggedIn
                                     ? html`
-                                   <a href="#" @click=${(e: Event) => {
+                                   <a href="#" @click=${(e: Event):void => {
                                         e.stopPropagation();
                                         this.switchPage(RouterPage.ProfilePage);
                                     }}>
@@ -1094,7 +1050,7 @@ ul .navbar-links a {
                                     .`
                                     : nothing}
                                 </div>
-                            </form>   
+                            </form>
                             <ul class="navbar-links">
                                
                                 <a
@@ -1103,6 +1059,13 @@ ul .navbar-links a {
                                         this.switchPage(RouterPage.ProductCataloguePage);
                                     }}
                                     >Catalogue</a
+                                >
+                                <a
+                                    href="#"
+                                    @click=${(): void => {
+                                        this.switchPage(RouterPage.CartPage);
+                                    }}
+                                    >Shopping Cart</a
                                 >
                                 ${this._isLoggedIn
                                     ? nothing
@@ -1178,39 +1141,32 @@ ul .navbar-links a {
                   `
                 : nothing}
         `;
-    }
+         }
     
     
 
-    // Event handler for category selection
-    private async handleCategoryClick(categoryId: number): Promise<void> {
-        await this.loadOrderItems(categoryId);
-        console.log(categoryId);
+         // Event handler for category selection
+         private async handleCategoryClick(categoryId: number): Promise<void> {
+             await this.loadOrderItems(categoryId);
+             console.log(categoryId);
+         }
+     
+         
+          private handleViewAllClick(): void {
+                 this.switchPage(RouterPage.ProductCataloguePage);
+                 void this.handleCategoryClick(2);
     }
-
-    
-     private handleViewAllClick(): void {
-            this.switchPage(RouterPage.ProductCataloguePage);
-            void this.handleCategoryClick(2);
-        }
 
     private renderHome(): TemplateResult {
-        // Load selected images from local storage
-        const storedImageIds: string | null = localStorage.getItem("selectedImageIds");
-        if (storedImageIds) {
-            this._selectedImageIds = JSON.parse(storedImageIds);
-        }
-
-        const selectedOrderItems: OrderItem[] = this._orderItems.filter((item) =>
-            this._selectedImageIds.includes(item.id)
-        );
+        const selectedOrderItems: OrderItem[] = this._orderItems
+            .filter((item) => this._selectedImageIds.includes(item.id))
+            .slice(0, 3); // Ensure only top 3 items are selected
         const orderItems: TemplateResult[] = selectedOrderItems.map((e) => this.renderOrderItem(e));
 
         const selectedMerchItems: OrderItem[] = this._merchItems
             .filter((item) => this._selectedImageIds.includes(item.id))
             .slice(0, 3); // Ensure only top 3 items are selected
         const merchItems: TemplateResult[] = selectedMerchItems.map((e) => this.renderOrderItem(e));
-       
 
         return html`
             <div>
