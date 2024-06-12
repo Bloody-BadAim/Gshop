@@ -9,7 +9,7 @@ import { UserHelloResponse } from "@shared/responses/UserHelloResponse";
 import { getErrorMessage } from "../utils/errorUtiles";
 
 export class UserController {
-    name: string;
+    public name: string | undefined;
     public async register(req: Request, res: Response): Promise<void> {
         const formModel: UserRegisterFormModel = req.body as UserRegisterFormModel;
 
@@ -40,42 +40,42 @@ export class UserController {
 
     public async login(req: Request, res: Response): Promise<void> {
         const formModel: UserLoginFormModel = req.body as UserLoginFormModel;
-
+    
         console.log("Received login request with formModel:", formModel); // Log formModel for debugging
-
+    
         if (!formModel.email || !formModel.password) {
             res.status(400).json({ message: "Email and password are required." });
             return;
         }
-
+    
         let connection: any = null;
         try {
             connection = await getConnection();
             const userResult: UserData[] = await queryDatabase<UserData[]>(connection, "SELECT * FROM user WHERE email = ?", [formModel.email]);
-
+    
             console.log("User result from database:", userResult); // Log the userResult for debugging
-
+    
             if (userResult.length === 0) {
                 res.status(400).json({ message: "User not found" });
                 return;
             }
-
+    
             const user: UserData = userResult[0];
             const passwordMatch: boolean = bcrypt.compareSync(formModel.password, user.password);
-
+    
             console.log("Password match result:", passwordMatch); // Log the password comparison result
-
+    
             if (!passwordMatch) {
                 res.status(400).json({ message: "Incorrect password" });
                 return;
             }
-
+    
             const payload: CustomJwtPayload = { userId: user.id };
-            const token: string = jwt.sign(payload, process.env.JWT_SECRET_KEY, { expiresIn: "1h" });
-
+            const token: string = jwt.sign(payload, process.env.JWT_SECRET_KEY , { expiresIn: "1h" });
+    
             res.json({ token });
         } catch (error) {
-            console.error("Failed to login user:", getErrorMessage(error), error); // Add error logging
+            console.error("Failed to login user:", getErrorMessage(error));
             res.status(500).json({ message: "Internal server error", error: getErrorMessage(error) });
         } finally {
             if (connection) {
@@ -83,6 +83,7 @@ export class UserController {
             }
         }
     }
+    
 
     public async hello(req: Request, res: Response): Promise<void> {
         console.log("User data in request:", req.user);
@@ -125,15 +126,7 @@ export class UserController {
         }
     }
 
-    // eslint-disable-next-line @typescript-eslint/require-await
-    public async logout(_: Request, res: Response): Promise<void> {
-        res.json({
-            message: "You are logged out.",
-        });
-    }
     
-    
-
     public async updateUserData(req: Request, res: Response): Promise<void> {
         const authHeader: string | undefined = req.headers["authorization"];
         const token: string | undefined = authHeader && authHeader.split(" ")[1];
@@ -280,4 +273,12 @@ export class UserController {
             console.error("Failed to fetch user data:", getErrorMessage(error));
             res.status(500).json({ message: "Internal server error", error: getErrorMessage(error) });
         }
+}
+
+    // eslint-disable-next-line @typescript-eslint/require-await
+    public async logout(_: Request, res: Response): Promise<void> {
+        res.json({
+            message: "You are logged out.",
+        });
+    }
 }
