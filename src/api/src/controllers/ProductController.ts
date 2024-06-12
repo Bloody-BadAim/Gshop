@@ -289,10 +289,10 @@ export class ProductController {
             connection = await getConnection();
             await connection.beginTransaction();
 
-            // Clear the existing selected images
+        
             await connection.execute("DELETE FROM selected_images");
 
-            // Insert the new selected images
+
             const insertQuery: string = "INSERT INTO selected_images (image_id) VALUES (?)";
             for (const imageId of selectedImages) {
                 await connection.execute(insertQuery, [imageId]);
