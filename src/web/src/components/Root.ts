@@ -27,14 +27,20 @@ export class Root extends LitElement {
             text-align: center;
         }
         .profile-image {
-    width: 40px;
-    height: 40px;
-}
+        width: 40px;
+        height: 40px;
+        }
+        .profile-image:hover {
+                    transform: scale(1.1); /* Scale effect on hover */
+                }   
 
-.shopping-cart-image {
-    width: 40px;
-    height: 40px;
-}
+        .shopping-cart-image {
+            width: 40px;
+            height: 40px;
+        }
+        .shopping-cart-image:hover {
+                    transform: scale(1.1); /* Scale effect on hover */
+                }  
 
         .headerImage {
             background-color: white;
@@ -130,21 +136,21 @@ export class Root extends LitElement {
             background-position: center center;
         }
         .shop-button {
-    display: inline-block; /* Dit zorgt ervoor dat de knop zijn width behoudt en gecentreerd kan worden met 'text-align' */
-    padding: 15px 30px;
-    background-color: rgb(54, 62, 152);
-    color: rgb(236, 174, 31);
-    font-size: 1.5em;
-    margin-top: 20px;
-    border: none;
-    cursor: pointer;
-    text-transform: uppercase;
-    border-radius: 15px;
-}
+            display: inline-block; /* Dit zorgt ervoor dat de knop zijn width behoudt en gecentreerd kan worden met 'text-align' */
+            padding: 15px 30px;
+            background-color: rgb(54, 62, 152);
+            color: rgb(236, 174, 31);
+            font-size: 1.5em;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            border-radius: 15px;
+        }
 
-.search {
-    display: flex; /* Zorgt ervoor dat de input en de knop naast elkaar worden weergegeven */
-}
+        .search {
+            display: flex; /* Zorgt ervoor dat de input en de knop naast elkaar worden weergegeven */
+        }
         .shop-button {
             display: inline-block;
             padding: 15px 30px;
@@ -157,9 +163,7 @@ export class Root extends LitElement {
             text-transform: uppercase;
             border-radius: 15px;
         }
-        .search {
-            display: flex;
-        }
+       
 
         .button-container {
             display: flex;
@@ -997,14 +1001,14 @@ export class Root extends LitElement {
             <header>
                 <div class="wrapper">
                     <nav class="navbar">
-                    <div
-                            class="navbar-logo"
-                            @click=${(): void => {
-                                this._currentPage = RouterPage.Home;
-                            }}
-                        >
-                            <a href="#">
+                    <div class="navbar-logo" >
+                           
+                    <a href="#" @click=${(e: Event):void => {
+                                        e.stopPropagation();
+                                        this.switchPage(RouterPage.Home);
+                                    }}>
                                 <img src="/assets/img/logo.png" alt="Logo" class="logo" />
+                                
                             </a>
                         </div>
                         <!-- <div class="breadcrumb">
@@ -1044,13 +1048,7 @@ export class Root extends LitElement {
                                     }}
                                     >Catalogue</a
                                 >
-                                <a
-                                    href="#"
-                                    @click=${(): void => {
-                                        this.switchPage(RouterPage.CartPage);
-                                    }}
-                                    >Shopping Cart</a
-                                >
+                               
                                 ${this._isLoggedIn
                                     ? nothing
                                     : html`<a href="#" @click=${(): void => this.switchPage(RouterPage.Login)}
