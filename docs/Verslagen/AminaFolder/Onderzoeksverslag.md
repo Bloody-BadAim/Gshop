@@ -1,4 +1,4 @@
-##Samenvatting
+#Samenvatting
 
 Dit onderzoeksverslag richt zich op het omgaan met datalekken binnen webshops, die middels configuratiefouten tot stand zijn gekomen. Het biedt inzicht in de procedures en best practices die essentieel zijn voor detectie, rapportage, respons én preventie van dergelijke incidenten. Door middel van real-time monitoring, logmanagement en kwetsbaarheidsscans, kunnen webshops snel en adequaat reageren op dergelijke datalekken. 
 Het naleven van wettelijke verplichtingen helpt eveneens bij het behouden van klantvertrouwen. 
