@@ -1,4 +1,7 @@
 import { PoolConnection, Pool, createPool, Connection } from "mysql2/promise";
+import dotenv from "dotenv";
+
+dotenv.config();  // Load environment variables from .env file
 
 let connectionPool: Pool;
 
@@ -14,16 +17,22 @@ export async function queryDatabase<T = any>(
     query: string,
     ...values: any[]
 ): Promise<T> {
-    const queryResult: any = await connection.query(query, values);
-    return queryResult[0] as T;
+    try {
+        const queryResult: any = await connection.query(query, values);
+        return queryResult[0] as T;
+    } catch (error) {
+        console.error("Error executing query:", error);
+        throw error;
+    }
 }
 
 /**
  * Retrieves a connection from the connection pool. If the connection pool does not exist, it creates one.
  * @returns {Promise<PoolConnection>} - A promise that resolves to a database connection.
  */
-export function getConnection(): Promise<PoolConnection> {
+export async function getConnection(): Promise<PoolConnection> {
     if (!connectionPool) {
+        console.log("Creating new connection pool...");
         connectionPool = createPool({
             host: process.env.DB_HOST,
             port: parseInt(process.env.DB_PORT as string),
@@ -34,5 +43,22 @@ export function getConnection(): Promise<PoolConnection> {
         });
     }
 
-    return connectionPool.getConnection();
+    try {
+        console.log("Getting connection from pool...");
+        return await connectionPool.getConnection();
+    } catch (error) {
+        console.error("Error getting connection from pool:", error);
+        throw error;
+    }
 }
+
+// Testing connection
+void (async (): Promise<void> => {
+    try {
+        const connection: PoolConnection = await getConnection();
+        console.log("Connection successful:", connection);
+        connection.release(); // Release the connection back to the pool
+    } catch (error) {
+        console.error("Connection test failed:", error);
+    }
+})();
