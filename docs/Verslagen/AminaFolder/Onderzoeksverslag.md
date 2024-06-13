@@ -31,6 +31,7 @@ De bijbehorende deelvragen zijn als volgt:
 2.	Welke verplichtingen hebben webshops met betrekking tot het melden van datalekken die voortkomen uit onjuist geconfigureerde systemen aan hun gebruikers?
 3.	Hoe kunnen organisaties effectief reageren op datalekken die door configuratiefouten ontstaan.
 4.	Welke best practices worden aanbevolen door experts op het gebied van cybersecurity voor het voorkomen van datalekken door onjuist geconfigureerde systemen?
+
 Door deze deelvragen te beantwoorden, biedt dit verslag een helder inzicht in hoe webshops kunnen omgaan met datalekken. Het doel is om de problemen rondom datalekken te analyseren en kennis op te doen over de beste aanpak.
 
 
