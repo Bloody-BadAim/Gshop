@@ -6,7 +6,7 @@ Het is belangrijk om alle aspecten van cybersecurity te bekijken, zoals het cont
 
 
 
-##Inleiding##
+## Inleiding ##
 
 Met de voortdurende digitalisering van bedrijfsprocessen en de groeiende hoeveelheid gevoelige informatie die online wordt opgeslagen, is het risico op datalekken een steeds groter probleem geworden voor organisaties wereldwijd. Een datalek (oftewel een incident waarbij ongeautoriseerde toegang van vertrouwelijke informatie plaatsvindt) kan verstrekkende gevolgen hebben voor zowel de betrokken organisatie, als de individuen wiens gegevens zijn aangetast.
 Het effectief omgaan met een datalek is cruciaal om de impact te beperken en het vertrouwen van de belanghebbenden te behouden. Dit vereist een doordachte set procedures en richtlijnen die organisaties in staat stellen om snel en effectief te reageren op incidenten.
