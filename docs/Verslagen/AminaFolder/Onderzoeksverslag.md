@@ -1,3 +1,14 @@
+# titel
+
+**Procedures in geval van een datalek**
+
+*Door: Amina Chakiri*
+
+*HBO-ICT*
+
+*Datum: 13 juni 24*
+
+
 ## Samenvatting ##
 
 Dit onderzoeksverslag richt zich op het omgaan met datalekken binnen webshops, die middels configuratiefouten tot stand zijn gekomen. Het biedt inzicht in de procedures en best practices die essentieel zijn voor detectie, rapportage, respons én preventie van dergelijke incidenten. Door middel van real-time monitoring, logmanagement en kwetsbaarheidsscans, kunnen webshops snel en adequaat reageren op dergelijke datalekken. 
@@ -114,4 +125,4 @@ Team, H. (2022, May 5). Internal Controls and Data Security: How to develop cont
 Van De Rotten, W. (2024, May 30). Het NIST-Framework; het Cybersecurity Framework om je IT te verbeteren. hands on ict. https://www.handsonict.nl/kennis-media/blogs/het-nist-framework-het-cybersecurity-framework-om-je-it-te-verbeteren
 What’s security monitoring in cybersecurity? | Splunk. (n.d.). Splunk. https://www.splunk.com/en_us/blog/learn/security-monitoring.html
 
-(In word zag dit er normaal uit)
+(In word zag dit er normaal uit en was het ook echt een lijst)
