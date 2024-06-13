@@ -114,4 +114,4 @@ Team, H. (2022, May 5). Internal Controls and Data Security: How to develop cont
 Van De Rotten, W. (2024, May 30). Het NIST-Framework; het Cybersecurity Framework om je IT te verbeteren. hands on ict. https://www.handsonict.nl/kennis-media/blogs/het-nist-framework-het-cybersecurity-framework-om-je-it-te-verbeteren
 What’s security monitoring in cybersecurity? | Splunk. (n.d.). Splunk. https://www.splunk.com/en_us/blog/learn/security-monitoring.html
 
-
+(In word zag dit er normaal uit)
