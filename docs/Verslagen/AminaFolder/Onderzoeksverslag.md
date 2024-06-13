@@ -1,12 +1,15 @@
-# Onderzoeksverslag
+# Procedures in geval van een datalek
 
-**Procedures in geval van een datalek**
+*Naam: Amina Chakiri*
 
-*Door: Amina Chakiri*
+*Studentennummer: 500898129*
 
-*HBO-ICT*
+Opleiding: HBO-ICT
 
-*Datum: 13 juni 2024*
+*Begeleiders: Rob Kiebert, Chrissy Ooteman*
+
+*Datum: 13-06-2024*
+
 
 
 ## Samenvatting ##
