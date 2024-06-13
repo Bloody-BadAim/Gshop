@@ -6,7 +6,7 @@
 
 *HBO-ICT*
 
-*Datum: 13 juni 24*
+*Datum: 13 juni 2024*
 
 
 ## Samenvatting ##
