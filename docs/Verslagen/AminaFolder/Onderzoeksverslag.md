@@ -1,4 +1,4 @@
-#Samenvatting
+## Samenvatting ##
 
 Dit onderzoeksverslag richt zich op het omgaan met datalekken binnen webshops, die middels configuratiefouten tot stand zijn gekomen. Het biedt inzicht in de procedures en best practices die essentieel zijn voor detectie, rapportage, respons én preventie van dergelijke incidenten. Door middel van real-time monitoring, logmanagement en kwetsbaarheidsscans, kunnen webshops snel en adequaat reageren op dergelijke datalekken. 
 Het naleven van wettelijke verplichtingen helpt eveneens bij het behouden van klantvertrouwen. 
@@ -21,7 +21,7 @@ Door deze deelvragen te beantwoorden, biedt dit verslag een helder inzicht in ho
 
 
 
-##Wat zijn de huidige standaardprocedures voor het detecteren en rapporteren van datalekken veroorzaakt door onjuist geconfigureerde databases binnen webshops?##
+## Wat zijn de huidige standaardprocedures voor het detecteren en rapporteren van datalekken veroorzaakt door onjuist geconfigureerde databases binnen webshops? ##
 
 Wanneer een webshop wordt geconfronteerd met een datalek veroorzaakt door onjuist geconfigureerde systemen, is het cruciaal om de juiste stappen te volgen om de schade te beperken en toekomstige incidenten te voorkomen. Deze procedure begint met het detecteren van het datalek en gaat vervolgens over naar het rapporteren ervan.
 
@@ -36,7 +36,7 @@ Zodra een datalek is gedetecteerd, wordt het incident onmiddellijk intern gerapp
 Tijdens het incidentresponseproces wordt alle relevante informatie gedocumenteerd. Dit omvat logboeken, gespreksnotities en analyses van de getroffen systemen. Transparante communicatie binnen het team is cruciaal om ervoor te zorgen dat iedereen op de hoogte is van de voortgang en bevindingen. Na de voorlopige analyse stelt het incident response team een gedetailleerd intern rapport op. Dit rapport bevat een beschrijving van de misconfiguratie en hoe deze is ontdekt, de aard en omvang van de blootgestelde gegevens, de genomen onmiddellijke maatregelen om verdere schade te voorkomen én aanbevelingen voor herstel en preventie. (Een Cybersecurity Incident Response Plan Als Onderdeel Van Jouw Bedrijfscontinuïteitplannen, n.d.)
 Afhankelijk van de ernst van het datalek kan het incident worden geëscaleerd naar hoger management. Het managementteam beslist over verdere stappen, waaronder het informeren van externe partijen zoals toezichthoudende autoriteiten en de getroffen gebruikers. (MacKay, 2023)
  
-##Welke verplichtingen hebben webshops met betrekking tot het melden van datalekken die voortkomen uit onjuist geconfigureerde systemen aan hun gebruikers?##
+## Welke verplichtingen hebben webshops met betrekking tot het melden van datalekken die voortkomen uit onjuist geconfigureerde systemen aan hun gebruikers? ##
 
 Na het succesvol detecteren en rapporteren van de datalek, is het van essentieel belang om verdere acties te ondernemen. Dit wordt gedaan om de impact te minimaliseren en het vertrouwen van belanghebbenden te behouden. Deze volgende stap omvat het benaderen van gebruikers en de relevante toezichthoudende instanties, om hen op de hoogte te stellen van het incident.
 
@@ -56,7 +56,7 @@ Daarnaast moeten webshops verschillende communicatiekanalen gebruiken om gebruik
 
 
 
-##Hoe kunnen webshops effectief reageren op datalekken die door configuratiefouten ontstaan.##
+## Hoe kunnen webshops effectief reageren op datalekken die door configuratiefouten ontstaan. ##
 
 Na het detecteren, rapporteren en melden van een datalek, is de laatste stap in de procedure het effectief reageren. Hiermee wordt verdere schade beperkt en worden toekomstige incidenten voorkomen.
 
@@ -82,7 +82,7 @@ Het voorkomen van dergelijke datalekken vereist een proactieve aanpak en het vol
 Door deze best practices te implementeren en op te volgen, kunnen webshops hun weerbaarheid tegen datalekken, die uit configuratiefouten voortkomen, vergroten en effectief voorkomen dat dergelijke incidenten zich voordoen.
 
  
-##Conclusie##
+## Conclusie ##
 Het onderzoek naar de procedures en best practices voor het omgaan met datalekken binnen webshops die voortkomen uit configuratiefouten, biedt inzicht in de complexiteit van dit probleem en de benodigde maatregelen voor een effectieve aanpak. Door de beantwoording van de deelvragen is er een duidelijk beeld ontstaan van hoe webshops kunnen omgaan met dergelijke datalekken.
 De huidige standaardprocedures voor detectie, rapportage, respons en preventie van datalekken die voortkomen uit configuratiefouten zijn essentieel gebleken. Real-time monitoring, logmanagement, kwetsbaarheidsscans en een goed gedefinieerd incident response protocol, vormen de basis van deze procedures. Deze benadering stelt webshops in staat om snel en adequaat te reageren op datalekken en zo de schade te beperken.
 Het voldoen aan wettelijke verplichtingen, zoals het tijdig melden van datalekken aan gebruikers, is niet alleen cruciaal vanuit juridisch oogpunt, maar draagt ook bij aan het behouden van vertrouwen en geloofwaardigheid bij klanten.
@@ -92,7 +92,7 @@ In conclusie benadrukt dit onderzoek het belang van een holistische benadering v
 
 
 
-##Literatuurlijst##
+## Literatuurlijst ##
 
 7 Cybersecurity frameworks that help reduce cyber risk (List & Resources). (n.d.). Bitsight. https://www.bitsight.com/blog/7-cybersecurity-frameworks-to-reduce-cyber-risk
 Binar, M. (2024, April 3). Security misconfiguration Vulnerabilities: Risks, impacts, and prevention. Kiteworks | Your Private Content Network. https://www.kiteworks.com/risk-compliance-glossary/security-misconfigurations/
