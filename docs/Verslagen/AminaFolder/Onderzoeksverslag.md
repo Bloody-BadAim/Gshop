@@ -7,6 +7,7 @@ Het is belangrijk om alle aspecten van cybersecurity te bekijken, zoals het cont
 
 
 ##Inleiding##
+
 Met de voortdurende digitalisering van bedrijfsprocessen en de groeiende hoeveelheid gevoelige informatie die online wordt opgeslagen, is het risico op datalekken een steeds groter probleem geworden voor organisaties wereldwijd. Een datalek (oftewel een incident waarbij ongeautoriseerde toegang van vertrouwelijke informatie plaatsvindt) kan verstrekkende gevolgen hebben voor zowel de betrokken organisatie, als de individuen wiens gegevens zijn aangetast.
 Het effectief omgaan met een datalek is cruciaal om de impact te beperken en het vertrouwen van de belanghebbenden te behouden. Dit vereist een doordachte set procedures en richtlijnen die organisaties in staat stellen om snel en effectief te reageren op incidenten.
 Dit onderzoeksverslag richt zich op de procedures en best practices voor het omgaan met datalekken binnen webshops die uit configuratiefouten voortkomen. Hierbij wordt specifiek gekeken naar hoe webwinkels detectie, transparantie, respons en verbetering kunnen integreren in hun benadering van zulke lekken.
@@ -21,6 +22,7 @@ Door deze deelvragen te beantwoorden, biedt dit verslag een helder inzicht in ho
 
 
 ##Wat zijn de huidige standaardprocedures voor het detecteren en rapporteren van datalekken veroorzaakt door onjuist geconfigureerde databases binnen webshops?##
+
 Wanneer een webshop wordt geconfronteerd met een datalek veroorzaakt door onjuist geconfigureerde systemen, is het cruciaal om de juiste stappen te volgen om de schade te beperken en toekomstige incidenten te voorkomen. Deze procedure begint met het detecteren van het datalek en gaat vervolgens over naar het rapporteren ervan.
 
 **Detectie van Datalekken**
