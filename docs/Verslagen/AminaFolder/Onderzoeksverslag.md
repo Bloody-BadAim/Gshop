@@ -71,7 +71,7 @@ Om toekomstige datalekken te voorkomen, is het van cruciaal belang dat organisat
 
 
  
-##Welke best practices worden aanbevolen door experts op het gebied van cybersecurity voor het voorkomen van datalekken door onjuist geconfigureerde systemen.##
+## Welke best practices worden aanbevolen door experts op het gebied van cybersecurity voor het voorkomen van datalekken door onjuist geconfigureerde systemen. ##
 
 Het voorkomen van dergelijke datalekken vereist een proactieve aanpak en het volgen van best practices die worden aanbevolen door experts op het gebied van cybersecurity. Enkele van deze best practices zijn:
 1.	Implementatie van Beveiligingsrichtlijnen en Frameworks: Het implementeren van erkende beveiligingsrichtlijnen en frameworks, zoals de CIS Controls, NIST Cybersecurity Framework, of ISO 27001, kunnen organisaties helpen bij het ontwikkelen en implementeren van een robuuste beveiligingsstrategie om datalekken te voorkomen. (7 Cybersecurity Frameworks That Help Reduce Cyber Risk (List & Resources), n.d.)
