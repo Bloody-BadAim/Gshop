@@ -308,7 +308,7 @@ export class Root extends LitElement {
             text-indent: 40px; /* Zorg ervoor dat de tekst voorbij het zoeklogo begint */
             font-size: larger;
             margin-right: 20px;
-            background-image: url("/public/assets/img/search-logo.png");
+            background-image: url("/assets/img/search-logo.png");
             background-repeat: no-repeat;
             background-position: 15px center; /* Plaats het zoeklogo in het midden links */
             background-size: 30px; /* Pas de grootte van het zoeklogo aan */
@@ -794,7 +794,7 @@ export class Root extends LitElement {
         if (item.external_product_image_url) {
             return item.external_product_image_url;
         } else if (item.imagePath) {
-            return `../../public/${item.imagePath}`;
+            return `${item.imagePath}`;
         } else {
             return "";
         }

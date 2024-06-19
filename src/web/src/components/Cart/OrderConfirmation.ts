@@ -67,7 +67,7 @@ export class OrderConfirmationPage extends LitElement {
                 const product: any = await this.productService.getProduct(Number(item.productId));
                 product.imageUrl = product.external_product_image_url
                     ? product.external_product_image_url
-                    : `../../public/assets/productPhotos/${product.id}.png`;
+                    : `/assets/productPhotos/${product.id}.png`;
                 return { ...item, product };
             } catch (error) {
                 console.error(`Error fetching product ${item.productId}:`, error);
