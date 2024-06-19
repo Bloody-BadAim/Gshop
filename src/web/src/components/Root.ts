@@ -141,7 +141,7 @@ export class Root extends LitElement {
             border-radius: 20px;
             padding: 70px;
             margin: 0 auto;
-            /* background-image: url("/public/assets/img/homepageAchtergrond.png"); */
+            background-image: url("/assets/img/homepageAchtergrond.png");
             background-repeat: no-repeat;
             background-size: cover;
             background-position: center center;
